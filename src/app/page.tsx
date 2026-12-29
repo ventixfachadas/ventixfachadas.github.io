@@ -152,7 +152,7 @@ function Hero() {
           className="hidden object-cover object-center sm:block"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050d1f]/85 via-[#050d1f]/65 to-[#050d1f]/70 sm:bg-gradient-to-r sm:from-[#050d1f]/95 sm:via-[#050d1f]/70 sm:to-[#050d1f]/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050d1f]/55 via-transparent to-[#050d1f]/25 sm:bg-gradient-to-r sm:from-[#050d1f]/85 sm:via-[#050d1f]/35 sm:to-transparent" />
 
         <div className="absolute inset-0">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-start pt-28 sm:pt-28 lg:pt-32">
