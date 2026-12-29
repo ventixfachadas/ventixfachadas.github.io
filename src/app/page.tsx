@@ -100,7 +100,6 @@ function Hero() {
               con un único interlocutor y 2 años de garantía en la mano de obra.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="btn-white">Hablar con VentiX</a>
               <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
             </div>
             <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia · Respuesta en 24 horas · Pamplona y 150 km a la redonda</p>
