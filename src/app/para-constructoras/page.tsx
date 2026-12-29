@@ -111,7 +111,7 @@ export default function ParaConstructorasPage() {
                   Documentación al día
                 </h2>
                 <p className="text-muted leading-relaxed">
-                  Empresa constituida como microcooperativa, con seguros de responsabilidad
+                  Empresa constituida como cooperativa, con seguros de responsabilidad
                   civil, prevención de riesgos laborales (PRL) y formación de trabajo en
                   altura de todo el personal. Documentación disponible para coordinación de
                   actividades empresariales antes de entrar en obra.
