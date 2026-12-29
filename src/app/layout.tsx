@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | VentiX",
   },
   description:
-    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Cuadrilla propia y 2 años de garantía en mano de obra.",
+    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Cuadrilla propia y garantía en la mano de obra.",
   keywords: [
     "fachada ventilada Pamplona",
     "montaje fachada ventilada Navarra",

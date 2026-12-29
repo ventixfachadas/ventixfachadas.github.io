@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Mano de obra de fachada ventilada para constructoras",
   alternates: { canonical: "/para-constructoras" },
   description:
-    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Presupuesto de mano de obra por m² y metros lineales.",
+    "Cuadrilla propia para montar fachada ventilada de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Presupuesto de mano de obra por m² y metros lineales.",
 };
 
 const SISTEMAS = [
@@ -69,7 +69,7 @@ const PASOS = [
   },
   {
     title: "Montaje supervisado",
-    desc: "Cuadrilla propia con supervisión en cada fase, obra documentada y entrega con 2 años de garantía en la mano de obra.",
+    desc: "Cuadrilla propia con supervisión en cada fase, obra documentada y entrega con garantía en la mano de obra.",
   },
 ];
 
@@ -107,10 +107,9 @@ export default function ParaConstructorasPage() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <p className="text-lg text-muted leading-relaxed max-w-3xl">
               ¿Necesita una cuadrilla especializada para montar su fachada ventilada? En
-              VentiX ejecutamos entre 20.000 y 23.000 m² de fachada al año con una cuadrilla
-              propia de 22 profesionales. Trabajamos para constructoras y empresas de
-              rehabilitación en Navarra y alrededores, con
-              2 años de garantía en la mano de obra.
+              VentiX montamos fachadas ventiladas con cuadrilla propia. Trabajamos para
+              constructoras y empresas de rehabilitación en Navarra y alrededores, con
+              garantía en la mano de obra.
             </p>
 
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 mt-12">

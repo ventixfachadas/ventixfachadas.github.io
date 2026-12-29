@@ -48,7 +48,6 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <StatsBar />
         <ContactSideTab />
         <TrustWhy />
         <ExperienceSection />
@@ -107,12 +106,12 @@ function Hero() {
             <p className="text-base sm:text-lg lg:text-xl text-white/85 max-w-xl leading-relaxed">
               Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
               chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
-              y 2 años de garantía en la mano de obra.
+              y garantía en la mano de obra.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
             </div>
-            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia de 22 profesionales · Navarra y alrededores</p>
+            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia · Navarra y alrededores</p>
           </div>
         </div>
       </div>
@@ -369,7 +368,7 @@ function TrustWhy() {
         {
           icon: HardHat,
           title: "Cuadrilla propia",
-          desc: "22 profesionales propios, formados para trabajo en altura y especializados solo en fachadas ventiladas, sin subcontratar el montaje.",
+          desc: "Profesionales propios, formados para trabajo en altura y especializados solo en fachadas ventiladas, sin subcontratar el montaje.",
         },
       ]}
       spotlightImage={TRUST_CENTER_IMAGE}
@@ -654,8 +653,7 @@ function ExperienceSection() {
             </h2>
             <p className="text-muted leading-relaxed mb-8 lg:mb-10">
               VentiX S. Coop es una cooperativa de Pamplona especializada en el montaje y la
-              rehabilitación de fachadas ventiladas. Ejecutamos entre 20.000 y 23.000 m² de
-              fachada al año con una cuadrilla propia de 22 profesionales, para constructoras,
+              rehabilitación de fachadas ventiladas, con cuadrilla propia, para constructoras,
               comunidades de propietarios y promotores.
             </p>
 
@@ -716,7 +714,7 @@ function TechnicalContent() {
     {
       icon: ShieldCheck,
       title: "Supervisión y entrega",
-      desc: "Control de niveles, juntas y remates durante el montaje, obra documentada por fases y 2 años de garantía escrita en la mano de obra.",
+      desc: "Control de niveles, juntas y remates durante el montaje, obra documentada por fases y garantía escrita en la mano de obra.",
     },
   ] as const;
 
@@ -1057,13 +1055,13 @@ function Guarantees() {
   const items = [
     {
       icon: ShieldCheck,
-      title: "2 años de garantía",
-      desc: "Garantía escrita de 2 años en la mano de obra de montaje.",
+      title: "Garantía en la mano de obra",
+      desc: "Garantía escrita en la mano de obra de montaje.",
     },
     {
       icon: Medal,
       title: "Cuadrilla propia",
-      desc: "22 profesionales especializados, sin subcontratar el montaje.",
+      desc: "Profesionales especializados, sin subcontratar el montaje.",
     },
     {
       icon: Eye,
@@ -1236,25 +1234,6 @@ function FAQ() {
   );
 }
 
-function StatsBar() {
-  const stats = [
-    { value: "22", label: "profesionales en cuadrilla propia" },
-    { value: "2 años", label: "de garantía en la mano de obra" },
-    { value: "20.000–23.000 m²", label: "de fachada ejecutados al año" },
-  ] as const;
-  return (
-    <section aria-label="Cifras de VentiX" className="bg-[#f5eedd] text-[#050d1f]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 lg:py-10 grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
-        {stats.map(({ value, label }, i) => (
-          <div key={label} className={i === 2 ? "col-span-2 lg:col-span-1" : ""}>
-            <p className="font-headline text-[clamp(2.25rem,5vw,3.75rem)] leading-none">{value}</p>
-            <p className="mt-1 text-[#33415c] leading-snug">{label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function LayerDiagram() {
   const layers = [
