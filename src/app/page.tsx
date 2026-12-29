@@ -48,6 +48,7 @@ export default function Home() {
         <TrustWhy />
         <ExperienceSection />
         <TechnicalContent />
+        <VideoSection />
         <RehabilitationSection />
         <MaterialsRow />
         <ConstructorasBanner />
@@ -658,6 +659,64 @@ function TechnicalContent() {
                 <p className="text-base text-muted leading-relaxed">{summary}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VideoSection() {
+  // Cuando Vitali elija el vídeo de YouTube, poner aquí su identificador
+  // (la parte tras "watch?v=" o "youtu.be/") y se incrustará automáticamente.
+  const YOUTUBE_ID = "";
+  const materiales = ["Composite", "Cerámica", "Fenólico", "Chapa"] as const;
+
+  return (
+    <section id="video" className="py-14 lg:py-20 bg-[#050d1f] text-white scroll-mt-24 lg:scroll-mt-28">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-center">
+          <div>
+            <h2 className="section-title mb-4 text-white">
+              Cómo se monta
+              <span className="block text-[#e3bc45]">una fachada ventilada</span>
+            </h2>
+            <p className="text-white/75 leading-relaxed mb-6">
+              Replanteo, subestructura, aislamiento, cámara de aire y revestimiento final:
+              en el vídeo se ve el proceso paso a paso y cómo cambia el acabado según el
+              material elegido.
+            </p>
+            <ul className="flex flex-wrap gap-2" aria-label="Materiales del vídeo">
+              {materiales.map((material) => (
+                <li
+                  key={material}
+                  className="rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-sm text-[#e3bc45]"
+                >
+                  {material}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative aspect-video overflow-hidden rounded-[24px] border border-[#c9a227]/40 bg-black/40 shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
+            {YOUTUBE_ID ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`}
+                title="Vídeo: cómo se monta una fachada ventilada"
+                className="absolute inset-0 h-full w-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <Image
+                src={TRUST_CENTER_IMAGE}
+                alt="Montaje de una fachada ventilada paso a paso"
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover object-center"
+              />
+            )}
           </div>
         </div>
       </div>
