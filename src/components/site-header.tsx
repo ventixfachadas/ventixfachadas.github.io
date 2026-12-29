@@ -23,8 +23,9 @@ export function SiteHeader() {
         <div className="bg-white rounded-2xl lg:rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-5 h-[56px] flex items-center gap-2 sm:gap-4 min-w-0">
           <Link href="/" className="flex items-center flex-shrink-0 min-w-0">
             <VentixLogo
-              className="h-9 w-[138px] sm:h-10 sm:w-[153px] object-contain shrink-0"
+              className="shrink-0"
               priority
+              style={{ width: "205px", maxWidth: "56vw", height: "44px", objectFit: "fill" }}
             />
           </Link>
 
