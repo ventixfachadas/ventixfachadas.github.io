@@ -24,6 +24,7 @@ import {
   Receipt,
   ChatCircleDots,
   Buildings,
+  WhatsappLogo,
 } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -158,15 +159,26 @@ function ContactSideTab() {
           </a>
         </div>
       ) : null}
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-label={open ? "Cerrar contacto" : "Abrir contacto"}
-        className="rounded-l-[14px] bg-[#c9a227] px-2.5 py-5 font-headline text-base uppercase tracking-[0.18em] text-[#050d1f] shadow-[0_10px_30px_rgba(0,0,0,0.35)] [writing-mode:vertical-rl] hover:bg-[#e3bc45] transition-colors"
-      >
-        Contacto
-      </button>
+      <div className="flex flex-col items-end gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-label={open ? "Cerrar contacto" : "Abrir contacto"}
+          className="rounded-l-[10px] bg-[#c9a227] px-1.5 py-3 font-headline text-sm uppercase tracking-[0.14em] text-[#050d1f] shadow-[0_10px_30px_rgba(0,0,0,0.35)] [writing-mode:vertical-rl] hover:bg-[#e3bc45] transition-colors"
+        >
+          Contacto
+        </button>
+        <a
+          href={WHATSAPP_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contactar por WhatsApp"
+          className="mr-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:bg-[#1eb85a] transition-colors"
+        >
+          <WhatsappLogo className="h-6 w-6" weight="fill" />
+        </a>
+      </div>
     </div>
   );
 }
