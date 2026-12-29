@@ -1,6 +1,6 @@
 "use client";
 
-import { List, Phone, X } from "@phosphor-icons/react";
+import { List, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import { VentixLogo } from "@/components/ventix-logo";
@@ -54,6 +54,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="btn-primary-sm btn-header-cta"
             >
+              <WhatsappLogo className="w-5 h-5" weight="fill" />
               <span className="lg:hidden">Contactar</span>
               <span className="hidden lg:inline">Pedir presupuesto</span>
             </a>
