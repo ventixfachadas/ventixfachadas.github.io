@@ -717,7 +717,9 @@ function TechnicalContent() {
 
 function VideoSection() {
   const videos = [
-    { material: "Composite", id: "vhDz-4DaDPs", fuente: "STACBOND" },
+    { material: "Composite en bandeja", id: "vhDz-4DaDPs", fuente: "STACBOND" },
+    { material: "Composite pegado", id: "6FIfBFHE5S0", fuente: "Bostik Paneltack" },
+    { material: "Composite remachado", id: "xtqWtAJKmpg", fuente: "STACBOND" },
     { material: "Cerámica", id: "aUjVJeC5AMg", fuente: "EXAGRES" },
     { material: "Fenólico", id: "0RiHQ5RxCT0", fuente: "Fundermax (en inglés)" },
     { material: "Chapa", id: "4AYfTP9Ra8g", fuente: "Xavi Díaz" },
@@ -734,8 +736,8 @@ function VideoSection() {
           </h2>
           <p className="text-white/75 leading-relaxed">
             Replanteo, subestructura, aislamiento, cámara de aire y revestimiento final.
-            Vea el proceso paso a paso en vídeo, con un ejemplo de montaje por cada material:
-            composite, cerámica, fenólico y chapa.
+            Vea el proceso paso a paso en vídeo, con un ejemplo de montaje por cada sistema:
+            composite en bandeja, pegado y remachado, cerámica, fenólico y chapa.
           </p>
         </div>
 
