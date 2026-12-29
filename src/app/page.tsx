@@ -156,14 +156,14 @@ function Hero() {
 
         <div className="absolute inset-0">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-start pt-28 sm:pt-28 lg:pt-32">
-            <span className="flex items-center gap-3 text-[#e3bc45] text-sm font-semibold tracking-[0.22em] uppercase mb-5 [text-shadow:0_1px_8px_rgba(5,13,31,0.9)]">
-              <MapPin weight="fill" className="w-4 h-4 text-[#e3bc45]" />
+            <span className="flex items-center gap-3 text-[#ff3131] text-sm font-semibold tracking-[0.22em] uppercase mb-5 [text-shadow:0_1px_8px_rgba(5,13,31,0.9)]">
+              <MapPin weight="fill" className="w-4 h-4 text-[#ff3131]" />
               Pamplona, Navarra
             </span>
-            <h1 className="font-headline text-[#e3bc45] text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl [text-shadow:0_2px_14px_rgba(5,13,31,0.95)]">
+            <h1 className="font-headline text-[#ff3131] text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl [text-shadow:0_2px_14px_rgba(5,13,31,0.95)]">
               Fachadas ventiladas montadas por especialistas
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-[#fdf3d7] max-w-xl leading-relaxed [text-shadow:0_1px_10px_rgba(5,13,31,0.95)]">
+            <p className="text-base sm:text-lg lg:text-xl text-[#ff6b5e] max-w-xl leading-relaxed [text-shadow:0_1px_10px_rgba(5,13,31,0.95)]">
               Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
               chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
               y garantía en la mano de obra.
@@ -171,7 +171,7 @@ function Hero() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
             </div>
-            <p className="mt-6 text-sm text-[#e3bc45] tracking-wide [text-shadow:0_1px_8px_rgba(5,13,31,0.9)]">Cuadrilla propia · Navarra y alrededores</p>
+            <p className="mt-6 text-sm text-[#ff3131] tracking-wide [text-shadow:0_1px_8px_rgba(5,13,31,0.9)]">Cuadrilla propia · Navarra y alrededores</p>
           </div>
         </div>
       </div>
