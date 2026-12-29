@@ -25,6 +25,10 @@ import {
   ChatCircleDots,
   Buildings,
   WhatsappLogo,
+  CloudRain,
+  SpeakerSlash,
+  HouseLine,
+  Sparkle,
 } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,6 +52,7 @@ export default function Home() {
         <TrustWhy />
         <ExperienceSection />
         <TechnicalContent />
+        <BenefitsSection />
         <VideoSection />
         <RehabilitationSection />
         <MaterialsRow />
@@ -709,6 +714,83 @@ function TechnicalContent() {
               </article>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BenefitsSection() {
+  const benefits = [
+    {
+      icon: Leaf,
+      title: "Ahorro energético",
+      desc: "El aislamiento continuo por el exterior reduce las pérdidas de calor y el gasto en calefacción y refrigeración.",
+    },
+    {
+      icon: ThermometerSimple,
+      title: "Confort todo el año",
+      desc: "En invierno el edificio conserva mejor el calor y en verano la cámara ventilada limita el sobrecalentamiento.",
+    },
+    {
+      icon: CloudRain,
+      title: "Protección frente a la lluvia",
+      desc: "El revestimiento exterior protege el muro de la lluvia directa y del sol, alargando la vida de la fachada existente.",
+    },
+    {
+      icon: Drop,
+      title: "Menos humedades y condensaciones",
+      desc: "La cámara de aire ventilada ayuda a evacuar la humedad y reduce el riesgo de condensaciones en el interior.",
+    },
+    {
+      icon: SpeakerSlash,
+      title: "Aislamiento acústico",
+      desc: "El conjunto de aislamiento, cámara de aire y revestimiento atenúa el ruido exterior y mejora el descanso.",
+    },
+    {
+      icon: Wrench,
+      title: "Durabilidad y poco mantenimiento",
+      desc: "Sistema por piezas, revisable y reparable: si una placa se daña, se sustituye sin rehacer toda la fachada.",
+    },
+    {
+      icon: Sparkle,
+      title: "Mejora estética y revalorización",
+      desc: "El edificio estrena imagen con acabados actuales y gana valor, tanto para vender como para alquilar.",
+    },
+    {
+      icon: HouseLine,
+      title: "Obra sin desalojar viviendas",
+      desc: "En rehabilitación se trabaja desde el exterior, sin entrar en las viviendas y con mucha menos molestia para los vecinos.",
+    },
+  ] as const;
+
+  return (
+    <section id="beneficios" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mb-8 lg:mb-10">
+          <h2 className="section-title mb-4">
+            Beneficios de la
+            <span className="block text-accent">fachada ventilada</span>
+          </h2>
+          <p className="text-muted leading-relaxed">
+            Aislamiento exterior, cámara de aire y un revestimiento nuevo: un solo sistema
+            que mejora el confort, protege el edificio y renueva su imagen.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          {benefits.map(({ title, desc, icon: Icon }) => (
+            <article
+              key={title}
+              className="rounded-[24px] border border-border bg-[#0a1730] p-6 transition-colors hover:border-accent/40"
+            >
+              <Icon className="w-11 h-11 text-accent mb-4" weight="duotone" />
+              <h3 className="font-headline text-lg uppercase text-accent leading-tight mb-2">
+                {title}
+              </h3>
+              <p className="text-base text-muted leading-relaxed">{desc}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
