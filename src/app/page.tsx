@@ -165,7 +165,7 @@ function ContactSideTab() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-label={open ? "Cerrar contacto" : "Abrir contacto"}
-          className="rounded-l-[10px] bg-[#c9a227] px-1.5 py-3 font-headline text-sm uppercase tracking-[0.14em] text-[#050d1f] shadow-[0_10px_30px_rgba(0,0,0,0.35)] [writing-mode:vertical-rl] hover:bg-[#e3bc45] transition-colors"
+          className="rounded-l-[10px] bg-[#c9a227] px-3 py-1.5 font-headline text-sm uppercase tracking-[0.14em] text-[#050d1f] shadow-[0_10px_30px_rgba(0,0,0,0.35)] [writing-mode:vertical-rl] hover:bg-[#e3bc45] transition-colors"
         >
           Contacto
         </button>
