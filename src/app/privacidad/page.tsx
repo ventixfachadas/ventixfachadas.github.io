@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
 
       <h2>Responsable del tratamiento</h2>
       <p>
-        El responsable del tratamiento de sus datos es <strong>VentiX S. Microcoop</strong> (CIF
+        El responsable del tratamiento de sus datos es <strong>VentiX S. Coop</strong> (CIF
         F71447023), con domicilio en calle Río Salado 4 bajo, 31005 Pamplona (Navarra). Puede contactar con nosotros en el correo electrónico{" "}
         <a href={EMAIL_HREF}>{EMAIL}</a>.
       </p>

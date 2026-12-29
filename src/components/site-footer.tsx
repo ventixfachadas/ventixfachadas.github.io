@@ -121,7 +121,7 @@ export function SiteFooter() {
         </div>
 
         <div className="py-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-white/35">
-          <p>© {new Date().getFullYear()} VentiX S. Microcoop · CIF F71447023 · Calle Río Salado 4 bajo, 31005 Pamplona</p>
+          <p>© {new Date().getFullYear()} VentiX S. Coop · CIF F71447023 · Calle Río Salado 4 bajo, 31005 Pamplona</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/aviso-legal" className="hover:text-white/60 transition-colors">
               Aviso legal

@@ -5,7 +5,7 @@ import { EMAIL, EMAIL_HREF, PHONE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Aviso legal | VentiX",
   description:
-    "Aviso legal de VentiX S. Microcoop, fachadas ventiladas en Pamplona.",
+    "Aviso legal de VentiX S. Coop, fachadas ventiladas en Pamplona.",
   robots: { index: false, follow: true },
 };
 
@@ -15,7 +15,7 @@ export default function AvisoLegalPage() {
       <p>
         En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de
         Comercio Electrónico, se informa de que el titular de este sitio web es{" "}
-        <strong>VentiX S. Microcoop</strong>, con domicilio en calle Río Salado 4 bajo, 31005
+        <strong>VentiX S. Coop</strong>, con domicilio en calle Río Salado 4 bajo, 31005
         Pamplona (Navarra) y CIF F71447023.
       </p>
       <p>
@@ -24,7 +24,7 @@ export default function AvisoLegalPage() {
       </p>
       <p>
         El acceso a este sitio web es gratuito. Los contenidos, textos e imágenes son propiedad
-        de VentiX S. Microcoop o se utilizan con autorización, y no pueden reproducirse sin
+        de VentiX S. Coop o se utilizan con autorización, y no pueden reproducirse sin
         permiso previo.
       </p>
       <p>
