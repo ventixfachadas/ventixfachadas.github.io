@@ -18,12 +18,12 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-2 pb-2 pointer-events-none flex justify-center">
-      <div className="w-[min(72vw,260px)] lg:w-full lg:max-w-[860px] mx-auto pointer-events-auto">
-        <div className="relative bg-white rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-4 h-[38px] lg:h-[42px] flex items-center justify-center gap-2 sm:gap-3 min-w-0">
-          <Link href="/" className="flex items-center justify-center mx-auto lg:mx-0 lg:flex-none min-w-0" aria-label="VentiX, inicio">
+    <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-2 pb-2 pointer-events-none">
+      <div className="max-w-[1200px] mx-auto pointer-events-auto">
+        <div className="relative bg-white rounded-2xl lg:rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-5 h-[56px] flex items-center gap-2 sm:gap-4 min-w-0">
+          <Link href="/" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:static lg:translate-x-0 lg:translate-y-0 flex items-center justify-center lg:flex-none min-w-0" aria-label="VentiX, inicio">
             <VentixLogo
-              className="w-[150px] max-w-[58vw] lg:w-[150px] xl:w-[165px] h-[19px] lg:h-[22px]"
+              className="w-[260px] max-w-[70vw] lg:w-[220px] xl:w-[250px] h-[32px]"
               priority
               style={{ objectFit: "fill" }}
             />
@@ -41,16 +41,16 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="absolute right-1.5 lg:static flex items-center gap-1.5 sm:gap-3 lg:ml-auto flex-shrink-0">
+          <div className="absolute right-2 lg:static flex items-center gap-1.5 sm:gap-3 ml-auto flex-shrink-0">
             <button
               type="button"
               onClick={() => setOpen(!open)}
-              className="lg:hidden p-1.5"
+              className="lg:hidden p-2 -mr-1"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={open}
               aria-controls="menu-movil"
             >
-              {open ? <X className="w-5 h-5" /> : <List className="w-5 h-5" />}
+              {open ? <X className="w-6 h-6" /> : <List className="w-6 h-6" />}
             </button>
           </div>
         </div>
