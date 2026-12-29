@@ -48,10 +48,12 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
+        <StatsBar />
         <ContactSideTab />
         <TrustWhy />
         <ExperienceSection />
         <TechnicalContent />
+        <LayerDiagram />
         <BenefitsSection />
         <VideoSection />
         <RehabilitationSection />
@@ -61,6 +63,7 @@ export default function Home() {
         <BeforeAfterSection />
         <WorkGallery />
         <FAQ />
+        <WorkZoneMap />
         <VisitCTA />
       </main>
       <SiteFooter />
@@ -986,23 +989,26 @@ function BeforeAfterSection() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-8 lg:mb-10">
           <h2 className="section-title mb-4">
-            Antes
-            <span className="block text-accent">y después</span>
+            El mismo edificio,
+            <span className="block text-accent">antes y después</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Deslice para comparar el edificio antes y después de la rehabilitación.
+            Obras de VentiX. Arrastre sobre la foto o toque Antes y Después, las veces que quiera.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
           {BEFORE_AFTER_PROJECTS.map((project) => (
             <article key={project.id} className="min-w-0">
-              <h3 className="font-headline text-lg uppercase text-accent mb-3">{project.title}</h3>
               <BeforeAfterSlider
                 before={project.before}
                 after={project.after}
                 title={project.title}
               />
+              <p className="mt-4 leading-relaxed">
+                <strong className="font-headline text-xl uppercase text-white">{project.title}</strong>{" "}
+                <span className="text-muted">{project.desc}</span>
+              </p>
             </article>
           ))}
         </div>
@@ -1106,6 +1112,167 @@ function FAQ() {
     </section>
   );
 }
+
+function StatsBar() {
+  const stats = [
+    { value: "22", label: "profesionales en cuadrilla propia" },
+    { value: "2 años", label: "de garantía en la mano de obra" },
+    { value: "20.000–23.000 m²", label: "de fachada ejecutados al año" },
+  ] as const;
+  return (
+    <section aria-label="Cifras de VentiX" className="bg-[#f5eedd] text-[#050d1f]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 lg:py-10 grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
+        {stats.map(({ value, label }, i) => (
+          <div key={label} className={i === 2 ? "col-span-2 lg:col-span-1" : ""}>
+            <p className="font-headline text-[clamp(2.25rem,5vw,3.75rem)] leading-none">{value}</p>
+            <p className="mt-1 text-[#33415c] leading-snug">{label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LayerDiagram() {
+  const layers = [
+    { n: 1, title: "Muro / soporte", desc: "La fachada existente o el cerramiento sobre el que se ancla todo el sistema." },
+    { n: 2, title: "Subestructura", desc: "Ménsulas y perfiles de aluminio replanteados a plomo y a nivel." },
+    { n: 3, title: "Aislamiento y cámara de aire", desc: "Aislamiento exterior continuo y cámara ventilada que evacua la humedad." },
+    { n: 4, title: "Revestimiento exterior", desc: "Composite, cerámica, fenólico o chapa, con todos los remates cerrados." },
+  ] as const;
+  const badge = (x: number, y: number, n: number) => (
+    <g key={n}>
+      <circle cx={x} cy={y} r="24" fill="#050d1f" stroke="#c9a227" strokeWidth="3" />
+      <text x={x} y={y + 8} textAnchor="middle" fontSize="26" fontWeight="700" fill="#f5eedd">{n}</text>
+    </g>
+  );
+  return (
+    <section id="capas" className="py-14 lg:py-20 bg-[#050d1f] text-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mb-8 lg:mb-10">
+          <h2 className="section-title mb-4 text-white">
+            Así se monta
+            <span className="block text-[#e3bc45]">una fachada ventilada</span>
+          </h2>
+          <p className="text-white/75 leading-relaxed">
+            Cuatro capas que trabajan juntas: soporte, subestructura, aislamiento con su
+            cámara de aire ventilada y el revestimiento final.
+          </p>
+        </div>
+        <div className="rounded-[24px] border border-[#c9a227]/40 bg-[#08142b] p-4 sm:p-8">
+          <svg viewBox="0 0 800 500" role="img" aria-label="Diagrama por capas de una fachada ventilada: 1 muro, 2 subestructura, 3 aislamiento y cámara de aire, 4 revestimiento exterior" className="w-full h-auto">
+            {/* 1 muro */}
+            <polygon points="60,150 200,105 200,405 60,450" fill="#5b6b82" />
+            <polygon points="60,150 92,118 232,73 200,105" fill="#7d8da3" />
+            <polygon points="200,105 232,73 232,373 200,405" fill="#46536a" />
+            {[210, 270, 330, 390].map((y) => (
+              <line key={y} x1="62" y1={y} x2="198" y2={y - 44} stroke="#46536a" strokeWidth="3" />
+            ))}
+            {/* ménsulas */}
+            {[180, 270, 360].map((y) => (
+              <polygon key={y} points={`200,${y} 268,${y - 22} 268,${y - 6} 200,${y + 16}`} fill="#aeb9c9" />
+            ))}
+            {/* 3 aislamiento */}
+            <polygon points="330,132 470,87 470,387 330,432" fill="#d9b26a" />
+            <polygon points="330,132 362,100 502,55 470,87" fill="#e8c98a" />
+            <polygon points="470,87 502,55 502,355 470,387" fill="#bd9448" />
+            {/* 2 perfiles verticales */}
+            {[268, 400, 532].map((x) => (
+              <g key={x}>
+                <polygon points={`${x},128 ${x + 20},121 ${x + 20},421 ${x},428`} fill="#c7d0dd" />
+                <polygon points={`${x + 20},121 ${x + 34},108 ${x + 34},408 ${x + 20},421`} fill="#8fa0b5" />
+              </g>
+            ))}
+            {/* flechas cámara de aire */}
+            {[448, 492].map((x) => (
+              <g key={x} stroke="#5db2ff" strokeWidth="5" strokeDasharray="10 9" fill="none">
+                <line x1={x} y1="400" x2={x} y2="150" />
+                <polyline points={`${x - 11},168 ${x},146 ${x + 11},168`} strokeDasharray="none" />
+              </g>
+            ))}
+            {/* 4 revestimiento */}
+            <polygon points="580,118 720,73 720,373 580,418" fill="#efe3c8" />
+            <polygon points="580,118 612,86 752,41 720,73" fill="#f7efdb" />
+            <polygon points="720,73 752,41 752,341 720,373" fill="#d8c9a4" />
+            {[193, 268, 343].map((y) => (
+              <line key={y} x1="582" y1={y} x2="718" y2={y - 44} stroke="#c9b98f" strokeWidth="3" />
+            ))}
+            <line x1="650" y1="96" x2="650" y2="396" stroke="#c9b98f" strokeWidth="3" />
+            {badge(130, 330, 1)}
+            {badge(278, 270, 2)}
+            {badge(415, 385, 3)}
+            {badge(650, 245, 4)}
+          </svg>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mt-6">
+          {layers.map(({ n, title, desc }) => (
+            <article key={n} className="rounded-[20px] border border-border bg-[#0a1730] p-5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c9a227] font-headline text-xl text-[#050d1f] mb-3">{n}</span>
+              <h3 className="font-headline text-lg uppercase text-[#e3bc45] leading-tight mb-2">{title}</h3>
+              <p className="text-base text-white/75 leading-relaxed">{desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WorkZoneMap() {
+  const cities = [
+    { name: "Bilbao", x: 185, y: 185, anchor: "end" },
+    { name: "Donostia", x: 345, y: 150, anchor: "start" },
+    { name: "Vitoria-Gasteiz", x: 245, y: 255, anchor: "end" },
+    { name: "Estella", x: 350, y: 330, anchor: "start" },
+    { name: "Logroño", x: 275, y: 385, anchor: "end" },
+    { name: "Tudela", x: 405, y: 465, anchor: "start" },
+    { name: "Huesca", x: 585, y: 425, anchor: "start" },
+    { name: "Soria", x: 285, y: 500, anchor: "end" },
+    { name: "Zaragoza", x: 490, y: 530, anchor: "start" },
+  ] as const;
+  return (
+    <section id="zona" className="py-14 lg:py-20 bg-[#050d1f] text-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div>
+          <h2 className="section-title mb-4 text-white">
+            Zona
+            <span className="block text-[#e3bc45]">de trabajo</span>
+          </h2>
+          <p className="text-white/80 leading-relaxed max-w-xl">
+            Trabajamos en <strong className="text-white">Navarra y alrededores</strong>, con base en
+            Pamplona. Si su obra es de mayor volumen y queda más lejos, consúltenos.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 max-w-xl">
+            <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-[10px] bg-[#c9a227] px-6 py-4 font-headline text-xl uppercase tracking-wide text-[#050d1f] hover:bg-[#e3bc45] transition-colors">
+              <Phone className="h-5 w-5" weight="fill" />
+              Llamar al {PHONE}
+            </a>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-[10px] border border-[#f5eedd]/70 px-6 py-4 font-headline text-xl uppercase tracking-wide text-[#f5eedd] hover:border-[#e3bc45] hover:text-[#e3bc45] transition-colors">
+              <WhatsappLogo className="h-6 w-6" weight="fill" />
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+        <svg viewBox="0 0 800 600" role="img" aria-label="Mapa esquemático de la zona de trabajo: Pamplona, Navarra y alrededores, con Bilbao, Donostia, Vitoria-Gasteiz, Estella, Logroño, Tudela, Huesca, Soria y Zaragoza" className="w-full h-auto max-w-[560px] mx-auto">
+          <circle cx="400" cy="300" r="282" fill="#0a1730" stroke="#c9a227" strokeWidth="3" />
+          <circle cx="400" cy="300" r="190" fill="none" stroke="#c9a227" strokeOpacity="0.35" strokeDasharray="4 8" />
+          <circle cx="400" cy="300" r="105" fill="none" stroke="#c9a227" strokeOpacity="0.35" strokeDasharray="4 8" />
+          {/* Navarra esquemática */}
+          <polygon points="330,150 430,120 500,180 520,280 470,400 410,480 360,450 320,360 300,240" fill="#1d3a6b" stroke="#4a6ea8" strokeWidth="2" />
+          {cities.map(({ name, x, y, anchor }) => (
+            <g key={name}>
+              <circle cx={x} cy={y} r="5" fill="#dbe4f2" />
+              <text x={anchor === "end" ? x - 12 : x + 12} y={y + 6} textAnchor={anchor} fontSize="25" fill="#dbe4f2">{name}</text>
+            </g>
+          ))}
+          <circle cx="410" cy="290" r="11" fill="#e3bc45" />
+          <text x="432" y="302" fontSize="38" fontWeight="700" fill="#ffffff">Pamplona</text>
+        </svg>
+      </div>
+    </section>
+  );
+}
+
 
 function VisitCTA() {
   return (

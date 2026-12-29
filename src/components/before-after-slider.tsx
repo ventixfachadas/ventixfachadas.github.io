@@ -95,10 +95,10 @@ export function BeforeAfterSlider({ before, after, title }: BeforeAfterSliderPro
         </div>
       </div>
 
-      <span className="absolute top-3 left-3 z-10 font-headline text-sm uppercase tracking-wide bg-black/70 text-white px-3 py-1.5 rounded-full pointer-events-none">
+      <span className="absolute top-3 left-3 z-10 font-headline text-base uppercase tracking-wide bg-[#050d1f]/90 text-white px-4 py-2 pointer-events-none">
         Antes
       </span>
-      <span className="absolute top-3 right-3 z-10 font-headline text-sm uppercase tracking-wide bg-accent text-white px-3 py-1.5 rounded-full pointer-events-none">
+      <span className="absolute top-3 right-3 z-10 font-headline text-base uppercase tracking-wide bg-[#050d1f]/90 text-white px-4 py-2 pointer-events-none">
         Después
       </span>
 
@@ -106,10 +106,10 @@ export function BeforeAfterSlider({ before, after, title }: BeforeAfterSliderPro
         className="absolute top-0 bottom-0 z-20 -translate-x-1/2"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(0,0,0,0.35)]" />
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white border border-border shadow-md flex items-center justify-center gap-0 text-accent">
-          <CaretLeft className="w-4 h-4" weight="bold" />
-          <CaretRight className="w-4 h-4 -ml-1" weight="bold" />
+        <div className="absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-[#c9a227] shadow-[0_0_8px_rgba(0,0,0,0.35)]" />
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#c9a227] shadow-md flex items-center justify-center gap-0 text-[#050d1f]">
+          <CaretLeft className="w-6 h-6" weight="bold" />
+          <CaretRight className="w-6 h-6 -ml-2" weight="bold" />
         </span>
       </div>
     </div>
