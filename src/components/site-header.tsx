@@ -23,7 +23,7 @@ export function SiteHeader() {
         <div className="relative bg-white rounded-2xl lg:rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-5 h-[56px] flex items-center gap-2 sm:gap-4 min-w-0">
           <Link href="/" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:static lg:translate-x-0 lg:translate-y-0 flex items-center justify-center lg:flex-none min-w-0" aria-label="VentiX, inicio">
             <VentixLogo
-              className="w-[260px] max-w-[70vw] lg:w-[220px] xl:w-[250px] h-[32px]"
+              className="w-[190px] max-w-[55vw] lg:w-[180px] xl:w-[200px] h-[24px]"
               priority
               style={{ objectFit: "fill" }}
             />
