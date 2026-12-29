@@ -21,7 +21,10 @@ export function GalleryView() {
             </h1>
             <p className="text-muted mb-2 max-w-2xl">
               Obras reales ejecutadas por nuestra cuadrilla en Pamplona, Navarra y
-              alrededores. Pulse una fotografía para verla ampliada.
+              alrededores: bloques y torres de viviendas, naves, edificios singulares y
+              detalles de montaje, terminados y en curso. Cada fotografía lleva al pie el
+              tipo de edificio y el trabajo realizado. Pulse una fotografía para verla
+              ampliada con su descripción.
             </p>
             <p className="text-base text-muted mb-8">
               {PROJECT_PHOTOS.length} fotografías de obras reales
@@ -37,8 +40,8 @@ export function GalleryView() {
               ¿Quiere un resultado similar en su edificio?
             </h2>
             <p className="text-white/85 mb-6 max-w-xl mx-auto">
-              Pida presupuesto sin compromiso y le orientamos sobre la mejor solución de fachada
-              ventilada para su edificio.
+              Envíenos la dirección y unas fotos de su fachada por WhatsApp y le orientamos
+              sobre la mejor solución de fachada ventilada para su edificio, sin compromiso.
             </p>
             <a
               href={WHATSAPP_HREF}

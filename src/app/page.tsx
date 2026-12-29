@@ -78,8 +78,8 @@ function Hero() {
     <section className="relative">
       <div className="relative h-[100svh] min-h-[680px] lg:min-h-[820px] w-full">
         <Image
-          src="/photo/hero-edificio-azul-dorado-movil.webp"
-          alt="Edificio con fachada ventilada en tonos azules al atardecer"
+          src="/photo/IMG_20260714_094930.webp"
+          alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
           fill
           sizes="100vw"
           className="object-cover object-[68%_center] sm:hidden"
@@ -87,7 +87,7 @@ function Hero() {
         />
         <Image
           src={HERO_IMAGE}
-          alt="Edificio con fachada ventilada en tonos azules al atardecer"
+          alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
           fill
           sizes="100vw"
           className="hidden object-cover object-center sm:block"
@@ -352,24 +352,24 @@ function TrustWhy() {
         {
           icon: ShieldCheck,
           title: "Sistemas bien ejecutados",
-          desc: "Subestructura, aislamiento y revestimiento montados con replanteo y control en cada fase.",
+          desc: "Diagnóstico previo del soporte, replanteo y control de subestructura, aislamiento y revestimiento en cada fase, con la obra documentada.",
         },
         {
           icon: Clock,
           title: "Planificación por fases",
-          desc: "Acordamos la entrada en obra y el ritmo de ejecución antes de empezar.",
+          desc: "Acordamos entrada, ritmo y plazos por fases antes de empezar, y supervisamos el avance hasta la entrega.",
         },
       ]}
       rightCards={[
         {
           icon: Truck,
           title: "Un único interlocutor",
-          desc: "Replanteo, montaje y remates con el mismo equipo, sin pasar de mano en mano.",
+          desc: "Un solo equipo desde el estudio de la solución hasta la entrega: replanteo, montaje y remates sin pasar de mano en mano.",
         },
         {
           icon: HardHat,
           title: "Cuadrilla propia",
-          desc: "22 profesionales especializados en fachadas ventiladas, sin subcontratar el montaje.",
+          desc: "22 profesionales propios, formados para trabajo en altura y especializados solo en fachadas ventiladas, sin subcontratar el montaje.",
         },
       ]}
       spotlightImage={TRUST_CENTER_IMAGE}
@@ -403,32 +403,32 @@ function FinishesSelector() {
     {
       id: "ceramica",
       name: "Cerámica",
-      image: "/sistemas/faveker.webp",
-      alt: "Edificio rehabilitado con fachada ventilada cerámica",
+      image: "/photo/IMG_20260714_094930.webp",
+      alt: "Obra de VentiX: bloque de viviendas con revestimiento en tono terracota",
       desc: "Piezas cerámicas de gran formato, muy duraderas y con muchos colores y relieves. Muy usada en rehabilitación de viviendas.",
       puntos: ["Gran durabilidad", "Amplia gama de colores", "Ideal en rehabilitación"],
     },
     {
       id: "composite",
       name: "Composite de aluminio",
-      image: "/sistemas/stacbond.webp",
-      alt: "Edificio con fachada ventilada de panel composite de aluminio",
+      image: "/photo/IMG_20260725_141646.webp",
+      alt: "Obra de VentiX: nave con revestimiento de panel claro y vidrio",
       desc: "Panel ligero que se trabaja en bandeja, pegado o remachado, con despieces a medida y acabados metálicos o de color.",
       puntos: ["Ligero y versátil", "Despiece a medida", "Acabados metálicos"],
     },
     {
       id: "fenolico",
       name: "Fenólico HPL",
-      image: "/sistemas/fundermax.webp",
-      alt: "Edificio con fachada ventilada de panel fenólico",
+      image: "/photo/IMG_20250703_105000.webp",
+      alt: "Obra de VentiX: edificio de viviendas con panel en tonos beige",
       desc: "Panel compacto muy resistente a la humedad y a los impactos, en colores lisos y acabados tipo madera.",
       puntos: ["Resistente a la humedad", "Acabado tipo madera", "Poco mantenimiento"],
     },
     {
       id: "chapa",
       name: "Chapa",
-      image: "/sistemas/chapa.webp",
-      alt: "Edificio con fachada de chapa grecada y paneles perforados de colores",
+      image: "/photo/IMG_20260529_122626.webp",
+      alt: "Obra de VentiX: fachada de chapa grecada en tono verde",
       desc: "Chapa grecada, lisa o perforada para naves y edificios singulares, con un aspecto industrial y actual.",
       puntos: ["Aspecto industrial", "Perforada o grecada", "Para naves y edificios singulares"],
     },
@@ -484,7 +484,7 @@ function FinishesSelector() {
           </div>
         </div>
         <p className="mt-6 text-sm text-white/50">
-          Fotografías de ejemplo de fabricantes y del sector, no obras de VentiX.
+          Fotografías de obras reales de VentiX. El acabado concreto de cada proyecto se define según el edificio y el presupuesto.
         </p>
       </div>
     </section>
@@ -498,49 +498,31 @@ function MaterialsRow() {
       name: "Favemanc",
       tipo: "Cerámica",
       desc: "Piezas cerámicas de gran formato con fijación mecánica oculta. Acabados y relieves muy variados.",
-      image: "/sistemas/favemanc.webp",
-      alt: "Edificio con fachada ventilada cerámica Favemanc de piezas con relieve",
-      fuente: "Favemanc / Gresmanc Group",
     },
     {
       name: "Faveker",
       tipo: "Cerámica",
       desc: "Cerámica técnica para fachada ventilada, muy usada en rehabilitación de edificios de viviendas.",
-      image: "/sistemas/faveker.webp",
-      alt: "Edificio residencial rehabilitado con fachada ventilada cerámica Faveker",
-      fuente: "Faveker / Gres Aragón",
     },
     {
       name: "Buchtal",
       tipo: "Cerámica",
       desc: "Cerámica arquitectónica de Agrob Buchtal, con formatos y acabados especiales para cada proyecto.",
-      image: "/sistemas/buchtal.webp",
-      alt: "Edificio con fachada ventilada cerámica Buchtal con dibujo geométrico",
-      fuente: "Agrob Buchtal",
     },
     {
       name: "Louvelia",
       tipo: "Subestructura y fijaciones",
       desc: "Sistemas de subestructura y fijación oculta que sujetan el revestimiento a la fachada.",
-      image: "/sistemas/louvelia.webp",
-      alt: "Edificio alto con fachada ventilada montada con subestructura Louvelia",
-      fuente: "Louvelia",
     },
     {
       name: "STACBOND",
       tipo: "Composite de aluminio",
       desc: "Panel composite para bandejas y placa, con despieces a medida y acabados metálicos.",
-      image: "/sistemas/stacbond.webp",
-      alt: "Edificio con fachada ventilada de panel composite STACBOND azul",
-      fuente: "STACBOND",
     },
     {
       name: "Fundermax",
       tipo: "Fenólico HPL",
       desc: "Panel fenólico compacto, resistente a la humedad y a los impactos, en colores y acabados tipo madera.",
-      image: "/sistemas/fundermax.webp",
-      alt: "Edificio con fachada ventilada de panel fenólico Fundermax en tono cobre",
-      fuente: "Fundermax",
     },
   ] as const;
 
@@ -553,8 +535,8 @@ function MaterialsRow() {
             <span className="block text-accent">que montamos</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Ejemplos de los sistemas de montaje con los que trabajamos. Si su proyecto lleva
-            otro sistema o material, consúltenos: lo valoramos a partir de los planos.
+            Sistemas de montaje con los que trabajamos en nuestras obras. Si su proyecto
+            lleva otro sistema o material, consúltenos: lo valoramos a partir de los planos.
           </p>
         </div>
 
@@ -562,18 +544,9 @@ function MaterialsRow() {
           {sistemas.map((sistema) => (
             <article
               key={sistema.name}
-              className="overflow-hidden rounded-[20px] border border-border bg-white"
+              className="overflow-hidden rounded-[20px] border border-border bg-[#0a1730]"
             >
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={sistema.image}
-                  alt={sistema.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <div className="p-5">
+              <div className="p-6">
                 <p className="text-sm uppercase tracking-wide text-accent font-medium">
                   {sistema.tipo}
                 </p>
@@ -585,9 +558,8 @@ function MaterialsRow() {
         </div>
 
         <p className="mt-6 text-sm text-muted">
-          Fotografías de ejemplo de los fabricantes: Favemanc/Gresmanc Group, Faveker/Gres
-          Aragón, Agrob Buchtal, Louvelia, STACBOND y Fundermax. No son obras de VentiX; nuestras
-          obras reales están en la galería.
+          En esta web solo mostramos fotografías de obras de VentiX; puede verlas en la
+          galería de obras realizadas.
         </p>
       </div>
     </section>
@@ -691,6 +663,16 @@ function ExperienceSection() {
 function TechnicalContent() {
   const services = [
     {
+      icon: Eye,
+      title: "Estudio y diagnóstico",
+      desc: "Revisamos el edificio, los planos y el estado de la fachada existente para definir la solución: sistema, aislamiento y acabado que mejor encajan en cada caso.",
+    },
+    {
+      icon: PaintRoller,
+      title: "Elección de materiales",
+      desc: "Composite, cerámica, fenólico o chapa, con sus colores y despieces. Le orientamos según el edificio, el uso y el presupuesto, y lo dejamos claro por escrito.",
+    },
+    {
       icon: Ruler,
       title: "Replanteo y medición",
       desc: "Comprobamos planos, cotas y niveles sobre el terreno y preparamos el despiece antes de montar la primera pieza.",
@@ -703,26 +685,31 @@ function TechnicalContent() {
     {
       icon: HardHat,
       title: "Revestimiento y remates",
-      desc: "Colocación del acabado —composite, cerámica, fenólico o chapa— y remate de huecos, esquinas y encuentros.",
+      desc: "Colocación del acabado y remate de huecos, esquinas, recercados, vierteaguas, albardillas y encuentros con cubierta y planta baja.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Supervisión y entrega",
+      desc: "Control de niveles, juntas y remates durante el montaje, obra documentada por fases y 2 años de garantía escrita en la mano de obra.",
     },
   ] as const;
 
   const montajeSteps = [
     {
       title: "Replanteo",
-      desc: "Medición y marcado de ejes, cotas y despiece sobre la fachada.",
+      desc: "Medición del paramento, marcado de ejes y cotas y preparación del despiece de placas y remates.",
     },
     {
       title: "Subestructura",
-      desc: "Ménsulas y perfilería de aluminio ancladas al paramento, a plomo y a nivel.",
+      desc: "Ménsulas y perfilería de aluminio ancladas al soporte y reguladas a plomo y a nivel, salvando los desplomes de la fachada existente.",
     },
     {
       title: "Aislamiento",
-      desc: "Paneles de aislamiento fijados por el exterior, sin puentes térmicos innecesarios.",
+      desc: "Aislamiento continuo fijado por el exterior y cámara de aire ventilada: el aire asciende por efecto chimenea y ayuda a evacuar la humedad.",
     },
     {
       title: "Revestimiento",
-      desc: "Revestimiento final con su cámara de aire ventilada y todos los remates cerrados.",
+      desc: "Colocación del revestimiento final —composite, cerámica, fenólico o chapa— con recercados, vierteaguas, albardillas y todos los encuentros cerrados.",
     },
   ];
 
@@ -762,7 +749,7 @@ function TechnicalContent() {
           Así se evitan esperas, solapes y responsabilidades diluidas entre gremios.
         </p>
 
-        <div className="grid gap-y-12 md:grid-cols-3 md:gap-x-8 lg:gap-x-10 mb-16 lg:mb-20">
+        <div className="grid gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:gap-x-8 lg:gap-x-10 mb-16 lg:mb-20">
           {services.map(({ title, desc, icon: Icon }) => (
             <div key={title} className="relative">
               <Icon className="w-12 h-12 text-accent mb-5" weight="duotone" />
@@ -991,12 +978,12 @@ function RehabilitationSection() {
     {
       icon: Drop,
       title: "Patologías de humedad",
-      desc: "La cámara ventilada ayuda a evacuar la humedad y protege el muro de la lluvia directa.",
+      desc: "La cámara ventilada ayuda a evacuar la humedad, protege el muro de la lluvia directa y ataca las filtraciones y condensaciones de la envolvente.",
     },
     {
       icon: Wind,
       title: "Fachadas ventiladas",
-      desc: "Sistema completo sobre la fachada existente, adaptado al soporte y a cada proyecto.",
+      desc: "Sistema completo sobre la fachada existente, adaptado al soporte: subestructura regulable, aislamiento, cámara de aire y revestimiento nuevo.",
     },
   ] as const;
 
@@ -1009,7 +996,9 @@ function RehabilitationSection() {
         </h2>
         <p className="text-muted leading-relaxed max-w-2xl mb-8 lg:mb-10">
           Para comunidades de propietarios y edificios existentes que necesitan aislar,
-          renovar su imagen o resolver problemas de humedad en la envolvente.
+          renovar su imagen o resolver humedades y filtraciones. El sistema se monta sobre
+          la fachada actual, sin demoler el muro y trabajando desde el exterior, con mucha
+          menos molestia para los vecinos.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-4 lg:gap-5">
@@ -1103,10 +1092,20 @@ function BeforeAfterSection() {
                 after={project.after}
                 title={project.title}
               />
-              <p className="mt-4 leading-relaxed">
+              <p className="mt-4 text-sm uppercase tracking-wide text-accent font-medium">{project.tipo}</p>
+              <p className="mt-1 leading-relaxed">
                 <strong className="font-headline text-xl uppercase text-white">{project.title}</strong>{" "}
                 <span className="text-muted">{project.desc}</span>
               </p>
+              <p className="mt-2 text-base text-muted leading-relaxed">{project.trabajo}</p>
+              <ul className="mt-3 space-y-1.5">
+                {project.detalles.map((detalle) => (
+                  <li key={detalle} className="flex items-start gap-2 text-sm text-muted">
+                    <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" weight="duotone" />
+                    {detalle}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
@@ -1373,8 +1372,43 @@ function WorkZoneMap() {
 
 
 function VisitCTA() {
+  const canales = [
+    {
+      icon: Phone,
+      title: "Llamada",
+      desc: "Para contar su caso y resolver dudas en el momento: tipo de edificio, plazos y qué solución encaja.",
+      href: PHONE_HREF,
+      cta: PHONE,
+    },
+    {
+      icon: WhatsappLogo,
+      title: "WhatsApp",
+      desc: "El canal más rápido para enviar dirección, fotos de la fachada y medidas aproximadas y pedir la primera valoración.",
+      href: WHATSAPP_HREF,
+      cta: "Escribir por WhatsApp",
+    },
+    {
+      icon: EnvelopeSimple,
+      title: "Correo",
+      desc: "Para enviar planos, mediciones y documentación de la obra, sobre todo en presupuestos para constructoras.",
+      href: EMAIL_HREF,
+      cta: EMAIL,
+    },
+  ] as const;
   return (
     <section className="mx-4 sm:mx-6 mb-8 lg:mb-6">
+      <div className="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-4 lg:gap-5 mb-6">
+        {canales.map(({ icon: Icon, title, desc, href, cta }) => (
+          <article key={title} className="rounded-[24px] border border-border bg-[#0a1730] p-6">
+            <Icon className="w-10 h-10 text-accent mb-4" weight="duotone" />
+            <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-2">{title}</h3>
+            <p className="text-base text-muted leading-relaxed mb-4">{desc}</p>
+            <a href={href} {...(title === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-medium text-white hover:text-[#e3bc45] transition-colors break-all">
+              {cta}
+            </a>
+          </article>
+        ))}
+      </div>
       <div className="max-w-[1200px] mx-auto rounded-[32px] bg-accent p-8 sm:p-10 lg:p-12 shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
           <div className="max-w-2xl">

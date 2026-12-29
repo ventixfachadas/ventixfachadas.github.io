@@ -20,20 +20,49 @@ export const metadata: Metadata = {
 };
 
 const SISTEMAS = [
-  "Composite de aluminio, en bandejas y placa",
-  "Cerámica técnica tipo Buchtal",
-  "Panel fenólico y remates en chapa",
-  "Subestructura de aluminio: ménsulas y perfilería",
-  "Aislamiento exterior y cámara ventilada",
-  "Recercados de ventanas, vierteaguas y albardillas",
-  "Replanteo y despiece de placas incluidos en el montaje",
+  {
+    title: "Composite de aluminio",
+    desc: "En bandeja, placa pegada o remachada, con despiece a medida y remates del mismo panel.",
+  },
+  {
+    title: "Cerámica técnica",
+    desc: "Sistemas tipo Buchtal, Favemanc o Faveker, con fijación mecánica u oculta según proyecto.",
+  },
+  {
+    title: "Fenólico y chapa",
+    desc: "Panel fenólico HPL y chapa grecada, lisa o perforada, incluidos los remates especiales.",
+  },
+  {
+    title: "Subestructura y aislamiento",
+    desc: "Ménsulas y perfilería de aluminio a plomo y a nivel, aislamiento exterior y cámara ventilada.",
+  },
+  {
+    title: "Remates completos",
+    desc: "Recercados de ventanas, vierteaguas, albardillas, esquinas y encuentros con cubierta y planta baja.",
+  },
+  {
+    title: "Replanteo y despiece",
+    desc: "Medición en obra, replanteo de ejes y despiece de placas incluidos en el montaje.",
+  },
 ];
 
 const PASOS = [
-  "Nos envía los planos o la medición de la obra.",
-  "Le devolvemos el presupuesto de mano de obra por m² y metros lineales, con lo que incluye y lo que no, bien claro.",
-  "Acordamos fecha de entrada y ritmo de ejecución por fases.",
-  "Montamos con cuadrilla propia y supervisión en cada fase hasta la entrega.",
+  {
+    title: "Planos o medición",
+    desc: "Nos envía los planos, la medición o las fotos de la fachada por correo o WhatsApp.",
+  },
+  {
+    title: "Presupuesto claro",
+    desc: "Presupuesto de mano de obra por m² y metros lineales, con inclusiones y exclusiones por escrito: qué montamos nosotros y qué aporta la constructora.",
+  },
+  {
+    title: "Fechas y ritmo",
+    desc: "Acordamos fecha de entrada, ritmo de ejecución por fases y coordinación con el resto de gremios de la obra.",
+  },
+  {
+    title: "Montaje supervisado",
+    desc: "Cuadrilla propia con supervisión en cada fase, obra documentada y entrega con 2 años de garantía en la mano de obra.",
+  },
 ];
 
 export default function ParaConstructorasPage() {
@@ -81,11 +110,14 @@ export default function ParaConstructorasPage() {
                 <h2 className="font-headline text-2xl uppercase mb-5">
                   Sistemas que montamos
                 </h2>
-                <ul className="space-y-3 text-muted leading-relaxed">
+                <ul className="space-y-4 leading-relaxed">
                   {SISTEMAS.map((item) => (
-                    <li key={item} className="flex gap-3">
+                    <li key={item.title} className="flex gap-3">
                       <span className="text-accent font-semibold">—</span>
-                      <span>{item}</span>
+                      <span>
+                        <strong className="block font-headline text-lg uppercase text-white">{item.title}</strong>
+                        <span className="text-muted">{item.desc}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -93,13 +125,16 @@ export default function ParaConstructorasPage() {
 
               <div>
                 <h2 className="font-headline text-2xl uppercase mb-5">Cómo trabajamos</h2>
-                <ol className="space-y-4 text-muted leading-relaxed">
+                <ol className="space-y-5 leading-relaxed">
                   {PASOS.map((paso, i) => (
-                    <li key={paso} className="flex gap-4">
+                    <li key={paso.title} className="flex gap-4">
                       <span className="font-headline text-2xl text-accent leading-none">
                         {i + 1}
                       </span>
-                      <span>{paso}</span>
+                      <span>
+                        <strong className="block font-headline text-lg uppercase text-white">{paso.title}</strong>
+                        <span className="text-muted">{paso.desc}</span>
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -112,11 +147,23 @@ export default function ParaConstructorasPage() {
                   Documentación al día
                 </h2>
                 <p className="text-muted leading-relaxed">
-                  VentiX S. Coop, con seguros de responsabilidad civil, prevención de riesgos
-                  laborales (PRL) y formación de trabajo en altura del personal. Documentación
-                  disponible para la coordinación de actividades empresariales antes de entrar
-                  en obra.
+                  VentiX S. Coop, cooperativa de trabajo asociado de Pamplona. Antes de entrar
+                  en obra aportamos la documentación para la coordinación de actividades
+                  empresariales:
                 </p>
+                <ul className="mt-4 space-y-2 text-muted leading-relaxed">
+                  {[
+                    "Seguro de responsabilidad civil en vigor",
+                    "Prevención de riesgos laborales (PRL) y evaluación de la obra",
+                    "Formación de trabajo en altura del personal de montaje",
+                    "Documentación de empresa y de la cuadrilla para la CAE",
+                  ].map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="text-accent font-semibold">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div>
                 <h2 className="font-headline text-2xl uppercase mb-4">Zona de trabajo</h2>

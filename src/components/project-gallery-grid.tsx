@@ -64,21 +64,21 @@ export function ProjectGalleryGrid({
             : "grid grid-cols-1 sm:grid-cols-2 gap-4"
         }
       >
-        {photos.map((src, index) => (
+        {photos.map((photo, index) => (
+          <figure key={photo.src} className="min-w-0">
           <button
-            key={src}
             type="button"
             onClick={() => setActiveIndex(index)}
-            className={`group relative overflow-hidden bg-white border border-border text-left cursor-pointer ${
+            className={`group relative block w-full overflow-hidden bg-white border border-border text-left cursor-pointer ${
               isCompact
                 ? "aspect-[5/4] rounded-[14px]"
                 : "aspect-[4/3] rounded-[20px]"
             }`}
-            aria-label={`Ampliar fotografía ${startIndex + index + 1} de obra de fachada ventilada`}
+            aria-label={`Ampliar fotografía: ${photo.title}`}
           >
             <Image
-              src={src}
-              alt={`Obra de fachada ventilada ejecutada por VentiX, fotografía ${startIndex + index + 1}`}
+              src={photo.src}
+              alt={`${photo.title}. ${photo.desc}`}
               fill
               sizes={
                 isCompact
@@ -89,6 +89,15 @@ export function ProjectGalleryGrid({
             />
             <span className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
           </button>
+          <figcaption className={isCompact ? "mt-2" : "mt-3"}>
+            <strong className={`block font-headline uppercase leading-tight text-white ${isCompact ? "text-base" : "text-xl"}`}>
+              {photo.title}
+            </strong>
+            <span className={`mt-1 block text-muted leading-relaxed ${isCompact ? "text-sm line-clamp-3" : "text-base"}`}>
+              {photo.desc}
+            </span>
+          </figcaption>
+          </figure>
         ))}
       </div>
 
@@ -138,12 +147,12 @@ export function ProjectGalleryGrid({
           )}
 
           <div
-            className="relative w-full max-w-5xl h-[70vh] sm:h-[80vh]"
+            className="relative w-full max-w-5xl h-[58vh] sm:h-[68vh] -mt-16"
             onClick={(event) => event.stopPropagation()}
           >
             <Image
-              src={photos[activeIndex]}
-              alt={`Obra de fachada ventilada ejecutada por VentiX, fotografía ${startIndex + activeIndex + 1} ampliada`}
+              src={photos[activeIndex].src}
+              alt={`${photos[activeIndex].title}. ${photos[activeIndex].desc}`}
               fill
               sizes="100vw"
               className="object-contain"
@@ -151,9 +160,17 @@ export function ProjectGalleryGrid({
             />
           </div>
 
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/80 text-sm">
-            {startIndex + activeIndex + 1} / {startIndex + photos.length}
-          </p>
+          <div className="absolute bottom-4 left-1/2 w-[min(92vw,760px)] -translate-x-1/2 text-center">
+            <p className="font-headline text-lg uppercase leading-tight text-white">
+              {photos[activeIndex].title}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-white/75">
+              {photos[activeIndex].desc}
+            </p>
+            <p className="mt-2 text-sm text-white/60">
+              {startIndex + activeIndex + 1} / {startIndex + photos.length}
+            </p>
+          </div>
         </div>
       )}
     </>
