@@ -18,12 +18,12 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-2 pb-2 pointer-events-none">
-      <div className="max-w-[1200px] mx-auto pointer-events-auto">
-        <div className="bg-white rounded-2xl lg:rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-5 h-[56px] flex items-center gap-2 sm:gap-4 min-w-0">
+    <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-2 pb-2 pointer-events-none flex justify-center">
+      <div className="w-[min(86vw,320px)] lg:w-full lg:max-w-[980px] mx-auto pointer-events-auto">
+        <div className="bg-white rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-4 h-[44px] lg:h-[48px] flex items-center justify-center gap-2 sm:gap-3 min-w-0">
           <Link href="/" className="flex items-center justify-center flex-1 lg:flex-none min-w-0" aria-label="VentiX, inicio">
             <VentixLogo
-              className="w-[72%] max-w-[260px] lg:w-[220px] xl:w-[250px] h-[32px]"
+              className="w-[68%] max-w-[190px] lg:w-[180px] xl:w-[200px] h-[24px] lg:h-[26px]"
               priority
               style={{ objectFit: "fill" }}
             />
