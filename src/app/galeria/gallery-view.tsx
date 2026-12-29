@@ -16,12 +16,12 @@ export function GalleryView() {
         <section className="py-10 lg:py-16 bg-white">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <h1 className="section-title mb-3">
-              <span className="text-accent">Ejecución del trabajo</span>
-              <span className="block">de manera transparente</span>
+              <span className="text-accent">Obras</span>
+              <span className="block">realizadas</span>
             </h1>
             <p className="text-muted mb-2 max-w-2xl">
-              Una selección de proyectos realizados en Navarra que reflejan nuestra forma de
-              trabajar.
+              Obras reales ejecutadas por nuestra cuadrilla en Pamplona, Navarra y
+              alrededores. Pulse una fotografía para verla ampliada.
             </p>
             <p className="text-base text-muted mb-8">
               {PROJECT_PHOTOS.length} fotografías de obras reales
@@ -37,8 +37,8 @@ export function GalleryView() {
               ¿Quiere un resultado similar en su edificio?
             </h2>
             <p className="text-white/85 mb-6 max-w-xl mx-auto">
-              Solicite presupuesto sin compromiso y le asesoramos sobre la mejor solución de
-              fachada ventilada.
+              Pida presupuesto sin compromiso y le orientamos sobre la mejor solución de fachada
+              ventilada para su edificio.
             </p>
             <a
               href={WHATSAPP_HREF}

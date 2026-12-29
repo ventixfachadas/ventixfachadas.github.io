@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { GalleryView } from "./gallery-view";
 
 export const metadata: Metadata = {
-  title: "Galería de trabajos | VentiX",
+  title: "Obras realizadas: galería de fachadas ventiladas",
+  alternates: { canonical: "/galeria" },
   description:
-    "Proyectos de fachadas ventiladas realizados en Navarra. Fotografías de obras que reflejan nuestra forma de trabajar.",
+    "Fotografías de obras reales de fachada ventilada ejecutadas por VentiX en Pamplona, Navarra y alrededores: composite, cerámica, fenólico y chapa."
 };
 
 export default function GaleriaPage() {

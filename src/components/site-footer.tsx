@@ -7,7 +7,6 @@ import {
   MapPin,
   Clock,
   WhatsappLogo,
-  InstagramLogo,
 } from "@phosphor-icons/react";
 import { VentixLogo } from "@/components/ventix-logo";
 import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP_HREF } from "@/lib/site";
@@ -22,7 +21,7 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-footer text-white pb-36 lg:pb-0">
+    <footer className="bg-footer text-white pb-6 lg:pb-0">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="pt-14 lg:pt-20 pb-10 lg:pb-14 border-b border-white/10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
@@ -31,8 +30,8 @@ export function SiteFooter() {
                 ¿Hablamos de su proyecto?
               </p>
               <p className="text-white/55 text-lg leading-relaxed">
-                Llámenos y le orientamos sobre la mejor solución de fachada ventilada para su
-                edificio.
+                Llámenos o escríbanos por WhatsApp y le orientamos sobre la mejor solución para su
+                edificio u obra.
               </p>
             </div>
             <a
@@ -58,8 +57,8 @@ export function SiteFooter() {
               <VentixLogo className="h-12 sm:h-14 w-auto" />
             </Link>
             <p className="mt-4 text-white/55 text-base leading-relaxed max-w-xs">
-              Diseño, montaje y rehabilitación de fachadas ventiladas desde Pamplona en Navarra y
-              alrededores, en un radio de 150 km.
+              Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y
+              chapa. Pamplona, Navarra y 150 km a la redonda.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -68,16 +67,9 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center hover:opacity-90 transition-opacity"
-                aria-label="WhatsApp"
+                aria-label="Contactar con VentiX por WhatsApp"
               >
                 <WhatsappLogo className="w-5 h-5 text-white" weight="fill" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramLogo className="w-5 h-5 text-white" />
               </a>
             </div>
           </div>

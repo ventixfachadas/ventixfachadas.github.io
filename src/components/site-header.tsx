@@ -1,6 +1,6 @@
 "use client";
 
-import { List, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
+import { List, Phone, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import { VentixLogo } from "@/components/ventix-logo";
@@ -28,7 +28,7 @@ export function SiteHeader() {
             />
           </Link>
 
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-5 xl:gap-6 min-w-0">
+          <nav aria-label="Menú principal" className="hidden lg:flex flex-1 items-center justify-center gap-5 xl:gap-6 min-w-0">
             {NAV_LINKS.map(([label, href]) => (
               <Link
                 key={href}
@@ -45,7 +45,9 @@ export function SiteHeader() {
               type="button"
               onClick={() => setOpen(!open)}
               className="lg:hidden p-2 -mr-1"
-              aria-label="Menu"
+              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={open}
+              aria-controls="menu-movil"
             >
               {open ? <X className="w-6 h-6" /> : <List className="w-6 h-6" />}
             </button>
@@ -53,7 +55,7 @@ export function SiteHeader() {
         </div>
 
         {open && (
-          <nav className="mt-2 bg-white rounded-2xl shadow-lg border border-border p-4 lg:hidden">
+          <nav id="menu-movil" aria-label="Menú principal" className="mt-2 bg-white rounded-2xl shadow-lg border border-border p-4 lg:hidden">
             {NAV_LINKS.map(([label, href]) => (
               <Link
                 key={href}

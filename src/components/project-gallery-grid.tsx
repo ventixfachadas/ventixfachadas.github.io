@@ -74,11 +74,11 @@ export function ProjectGalleryGrid({
                 ? "aspect-[5/4] rounded-[14px]"
                 : "aspect-[4/3] rounded-[20px]"
             }`}
-            aria-label={`Abrir proyecto ${startIndex + index + 1}`}
+            aria-label={`Ampliar fotografía ${startIndex + index + 1} de obra de fachada ventilada`}
           >
             <Image
               src={src}
-              alt={`Proyecto de fachada ventilada en Navarra ${startIndex + index + 1}`}
+              alt={`Obra de fachada ventilada ejecutada por VentiX, fotografía ${startIndex + index + 1}`}
               fill
               sizes={
                 isCompact
@@ -97,11 +97,12 @@ export function ProjectGalleryGrid({
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Vista ampliada del proyecto"
+          aria-label="Vista ampliada de la fotografía de obra"
           onClick={close}
         >
           <button
             type="button"
+            autoFocus
             onClick={close}
             className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
             aria-label="Cerrar"
@@ -118,7 +119,7 @@ export function ProjectGalleryGrid({
                   showPrev();
                 }}
                 className="absolute left-3 sm:left-6 z-10 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Proyecto anterior"
+                aria-label="Fotografía anterior"
               >
                 <CaretLeft className="w-6 h-6" weight="bold" />
               </button>
@@ -129,7 +130,7 @@ export function ProjectGalleryGrid({
                   showNext();
                 }}
                 className="absolute right-3 sm:right-6 z-10 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Proyecto siguiente"
+                aria-label="Fotografía siguiente"
               >
                 <CaretRight className="w-6 h-6" weight="bold" />
               </button>
@@ -142,7 +143,7 @@ export function ProjectGalleryGrid({
           >
             <Image
               src={photos[activeIndex]}
-              alt={`Proyecto de fachada ventilada en Navarra ${startIndex + activeIndex + 1}`}
+              alt={`Obra de fachada ventilada ejecutada por VentiX, fotografía ${startIndex + activeIndex + 1} ampliada`}
               fill
               sizes="100vw"
               className="object-contain"

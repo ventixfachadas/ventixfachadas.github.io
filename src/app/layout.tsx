@@ -16,29 +16,39 @@ const barlow = Barlow({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ventixfachadas.com",
   ),
-  title: "VentiX - Fachadas Ventiladas en Navarra",
+  title: {
+    default: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
+    template: "%s | VentiX",
+  },
   description:
-    "Diseño, suministro, instalación y rehabilitación de sistemas de fachada ventilada para edificios residenciales, comerciales e industriales en Navarra.",
+    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y chapa en Pamplona, Navarra y 150 km a la redonda. Cuadrilla propia y 2 años de garantía en mano de obra.",
   keywords: [
-    "fachada ventilada",
-    "rehabilitación fachadas",
-    "Navarra",
-    "aislamiento térmico",
-    "eficiencia energética",
+    "fachada ventilada Pamplona",
+    "montaje fachada ventilada Navarra",
+    "rehabilitación de fachadas",
+    "fachada composite",
+    "fachada cerámica",
+    "mano de obra fachada ventilada",
   ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "VentiX - Fachadas Ventiladas en Navarra",
+    type: "website",
+    locale: "es_ES",
+    siteName: "VentiX",
+    url: "/",
+    title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Diseño, suministro, instalación y rehabilitación de sistemas de fachada ventilada en Navarra.",
-    images: [{ url: "/og-ventix.jpg", width: 1200, height: 630, alt: "VentiX - Fachadas ventiladas en Pamplona" }],
+      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Pamplona y 150 km a la redonda.",
+    images: [{ url: "/og-ventix.jpg", width: 1200, height: 630, alt: "VentiX, fachadas ventiladas en Pamplona" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VentiX - Fachadas Ventiladas en Navarra",
+    title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Diseño, suministro, instalación y rehabilitación de sistemas de fachada ventilada en Navarra.",
+      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Pamplona y 150 km a la redonda.",
     images: ["/og-ventix.jpg"],
   },
 };
@@ -54,6 +64,31 @@ export default function RootLayout({
         className="min-h-[100dvh] flex flex-col antialiased"
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "VentiX S. Coop",
+              url: "https://ventixfachadas.com",
+              telephone: "+34697480730",
+              email: "ventixfachadas@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Calle Río Salado 4 bajo",
+                postalCode: "31005",
+                addressLocality: "Pamplona",
+                addressRegion: "Navarra",
+                addressCountry: "ES",
+              },
+              areaServed: "Pamplona, Navarra y 150 km a la redonda",
+              openingHours: "Mo-Fr 08:00-18:00",
+              description:
+                "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y chapa.",
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

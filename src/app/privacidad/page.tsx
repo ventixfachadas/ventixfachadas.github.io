@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <LegalPage title="Política de privacidad" updatedAt="julio de 2026">
+    <LegalPage title="Política de privacidad" updatedAt="diciembre de 2026">
       <p>
         En VentiX nos comprometemos a proteger la privacidad de los usuarios que se ponen en
         contacto con nosotros a través de esta página web. En cumplimiento del Reglamento (UE)
@@ -60,9 +60,9 @@ export default function PrivacidadPage() {
 
       <h2>Destinatarios</h2>
       <p>
-        No cedemos sus datos a terceros, salvo obligación legal. Los datos podrán ser tratados por
-        proveedores de servicios tecnológicos que actúan como encargados del tratamiento y con las
-        debidas garantías.
+        No cedemos sus datos a terceros con fines comerciales. Si nos contacta por WhatsApp o
+        por correo electrónico, esos servicios tratarán su mensaje conforme a sus propias
+        políticas de privacidad. Fuera de eso, solo se comunicarían datos por obligación legal.
       </p>
 
       <h2>Sus derechos</h2>

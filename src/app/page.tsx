@@ -28,7 +28,7 @@ import {
 } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { CookieBanner } from "@/components/cookie-banner";
 import { ProjectGalleryGrid } from "@/components/project-gallery-grid";
@@ -68,8 +68,8 @@ function Hero() {
     <section className="relative">
       <div className="relative h-[100svh] min-h-[680px] lg:min-h-[820px] w-full">
         <Image
-          src="/photo/hero-edificio-azul-dorado-movil.jpg"
-          alt="Edificio moderno con fachada ventilada azul oscuro y luces doradas"
+          src="/photo/hero-edificio-azul-dorado-movil.webp"
+          alt="Edificio con fachada ventilada en tonos azules al atardecer"
           fill
           sizes="100vw"
           className="object-cover object-[68%_center] sm:hidden"
@@ -77,7 +77,7 @@ function Hero() {
         />
         <Image
           src={HERO_IMAGE}
-          alt="Edificio moderno con fachada ventilada azul oscuro y luces doradas"
+          alt="Edificio con fachada ventilada en tonos azules al atardecer"
           fill
           sizes="100vw"
           className="hidden object-cover object-center sm:block"
@@ -92,17 +92,17 @@ function Hero() {
               Pamplona, Navarra
             </span>
             <h1 className="font-headline text-white text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl drop-shadow-sm">
-              Su fachada ventilada, montada por especialistas
+              Fachadas ventiladas montadas por especialistas
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-white/85 max-w-xl leading-relaxed">
-              En VentiX solo hacemos fachadas ventiladas —composite, cerámica, fenólico y
-              chapa— y las montamos con cuadrilla propia. Así su obra avanza sin esperas,
-              con un único interlocutor y 2 años de garantía en la mano de obra.
+              Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico
+              y chapa con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
+              y 2 años de garantía en la mano de obra.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
             </div>
-            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia · Respuesta en 24 horas · Pamplona y 150 km a la redonda</p>
+            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia de 22 profesionales · Pamplona, Navarra y 150 km a la redonda</p>
           </div>
         </div>
       </div>
@@ -112,21 +112,30 @@ function Hero() {
 
 function ContactSideTab() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   const benefits = [
     { icon: Receipt, text: "Presupuesto gratuito y sin compromiso" },
     { icon: ChatCircleDots, text: "Respuesta en 24 horas" },
-    { icon: Buildings, text: "Diagnóstico inicial en su edificio" },
+    { icon: Buildings, text: "Valoración inicial de su edificio u obra" },
   ] as const;
 
   return (
     <div className="fixed right-0 top-[32%] z-50 flex items-start">
       {open ? (
-        <div className="w-[min(85vw,340px)] rounded-l-[24px] border border-r-0 border-[#c9a227]/50 bg-[#050d1f] p-6 text-white shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
+        <div id="panel-contacto" className="w-[min(85vw,340px)] rounded-l-[24px] border border-r-0 border-[#c9a227]/50 bg-[#050d1f] p-6 text-white shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
           <h2 className="font-headline text-2xl uppercase leading-tight mb-2">
-            Cuéntenos su obra y le respondemos en 24 horas
+            Cuéntenos su obra
           </h2>
           <p className="text-white/75 text-sm leading-relaxed mb-5">
-            Cuéntenos su edificio y le orientamos sobre la mejor solución de fachada ventilada para su caso.
+            Díganos qué edificio u obra tiene entre manos y le orientamos sobre la solución de fachada ventilada más adecuada.
           </p>
           <a href={PHONE_HREF} className="flex items-center gap-3 rounded-full border border-white/25 py-2 pl-2 pr-5 hover:border-[#c9a227] transition-colors">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#c9a227]">
@@ -164,6 +173,7 @@ function ContactSideTab() {
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
+          aria-controls="panel-contacto"
           aria-label={open ? "Cerrar contacto" : "Abrir contacto"}
           className="rounded-l-[10px] bg-[#c9a227] px-3 py-1.5 font-headline text-sm uppercase tracking-[0.14em] text-[#050d1f] shadow-[0_10px_30px_rgba(0,0,0,0.35)] [writing-mode:vertical-rl] hover:bg-[#e3bc45] transition-colors"
         >
@@ -328,29 +338,29 @@ function TrustWhy() {
       leftCards={[
         {
           icon: ShieldCheck,
-          title: "Materiales certificados",
-          desc: "Sistemas que garantizan durabilidad y rendimiento térmico del edificio.",
+          title: "Sistemas bien ejecutados",
+          desc: "Subestructura, aislamiento y revestimiento montados con replanteo y control en cada fase.",
         },
         {
           icon: Clock,
-          title: "Plazos cumplidos",
-          desc: "Entregamos cada fase del proyecto en los tiempos acordados.",
+          title: "Planificación por fases",
+          desc: "Acordamos la entrada en obra y el ritmo de ejecución antes de empezar.",
         },
       ]}
       rightCards={[
         {
           icon: Truck,
-          title: "Servicio integral",
-          desc: "Desde el estudio técnico hasta la entrega: diseño, suministro e instalación.",
+          title: "Un único interlocutor",
+          desc: "Replanteo, montaje y remates con el mismo equipo, sin pasar de mano en mano.",
         },
         {
           icon: HardHat,
-          title: "Equipo propio",
-          desc: "Montaje con personal especializado en fachadas ventiladas.",
+          title: "Cuadrilla propia",
+          desc: "22 profesionales especializados en fachadas ventiladas, sin subcontratar el montaje.",
         },
       ]}
       spotlightImage={TRUST_CENTER_IMAGE}
-      spotlightAlt="Rehabilitación de fachada ventilada en Navarra"
+      spotlightAlt="Montaje de fachada ventilada en una obra de Navarra"
       spotlightTitle="Supervisión en cada fase del montaje"
       spotlightSubtitle="Documentamos la obra para garantizar la calidad"
     />
@@ -379,19 +389,19 @@ function MaterialsRow() {
   const materials = [
     {
       name: "Cerámica",
-      desc: "Tipologías y sistemas de montaje con acabado duradero y gran variedad estética.",
+      desc: "Acabado cerámico duradero, con gran variedad de formatos y colores. Muy utilizado en rehabilitación y obra nueva.",
     },
     {
       name: "Composite",
-      desc: "Paneles ligeros de alto rendimiento, estables y de fácil mantenimiento.",
+      desc: "Panel de aluminio ligero y plano, ideal para bandejas, despieces a medida y acabados metálicos.",
     },
     {
       name: "Fenólico",
-      desc: "Paneles compactos con excelente comportamiento higrotérmico y dimensional.",
+      desc: "Panel compacto resistente a la humedad y a los impactos, con acabados tipo madera y colores lisos.",
     },
     {
       name: "Chapa",
-      desc: "Remates metálicos y soluciones técnicas para cerramientos y detalles de fachada.",
+      desc: "Cerramientos y remates metálicos: albardillas, vierteaguas, recercados y piezas especiales.",
     },
   ] as const;
 
@@ -404,9 +414,8 @@ function MaterialsRow() {
             <span className="block text-accent">con los que trabajamos</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Montaje de fachadas ventiladas desde Pamplona en Navarra y alrededores (150 km),
-            con distintos acabados: tipologías y sistemas de cerámica y composite, paneles
-            fenólicos y remates en chapa.
+            Trabajamos los acabados más habituales en obra nueva y rehabilitación. Si su
+            proyecto lleva otro sistema, consúltenos: lo valoramos a partir de los planos.
           </p>
         </div>
 
@@ -438,9 +447,9 @@ function ConstructorasBanner() {
             Mano de obra para constructoras
           </h2>
           <p className="text-white/85 max-w-2xl leading-relaxed">
-            Cuadrilla propia y especializada para montar su fachada ventilada sin parar su obra:
-            composite, cerámica, fenólico y chapa. Presupuesto de mano de obra en 48 horas,
-            por m² y metros lineales.
+            Cuadrilla propia y especializada en composite, cerámica, fenólico y chapa.
+            Presupuesto de mano de obra por m² y metros lineales, con lo que incluye y lo
+            que no, bien claro desde el principio.
           </p>
         </div>
         <Link href="/para-constructoras" className="btn-white shrink-0 self-start lg:self-center">
@@ -455,7 +464,7 @@ function ExperienceSection() {
   const points = [
     {
       title: "Protección",
-      desc: "La fachada envolvente protege la fachada original contra el calor, el frío y las lluvias. Gracias a su cámara de aire, se mantiene seco el interior y cumple con la función del aislamiento, manteniendo en su casa una temperatura constante.",
+      desc: "El nuevo cerramiento protege el edificio de la lluvia y del sol directo. La cámara de aire ventilada ayuda a evacuar la humedad y, junto con el aislamiento exterior, mejora el confort interior en invierno y en verano.",
     },
   ] as const;
 
@@ -469,7 +478,7 @@ function ExperienceSection() {
           <div className="relative rounded-[24px] overflow-hidden min-h-[340px] lg:min-h-full order-1 lg:order-none">
             <Image
               src={EMPRESA_IMAGE}
-              alt="Equipo de VentiX instalando una fachada ventilada en Navarra"
+              alt="Equipo de VentiX montando una fachada ventilada"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
@@ -478,23 +487,22 @@ function ExperienceSection() {
             <div className="absolute inset-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-end text-white">
               <span className="font-headline text-6xl leading-none opacity-40 mb-2">&rdquo;</span>
               <blockquote className="font-headline text-[clamp(1.125rem,2vw,1.5rem)] uppercase leading-tight max-w-md">
-                En VentiX somos especialistas en el diseño, montaje y rehabilitación de fachadas
-                ventiladas. Soluciones personalizadas, innovadoras y eficientes, con un equipo
-                cercano en cada paso del proyecto.
+                Solo hacemos fachadas ventiladas. Esa especialización se nota en el replanteo,
+                en los remates y en cómo queda la obra al entregarla.
               </blockquote>
             </div>
           </div>
 
           <div>
             <h2 className="section-title mb-4">
-              Descripción
-              <span className="block text-accent">de la empresa</span>
+              Quiénes
+              <span className="block text-accent">somos</span>
             </h2>
             <p className="text-muted leading-relaxed mb-8 lg:mb-10">
-              Acompañamos cada proyecto de principio a fin: estudio técnico, elección de materiales
-              y montaje con equipo propio. La fachada ventilada es un sistema de alto rendimiento
-              que mejora la protección, la durabilidad y la eficiencia energética, tanto en obra
-              nueva como en rehabilitación.
+              VentiX S. Coop es una cooperativa de Pamplona especializada en el montaje y la
+              rehabilitación de fachadas ventiladas. Ejecutamos entre 20.000 y 23.000 m² de
+              fachada al año con una cuadrilla propia de 22 profesionales, para constructoras,
+              comunidades de propietarios y promotores.
             </p>
 
             <div className="border-t border-border">
@@ -513,8 +521,8 @@ function ExperienceSection() {
                   <span>Navarra y más allá</span>
                 </h3>
                 <p className="text-muted leading-relaxed">
-                  Desde Pamplona actuamos en Navarra y alrededores en un radio de 150 km,
-                  con interés en ampliar nuestro radio de acción fuera de la comunidad.
+                  Trabajamos en Pamplona, toda Navarra, Gipuzkoa y localidades situadas en un
+                  radio de 150 km. Para obras de mayor volumen, consúltenos disponibilidad.
                 </p>
               </div>
             </div>
@@ -529,37 +537,37 @@ function TechnicalContent() {
   const services = [
     {
       icon: Ruler,
-      title: "Estudio y diseño",
-      desc: "Nos encargamos de comprobar los planos de las fachadas, las alturas y los niveles, antes de iniciar el replanteo.",
+      title: "Replanteo y medición",
+      desc: "Comprobamos planos, cotas y niveles sobre el terreno y preparamos el despiece antes de montar la primera pieza.",
     },
     {
       icon: Stack,
-      title: "Materiales y sistemas",
-      desc: "Una vez replanteado, empieza la colocación de las ménsulas, aislamiento, perfilería y, después, el remate final: piedra, composite, fenólico — lo que desea el cliente.",
+      title: "Subestructura y aislamiento",
+      desc: "Ménsulas, perfilería y aislamiento exterior colocados a plomo y a nivel: de ahí depende que el acabado quede bien.",
     },
     {
       icon: HardHat,
-      title: "Ejecución en obra",
-      desc: "Cada fachada es diferente: nos adaptamos a la petición del cliente y hacemos sus ideas realidad.",
+      title: "Revestimiento y remates",
+      desc: "Colocación del acabado —composite, cerámica, fenólico o chapa— y remate de huecos, esquinas y encuentros.",
     },
   ] as const;
 
   const montajeSteps = [
     {
       title: "Replanteo",
-      desc: "Replanteamiento por fachada existente.",
+      desc: "Medición y marcado de ejes, cotas y despiece sobre la fachada.",
     },
     {
       title: "Subestructura",
-      desc: "Colocación de la subestructura de anclaje sobre el paramento existente.",
+      desc: "Ménsulas y perfilería de aluminio ancladas al paramento, a plomo y a nivel.",
     },
     {
       title: "Aislamiento",
-      desc: "Instalación del aislamiento térmico por el exterior del edificio.",
+      desc: "Paneles de aislamiento fijados por el exterior, sin puentes térmicos innecesarios.",
     },
     {
       title: "Revestimiento",
-      desc: "Fijación del acabado exterior dejando la cámara de ventilación entre el aislamiento y el acabado de fachada.",
+      desc: "Revestimiento final con su cámara de aire ventilada y todos los remates cerrados.",
     },
   ];
 
@@ -569,21 +577,21 @@ function TechnicalContent() {
       icon: Leaf,
       title: "Eficiencia energética",
       summary:
-        "Mejora el comportamiento térmico en invierno y verano gracias al efecto chimenea de la cámara de aire. El aislamiento exterior reduce puentes térmicos y protege la estructura sin alterar tanto la vida interior en rehabilitación.",
+        "El aislamiento por el exterior y la cámara ventilada mejoran el comportamiento térmico en invierno y en verano y reducen los puentes térmicos. En rehabilitación, la obra se hace desde fuera, con mucha menos molestia para los vecinos.",
     },
     {
       id: "mejoras",
       icon: TrendUp,
       title: "Mejoras que aporta",
       summary:
-        "Ahorro energético, mayor confort interior y protección frente a lluvia, sol y viento. Permite renovar la estética del edificio con distintos acabados y materiales.",
+        "Más confort interior, mejor protección frente a lluvia y sol y una imagen renovada del edificio, con el acabado que mejor encaje en su entorno.",
     },
     {
       id: "mantenimiento",
       icon: Wrench,
       title: "Valor técnico y mantenimiento",
       summary:
-        "Sistema modular y revisable: sustitución de piezas, control de anclajes y limpieza del revestimiento. Útil en entornos húmedos o contaminados, y mejora el valor del inmueble.",
+        "Sistema por piezas, revisable y reparable: si una placa se daña, se sustituye sin rehacer la fachada. El mantenimiento se limita a revisiones y limpieza del revestimiento.",
     },
   ];
 
@@ -595,8 +603,8 @@ function TechnicalContent() {
           <span className="block text-accent">hacemos</span>
         </h2>
         <p className="text-muted leading-relaxed max-w-3xl mb-12 lg:mb-16">
-          Nos encargamos de todo el proceso de la fachada ventilada: desde el estudio inicial
-          hasta la ejecución final en obra, con un único interlocutor.
+          Del replanteo al último remate, con el mismo equipo y un único interlocutor.
+          Así se evitan esperas, solapes y responsabilidades diluidas entre gremios.
         </p>
 
         <div className="grid gap-y-12 md:grid-cols-3 md:gap-x-8 lg:gap-x-10 mb-16 lg:mb-20">
@@ -614,9 +622,9 @@ function TechnicalContent() {
             Montaje del sistema
           </h2>
           <p className="mt-4 text-white/90 leading-relaxed max-w-3xl">
-            El rendimiento de la fachada ventilada depende de la calidad de la instalación. Un
-            montaje bien ejecutado reduce incidencias, mejora la seguridad del conjunto y prolonga la
-            vida útil del cerramiento.
+            Una fachada ventilada rinde según cómo se monte. Un replanteo preciso y una
+            subestructura bien nivelada evitan piezas forzadas, juntas irregulares e incidencias
+            posteriores.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mt-8 lg:mt-10">
@@ -662,22 +670,22 @@ function RehabilitationSection() {
     {
       icon: ThermometerSimple,
       title: "Aislamiento térmico",
-      desc: "Mejora del comportamiento energético del edificio mediante soluciones de aislamiento exterior.",
+      desc: "Aislamiento por el exterior para mejorar el confort y reducir el gasto de calefacción y refrigeración.",
     },
     {
       icon: PaintRoller,
       title: "Renovación estética",
-      desc: "Renovación del aspecto del cerramiento con acabados modernos, duraderos y personalizados.",
+      desc: "Nueva imagen para el edificio, con acabados actuales y duraderos a elegir.",
     },
     {
       icon: Drop,
       title: "Patologías de humedad",
-      desc: "Corrección de filtraciones, humedad y otras patologías que afectan a la envolvente del edificio.",
+      desc: "La cámara ventilada ayuda a evacuar la humedad y protege el muro de la lluvia directa.",
     },
     {
       icon: Wind,
       title: "Fachadas ventiladas",
-      desc: "Ejecución de sistemas ventilados sobre edificios existentes, adaptados a cada soporte y proyecto.",
+      desc: "Sistema completo sobre la fachada existente, adaptado al soporte y a cada proyecto.",
     },
   ] as const;
 
@@ -689,8 +697,8 @@ function RehabilitationSection() {
           <span className="block text-accent">de fachadas</span>
         </h2>
         <p className="text-muted leading-relaxed max-w-2xl mb-8 lg:mb-10">
-          Soluciones completas para edificios existentes: aislamiento, estética, humedad y sistemas
-          ventilados.
+          Para comunidades de propietarios y edificios existentes que necesitan aislar,
+          renovar su imagen o resolver problemas de humedad en la envolvente.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-4 lg:gap-5">
@@ -723,18 +731,18 @@ function Guarantees() {
   const items = [
     {
       icon: ShieldCheck,
-      title: "Garantía de calidad",
-      desc: "En materiales y mano de obra",
+      title: "2 años de garantía",
+      desc: "Garantía escrita de 2 años en la mano de obra de montaje.",
     },
     {
       icon: Medal,
-      title: "Profesionales certificados",
-      desc: "Equipo con formación especializada",
+      title: "Cuadrilla propia",
+      desc: "22 profesionales especializados, sin subcontratar el montaje.",
     },
     {
       icon: Eye,
-      title: "Ejecución transparente",
-      desc: "Supervisión continua en cada fase del montaje",
+      title: "Supervisión en obra",
+      desc: "Control de replanteo, niveles y remates en cada fase del montaje.",
     },
   ];
 
@@ -772,8 +780,7 @@ function BeforeAfterSection() {
             <span className="block text-accent">y después</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            El resultado de una fachada ventilada se ve en la transformación del edificio: protección,
-            estética y eficiencia.
+            Deslice para comparar el edificio antes y después de la rehabilitación.
           </p>
         </div>
 
@@ -801,11 +808,11 @@ function WorkGallery() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-8 mb-8">
           <div className="max-w-2xl">
             <h2 className="section-title mb-3">
-              <span className="text-accent">Ejecución del trabajo</span>
-              <span className="block">de manera transparente</span>
+              <span className="text-accent">Obras</span>
+              <span className="block">realizadas</span>
             </h2>
             <p className="text-muted leading-relaxed">
-              Una selección de proyectos que reflejan nuestra forma de trabajar.
+              Fotografías de obras reales ejecutadas por nuestra cuadrilla.
             </p>
           </div>
           <Link
@@ -819,7 +826,7 @@ function WorkGallery() {
         <ProjectGalleryGrid limit={GALLERY_PREVIEW_COUNT} variant="compact" />
 
         <p className="mt-5 text-base text-muted">
-          {GALLERY_PREVIEW_COUNT} de {PROJECT_PHOTOS.length} proyectos en la galería
+          {GALLERY_PREVIEW_COUNT} de {PROJECT_PHOTOS.length} fotografías en la galería
         </p>
       </div>
     </section>
@@ -832,23 +839,31 @@ function FAQ() {
   const faqs = [
     {
       q: "¿Qué es una fachada ventilada?",
-      a: "Un cerramiento exterior con subestructura, aislamiento, revestimiento y cámara de aire ventilada entre capas.",
+      a: "Es un cerramiento formado por subestructura de aluminio, aislamiento exterior, una cámara de aire ventilada y el revestimiento final (composite, cerámica, fenólico o chapa). La cámara ayuda a evacuar la humedad y mejora el comportamiento térmico del edificio.",
     },
     {
       q: "¿Qué materiales utilizáis?",
-      a: "Cerámica, composite, paneles fenólicos y remates en chapa, según las necesidades de cada proyecto.",
+      a: "Composite de aluminio, cerámica, panel fenólico y chapa, además de subestructura, aislamiento y remates. La elección depende del proyecto, del presupuesto y del acabado buscado.",
     },
     {
       q: "¿Cuánto mejora la eficiencia energética?",
-      a: "Reduce pérdidas de calor en invierno y sobrecalentamiento en verano gracias al efecto chimenea de la cámara de aire.",
+      a: "El aislamiento exterior continuo reduce las pérdidas de calor en invierno y la cámara ventilada limita el sobrecalentamiento en verano. La mejora concreta depende del estado actual del edificio y del espesor de aislamiento.",
     },
     {
       q: "¿Realizáis rehabilitación de fachadas?",
-      a: "Sí, en edificios existentes: aislamiento, renovación estética, humedad y fachadas ventiladas.",
+      a: "Sí. Es una de nuestras especialidades: aislamiento exterior, renovación estética y solución de humedades en edificios existentes, trabajando desde fuera y con poca molestia para los vecinos.",
     },
     {
-      q: "¿Trabajáis fuera de Navarra?",
-      a: "Actuamos desde Pamplona en Navarra y alrededores, con un radio de 150 km. Consúltenos para valorar otros emplazamientos.",
+      q: "¿Qué necesitan para preparar un presupuesto?",
+      a: "Los planos de la fachada o, si no los tiene, unas fotografías del edificio y las medidas aproximadas. Con eso le preparamos una primera valoración; el presupuesto cerrado se confirma tras ver la obra.",
+    },
+    {
+      q: "¿Trabajan solo la mano de obra o también el suministro?",
+      a: "Según el proyecto: para constructoras solemos trabajar la mano de obra de montaje, y en otros casos podemos valorar suministro y montaje. Se lo dejamos claro por escrito en cada presupuesto.",
+    },
+    {
+      q: "¿Trabajan fuera de Navarra?",
+      a: "Trabajamos en Pamplona, toda Navarra, Gipuzkoa y un radio de 150 km. Para obras de mayor volumen fuera de esa zona, consúltenos disponibilidad.",
     },
   ];
 
@@ -860,7 +875,10 @@ function FAQ() {
           {faqs.map((faq, i) => (
             <div key={i} className="trust-card overflow-hidden">
               <button
+                type="button"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
+                aria-controls={`faq-panel-${i}`}
                 className="flex items-center justify-between w-full text-left"
               >
                 <span className="font-medium pr-4 text-base">{faq.q}</span>
@@ -869,7 +887,7 @@ function FAQ() {
                 />
               </button>
               {openIndex === i && (
-                <p className="text-base text-muted mt-4 leading-relaxed">{faq.a}</p>
+                <p id={`faq-panel-${i}`} className="text-base text-muted mt-4 leading-relaxed">{faq.a}</p>
               )}
             </div>
           ))}
@@ -889,7 +907,7 @@ function VisitCTA() {
               Trabaje con VentiX
             </h2>
             <p className="text-white/85 leading-relaxed">
-              Si busca un equipo que monte su fachada con oficio, plazos claros y garantía escrita, hable hoy con nosotros.
+              Si busca una cuadrilla especializada, con plazos claros y garantía escrita en la mano de obra, hable hoy con nosotros.
             </p>
             <p className="mt-3 flex items-center gap-2 text-base text-white/85">
               <MapPin weight="fill" className="w-4 h-4 text-white flex-shrink-0" />

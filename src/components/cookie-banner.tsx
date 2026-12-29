@@ -46,7 +46,7 @@ export function CookieBanner() {
                 Utilizamos cookies
               </p>
               <p className="text-sm sm:text-base text-muted leading-relaxed">
-                Usamos cookies para mejorar su experiencia de navegación.{" "}
+                No usamos cookies de seguimiento ni publicidad. Solo guardamos su decisión sobre este aviso.{" "}
                 <Link href="/cookies" className="text-accent hover:underline whitespace-nowrap">
                   Más información
                 </Link>

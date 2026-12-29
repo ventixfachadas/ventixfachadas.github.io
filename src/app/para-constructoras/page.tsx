@@ -13,9 +13,10 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Mano de obra de fachada ventilada para constructoras | VentiX",
+  title: "Mano de obra de fachada ventilada para constructoras",
+  alternates: { canonical: "/para-constructoras" },
   description:
-    "Cuadrilla propia de 22 profesionales para montar fachada ventilada en Navarra, Gipuzkoa y 150 km desde Pamplona. Presupuesto de mano de obra en 48 horas.",
+    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico y chapa en Navarra, Gipuzkoa y 150 km desde Pamplona. Presupuesto de mano de obra por m² y metros lineales.",
 };
 
 const SISTEMAS = [
@@ -30,9 +31,9 @@ const SISTEMAS = [
 
 const PASOS = [
   "Nos envía los planos o la medición de la obra.",
-  "Le devolvemos presupuesto de mano de obra en 48 horas, por m² y metros lineales, con lo que incluye y lo que no.",
+  "Le devolvemos el presupuesto de mano de obra por m² y metros lineales, con lo que incluye y lo que no, bien claro.",
   "Acordamos fecha de entrada y ritmo de ejecución por fases.",
-  "Montamos con equipo propio y supervisión documentada hasta la entrega.",
+  "Montamos con cuadrilla propia y supervisión en cada fase hasta la entrega.",
 ];
 
 export default function ParaConstructorasPage() {
@@ -44,7 +45,7 @@ export default function ParaConstructorasPage() {
           <div className="relative h-[480px] sm:h-[600px] lg:h-[680px] w-full">
             <Image
               src={EMPRESA_IMAGE}
-              alt="Cuadrilla de VentiX montando una fachada ventilada"
+              alt="Cuadrilla de VentiX montando el revestimiento de una fachada ventilada"
               fill
               sizes="100vw"
               className="object-cover object-center"
@@ -69,10 +70,10 @@ export default function ParaConstructorasPage() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <p className="text-lg text-muted leading-relaxed max-w-3xl">
               ¿Necesita una cuadrilla especializada para montar su fachada ventilada? En
-              VentiX ejecutamos de 20.000 a 23.000 m² de fachada al año con equipo propio de
-              22 profesionales, a disposición de constructoras y empresas de rehabilitación
-              en Navarra, Gipuzkoa y un radio de 150 km desde Pamplona. Garantía de mano de
-              obra de 2 años.
+              VentiX ejecutamos entre 20.000 y 23.000 m² de fachada al año con una cuadrilla
+              propia de 22 profesionales. Trabajamos para constructoras y empresas de
+              rehabilitación en Navarra, Gipuzkoa y un radio de 150 km desde Pamplona, con
+              2 años de garantía en la mano de obra.
             </p>
 
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 mt-12">
@@ -111,10 +112,10 @@ export default function ParaConstructorasPage() {
                   Documentación al día
                 </h2>
                 <p className="text-muted leading-relaxed">
-                  Empresa constituida como cooperativa, con seguros de responsabilidad
-                  civil, prevención de riesgos laborales (PRL) y formación de trabajo en
-                  altura de todo el personal. Documentación disponible para coordinación de
-                  actividades empresariales antes de entrar en obra.
+                  VentiX S. Coop, con seguros de responsabilidad civil, prevención de riesgos
+                  laborales (PRL) y formación de trabajo en altura del personal. Documentación
+                  disponible para la coordinación de actividades empresariales antes de entrar
+                  en obra.
                 </p>
               </div>
               <div>
@@ -134,8 +135,8 @@ export default function ParaConstructorasPage() {
               Envíenos los planos de la fachada
             </h2>
             <p className="text-white/85 leading-relaxed max-w-2xl mb-7">
-              Por correo o WhatsApp, y le respondemos con presupuesto de mano de obra en 48
-              horas. Lunes a viernes, 8:00–18:00.
+              Por correo o WhatsApp, y le respondemos con el presupuesto de mano de obra por
+              m² y metros lineales. Lunes a viernes, 8:00–18:00.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <a

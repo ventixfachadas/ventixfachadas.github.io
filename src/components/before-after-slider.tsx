@@ -59,8 +59,16 @@ export function BeforeAfterSlider({ before, after, title }: BeforeAfterSliderPro
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      role="img"
-      aria-label={`Comparación antes y después: ${title}`}
+      role="slider"
+      tabIndex={0}
+      aria-label={`Comparación antes y después: ${title}. Use las flechas para mover la línea.`}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(position)}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") setPosition((v) => Math.max(5, v - 5));
+        if (event.key === "ArrowRight") setPosition((v) => Math.min(95, v + 5));
+      }}
     >
       <Image
         src={after}

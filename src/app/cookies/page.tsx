@@ -12,10 +12,11 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Política de cookies" updatedAt="julio de 2026">
+    <LegalPage title="Política de cookies" updatedAt="diciembre de 2026">
       <p>
-        Esta página web utiliza cookies para mejorar la experiencia de navegación. A continuación le
-        explicamos qué son las cookies, qué tipos utilizamos y cómo puede gestionarlas.
+        Esta página web no utiliza cookies de publicidad ni de seguimiento. Solo guardamos en
+        su navegador, mediante almacenamiento local, su decisión sobre este aviso para no
+        mostrárselo en cada visita.
       </p>
 
       <h2>¿Qué son las cookies?</h2>
@@ -27,25 +28,20 @@ export default function CookiesPage() {
       <h2>Tipos de cookies que utilizamos</h2>
       <ul>
         <li>
-          <strong>Cookies técnicas:</strong> necesarias para el funcionamiento del sitio y para
-          recordar su decisión sobre el aviso de cookies.
-        </li>
-        <li>
-          <strong>Cookies de preferencias:</strong> permiten recordar opciones de configuración para
-          personalizar su experiencia.
+          <strong>Almacenamiento técnico:</strong> guarda únicamente si aceptó o rechazó este
+          aviso. No contiene datos personales ni se comparte con terceros.
         </li>
       </ul>
       <p>
-        Actualmente no utilizamos cookies de publicidad ni de seguimiento de terceros. En caso de
-        incorporarlas en el futuro, esta política se actualizará convenientemente.
+        Si en el futuro incorporáramos herramientas de medición o publicidad, esta política se
+        actualizaría antes de activarlas y se le pediría su consentimiento.
       </p>
 
       <h2>Gestión de cookies</h2>
       <p>
-        Puede aceptar o rechazar el uso de cookies a través del aviso que se muestra al acceder al
-        sitio. Además, puede configurar su navegador para bloquear o eliminar las cookies en
-        cualquier momento. Tenga en cuenta que desactivar ciertas cookies puede afectar al
-        funcionamiento del sitio.
+        Puede borrar ese dato en cualquier momento desde los ajustes de su navegador
+        (borrar datos de navegación). La página seguirá funcionando igual; solo volverá a
+        mostrarse el aviso.
       </p>
 
       <h2>Más información</h2>
