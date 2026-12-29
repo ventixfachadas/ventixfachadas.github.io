@@ -6,6 +6,16 @@ export type ProjectPhoto = {
 
 export const PROJECT_PHOTOS: ProjectPhoto[] = [
   {
+    src: "/photo/obra-dekton-blanco-negro.webp",
+    title: "Bloque de viviendas — fachada ventilada de Dekton",
+    desc: "Obra de VentiX en Dekton: bloque de viviendas en blanco y negro, con placas de gran formato y balcones integrados en el despiece.",
+  },
+  {
+    src: "/photo/obra-fenolico-verde-amarillo.webp",
+    title: "Nave industrial — fachada ventilada de panel fenólico",
+    desc: "Obra de VentiX en panel fenólico: nave industrial con franjas verdes y amarillas bajo el cerramiento gris.",
+  },
+  {
     src: "/photo/obra-fibrocemento-blanco.webp",
     title: "Bloque de viviendas — fachada ventilada de fibrocemento",
     desc: "Obra de VentiX en fibrocemento: bloque largo de viviendas en placas blancas de gran formato, con despiece regular y balcones integrados.",

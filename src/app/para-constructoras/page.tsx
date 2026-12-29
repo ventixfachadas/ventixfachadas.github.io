@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Mano de obra de fachada ventilada para constructoras",
   alternates: { canonical: "/para-constructoras" },
   description:
-    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico, chapa y fibrocemento en Navarra y alrededores. Presupuesto de mano de obra por m² y metros lineales.",
+    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Presupuesto de mano de obra por m² y metros lineales.",
 };
 
 const SISTEMAS = [
@@ -35,6 +35,10 @@ const SISTEMAS = [
   {
     title: "Fibrocemento",
     desc: "Placas de fibrocemento de gran formato, con despiece regular y remates de huecos y esquinas.",
+  },
+  {
+    title: "Dekton",
+    desc: "Placas ultracompactas de gran formato, con despiece regular y remates de huecos y esquinas.",
   },
   {
     title: "Subestructura y aislamiento",

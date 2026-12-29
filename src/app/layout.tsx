@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | VentiX",
   },
   description:
-    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa y fibrocemento en Navarra y alrededores. Cuadrilla propia y 2 años de garantía en mano de obra.",
+    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa, fibrocemento y Dekton en Navarra y alrededores. Cuadrilla propia y 2 años de garantía en mano de obra.",
   keywords: [
     "fachada ventilada Pamplona",
     "montaje fachada ventilada Navarra",
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "fachada composite",
     "fachada cerámica",
     "fachada fibrocemento",
+    "fachada Dekton",
     "mano de obra fachada ventilada",
   ],
   alternates: { canonical: "/" },
@@ -42,14 +43,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Composite, cerámica, fenólico, chapa y fibrocemento. Cuadrilla propia, Navarra y alrededores.",
+      "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton. Cuadrilla propia, Navarra y alrededores.",
     images: [{ url: "/og-ventix.jpg", width: 1200, height: 630, alt: "VentiX, fachadas ventiladas en Pamplona" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Composite, cerámica, fenólico, chapa y fibrocemento. Cuadrilla propia, Navarra y alrededores.",
+      "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton. Cuadrilla propia, Navarra y alrededores.",
     images: ["/og-ventix.jpg"],
   },
 };
@@ -86,7 +87,7 @@ export default function RootLayout({
               areaServed: "Navarra y alrededores",
               openingHours: "Mo-Fr 08:00-18:00",
               description:
-                "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa y fibrocemento.",
+                "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa, fibrocemento y Dekton.",
             }),
           }}
         />

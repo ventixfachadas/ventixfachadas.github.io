@@ -106,7 +106,7 @@ function Hero() {
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-white/85 max-w-xl leading-relaxed">
               Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
-              chapa y fibrocemento con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
+              chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
               y 2 años de garantía en la mano de obra.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -419,8 +419,8 @@ function FinishesSelector() {
     {
       id: "fenolico",
       name: "Fenólico HPL",
-      image: "/photo/IMG_20250703_105000.webp",
-      alt: "Obra de VentiX: edificio de viviendas con panel en tonos beige",
+      image: "/photo/obra-fenolico-verde-amarillo.webp",
+      alt: "Obra de VentiX: nave industrial con fachada ventilada de panel fenólico verde y amarillo",
       desc: "Panel compacto muy resistente a la humedad y a los impactos, en colores lisos y acabados tipo madera.",
       puntos: ["Resistente a la humedad", "Acabado tipo madera", "Poco mantenimiento"],
     },
@@ -439,6 +439,14 @@ function FinishesSelector() {
       alt: "Obra de VentiX: bloque largo de viviendas con fachada ventilada de fibrocemento blanco",
       desc: "Placas de fibrocemento de gran formato, con acabado mate y despiece regular. Muy usado en bloques de viviendas y rehabilitación.",
       puntos: ["Gran formato", "Acabado mate", "Despiece regular"],
+    },
+    {
+      id: "dekton",
+      name: "Dekton",
+      image: "/photo/obra-dekton-blanco-negro.webp",
+      alt: "Obra de VentiX: bloque de viviendas blanco y negro con fachada ventilada de Dekton",
+      desc: "Superficie ultracompacta de gran formato, muy resistente y con acabados tipo piedra, hormigón o color liso.",
+      puntos: ["Gran formato", "Muy resistente", "Acabado tipo piedra"],
     },
   ] as const;
   const [activo, setActivo] = useState<(typeof acabados)[number]["id"]>("ceramica");
@@ -537,6 +545,11 @@ function MaterialsRow() {
       tipo: "Placas de fibrocemento",
       desc: "Placas de gran formato con acabado mate, para fachadas ventiladas de viviendas y rehabilitación.",
     },
+    {
+      name: "Dekton",
+      tipo: "Superficie ultracompacta",
+      desc: "Placas de gran formato muy resistentes, con acabados tipo piedra u hormigón para fachada ventilada.",
+    },
   ] as const;
 
   return (
@@ -588,7 +601,7 @@ function ConstructorasBanner() {
             Mano de obra para constructoras
           </h2>
           <p className="text-white/85 max-w-2xl leading-relaxed">
-            Cuadrilla propia y especializada en composite, cerámica, fenólico, chapa y fibrocemento.
+            Cuadrilla propia y especializada en composite, cerámica, fenólico, chapa, fibrocemento y Dekton.
             Presupuesto de mano de obra por m² y metros lineales, con lo que incluye y lo
             que no, bien claro desde el principio.
           </p>
@@ -683,7 +696,7 @@ function TechnicalContent() {
     {
       icon: PaintRoller,
       title: "Elección de materiales",
-      desc: "Composite, cerámica, fenólico, chapa o fibrocemento, con sus colores y despieces. Le orientamos según el edificio, el uso y el presupuesto, y lo dejamos claro por escrito.",
+      desc: "Composite, cerámica, fenólico, chapa, fibrocemento o Dekton, con sus colores y despieces. Le orientamos según el edificio, el uso y el presupuesto, y lo dejamos claro por escrito.",
     },
     {
       icon: Ruler,
@@ -722,7 +735,7 @@ function TechnicalContent() {
     },
     {
       title: "Revestimiento",
-      desc: "Colocación del revestimiento final —composite, cerámica, fenólico, chapa o fibrocemento— con recercados, vierteaguas, albardillas y todos los encuentros cerrados.",
+      desc: "Colocación del revestimiento final —composite, cerámica, fenólico, chapa, fibrocemento o Dekton— con recercados, vierteaguas, albardillas y todos los encuentros cerrados.",
     },
   ];
 
@@ -919,7 +932,7 @@ function VideoSection() {
           <p className="text-white/75 leading-relaxed">
             Replanteo, subestructura, aislamiento, cámara de aire y revestimiento final.
             Vea el proceso paso a paso en vídeo, con un ejemplo de montaje por cada sistema:
-            composite en bandeja, pegado y remachado, cerámica, fenólico, chapa y fibrocemento.
+            composite en bandeja, pegado y remachado, cerámica, fenólico, chapa, fibrocemento y Dekton.
           </p>
         </div>
 
@@ -1165,11 +1178,11 @@ function FAQ() {
   const faqs = [
     {
       q: "¿Qué es una fachada ventilada?",
-      a: "Es un cerramiento formado por subestructura de aluminio, aislamiento exterior, una cámara de aire ventilada y el revestimiento final (composite, cerámica, fenólico, chapa o fibrocemento). La cámara ayuda a evacuar la humedad y mejora el comportamiento térmico del edificio.",
+      a: "Es un cerramiento formado por subestructura de aluminio, aislamiento exterior, una cámara de aire ventilada y el revestimiento final (composite, cerámica, fenólico, chapa, fibrocemento o Dekton). La cámara ayuda a evacuar la humedad y mejora el comportamiento térmico del edificio.",
     },
     {
       q: "¿Qué materiales utilizáis?",
-      a: "Composite de aluminio, cerámica, panel fenólico, chapa y fibrocemento, además de subestructura, aislamiento y remates. La elección depende del proyecto, del presupuesto y del acabado buscado.",
+      a: "Composite de aluminio, cerámica, panel fenólico, chapa, fibrocemento y Dekton, además de subestructura, aislamiento y remates. La elección depende del proyecto, del presupuesto y del acabado buscado.",
     },
     {
       q: "¿Cuánto mejora la eficiencia energética?",
@@ -1248,7 +1261,7 @@ function LayerDiagram() {
     { n: 1, title: "Muro / soporte", desc: "La fachada existente o el cerramiento sobre el que se ancla todo el sistema." },
     { n: 2, title: "Subestructura", desc: "Ménsulas y perfiles de aluminio replanteados a plomo y a nivel." },
     { n: 3, title: "Aislamiento y cámara de aire", desc: "Aislamiento exterior continuo y cámara ventilada que evacua la humedad." },
-    { n: 4, title: "Revestimiento exterior", desc: "Composite, cerámica, fenólico, chapa o fibrocemento, con todos los remates cerrados." },
+    { n: 4, title: "Revestimiento exterior", desc: "Composite, cerámica, fenólico, chapa, fibrocemento o Dekton, con todos los remates cerrados." },
   ] as const;
   const badge = (x: number, y: number, n: number) => (
     <g key={n}>
