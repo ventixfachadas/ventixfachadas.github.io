@@ -1,0 +1,11 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ventixBg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3E74FF"/>
+      <stop offset="1" stop-color="#1955ED"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#ventixBg)"/>
+  <path d="M74 74 L128 182 L182 74" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="66" width="16" height="70" rx="8" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #222222;
+  --accent: #346bff;
+  --accent-hover: #1955ed;
+  --accent-dark: #1a4fd4;
+  --muted: #666666;
+  --border: #e5e8ed;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --surface-blue: #ffffff;
+  --footer: #111111;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-dark);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-blue: var(--surface-blue);
+  --color-footer: var(--footer);
+  --font-headline: var(--font-barlow-condensed), Arial, sans-serif;
+  --font-body: var(--font-barlow), Arial, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.55;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2.125rem, 4.5vw, 3.5rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--foreground);
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-headline);
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-headline);
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  border-radius: 9999px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary-sm:hover {
+  background: var(--accent-hover);
+}
+
+@media (min-width: 640px) {
+  .btn-primary-sm {
+    min-height: 38px;
+    padding: 0 18px;
+    font-size: 0.875rem;
+  }
+}
+
+.btn-header-cta {
+  font-size: 1rem;
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+@media (min-width: 1024px) {
+  .btn-header-cta {
+    font-size: 0.9375rem;
+    min-height: 42px;
+    padding: 0 22px;
+  }
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--foreground);
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  border-radius: 10px;
+  transition: opacity 0.2s;
+}
+
+.btn-white:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  color: var(--foreground);
+  border-color: #d0d5dd;
+}
+
+.btn-secondary-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secondary-sm:hover {
+  background: #fff;
+  color: var(--foreground);
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+}
+
+.form-input-dark {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.form-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(52, 107, 255, 0.25);
+}
+
+.form-input::placeholder {
+  color: #999;
+}
+
+.card-white {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.empresa-list {
+  border-top: 1px solid var(--border);
+}
+
+.empresa-row {
+  display: grid;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .empresa-row {
+    grid-template-columns: minmax(180px, 240px) 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+  }
+}
+
+.empresa-row-title {
+  font-family: var(--font-headline);
+  font-size: 1.375rem;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.legal-content h2 {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--foreground);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-content p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.legal-content a {
+  color: var(--accent);
+}
+
+.legal-content a:hover {
+  text-decoration: underline;
+}
+
+.legal-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.legal-content ul li {
+  margin-top: 0.25rem;
+}
+
+.legal-content strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.shape-guarantee {
+  clip-path: polygon(
+    0% 12%,
+    18% 12%,
+    18% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%
+  );
+  border-radius: 32px;
+}
+
+@media (max-width: 768px) {
+  .shape-guarantee {
+    clip-path: none;
+    border-radius: 24px;
+  }
+}
+
+/* Diseño 1 futurista: azul noche y dorado (modelo de publicidad de VentiX) */
+:root {
+  --background: #050d1f;
+  --foreground: #f5eedd;
+  --accent: #c9a227;
+  --accent-hover: #e3bc45;
+  --accent-dark: #a9861d;
+  --muted: #b3bdd2;
+  --border: rgba(201, 162, 39, 0.28);
+  --surface: #0a1730;
+  --surface-subtle: #08142b;
+  --surface-blue: #0a1730;
+  --footer: #030814;
+}
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(201, 162, 39, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(28, 64, 140, 0.35), transparent 60%),
+    var(--background);
+}
+.bg-white { background-color: #08142b !important; }
+.bg-accent {
+  background: linear-gradient(135deg, #0a1c3d 0%, #06122a 55%, #0d2147 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.45);
+}
+.text-accent { color: #d9b545 !important; }
+.border-border { border-color: var(--border) !important; }
+.section-title { color: var(--foreground); }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #c9a227, transparent);
+}
+.btn-primary, .btn-primary-sm { color: #08142b; font-weight: 600; }
+.btn-white {
+  background: linear-gradient(135deg, #e3bc45, #c9a227);
+  color: #08142b;
+  font-weight: 600;
+}
+.btn-secondary, .btn-secondary-sm { background: #0a1730; color: var(--foreground); }
+.card-white, .trust-card { background: #0a1730; }
+.icon-circle { color: #08142b; }
+img[alt="VentiX"] {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.legal-content h2, .legal-content strong { color: var(--foreground); }
