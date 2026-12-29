@@ -153,8 +153,9 @@ function ContactSideTab() {
             <Clock className="h-4 w-4 text-[#e3bc45]" />
             Lun–Vie: 8:00–18:00
           </div>
-          <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="btn-white mt-6 w-full text-center">
-            Escribir por WhatsApp
+          <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 font-semibold text-white hover:bg-[#1eb85a] transition-colors">
+            <WhatsappLogo className="h-6 w-6" weight="fill" />
+            Pedir presupuesto por WhatsApp
           </a>
         </div>
       ) : null}
@@ -168,15 +169,6 @@ function ContactSideTab() {
         >
           Contacto
         </button>
-        <a
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contactar por WhatsApp"
-          className="mr-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:bg-[#1eb85a] transition-colors"
-        >
-          <WhatsappLogo className="h-6 w-6" weight="fill" />
-        </a>
       </div>
     </div>
   );
@@ -919,7 +911,7 @@ function VisitCTA() {
               rel="noopener noreferrer"
               className="btn-white w-full sm:w-auto lg:min-w-[220px]"
             >
-              Escribir por WhatsApp
+              Pedir presupuesto por WhatsApp
             </a>
             <a
               href={PHONE_HREF}

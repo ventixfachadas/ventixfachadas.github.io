@@ -41,23 +41,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-3 ml-auto flex-shrink-0">
-            <a
-              href={PHONE_HREF}
-              className="hidden xl:flex items-center gap-2 text-accent font-medium text-sm whitespace-nowrap"
-            >
-              <Phone weight="fill" className="w-4 h-4" />
-              {PHONE}
-            </a>
-            <a
-              href={WHATSAPP_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary-sm btn-header-cta"
-            >
-              <WhatsappLogo className="w-5 h-5" weight="fill" />
-              <span className="lg:hidden">Contactar</span>
-              <span className="hidden lg:inline">Pedir presupuesto</span>
-            </a>
             <button
               type="button"
               onClick={() => setOpen(!open)}
