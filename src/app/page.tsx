@@ -57,9 +57,7 @@ export default function Home() {
         <VideoSection />
         <RehabilitationSection />
         <FinishesSelector />
-        <MaterialsRow />
         <ConstructorasBanner />
-        <Guarantees />
         <BeforeAfterSection />
         <WorkGallery />
         <FAQ />
@@ -459,8 +457,7 @@ function FinishesSelector() {
             <span className="block text-[#e3bc45]">de su fachada</span>
           </h2>
           <p className="text-white/75 leading-relaxed">
-            Toque cada material para ver cómo queda. El acabado concreto se define en
-            proyecto, según el edificio y el presupuesto.
+            Toque cada material para ver cómo queda. Montamos sistemas Favemanc, Faveker, Buchtal, Louvelia, STACBOND y Fundermax; si su proyecto lleva otro, consúltenos.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Materiales de acabado">
@@ -498,98 +495,11 @@ function FinishesSelector() {
             </ul>
           </div>
         </div>
-        <p className="mt-6 text-sm text-white/50">
-          Fotografías de obras reales de VentiX. El acabado concreto de cada proyecto se define según el edificio y el presupuesto.
-        </p>
       </div>
     </section>
   );
 }
 
-
-function MaterialsRow() {
-  const sistemas = [
-    {
-      name: "Favemanc",
-      tipo: "Cerámica",
-      desc: "Piezas cerámicas de gran formato con fijación mecánica oculta. Acabados y relieves muy variados.",
-    },
-    {
-      name: "Faveker",
-      tipo: "Cerámica",
-      desc: "Cerámica técnica para fachada ventilada, muy usada en rehabilitación de edificios de viviendas.",
-    },
-    {
-      name: "Buchtal",
-      tipo: "Cerámica",
-      desc: "Cerámica arquitectónica de Agrob Buchtal, con formatos y acabados especiales para cada proyecto.",
-    },
-    {
-      name: "Louvelia",
-      tipo: "Subestructura y fijaciones",
-      desc: "Sistemas de subestructura y fijación oculta que sujetan el revestimiento a la fachada.",
-    },
-    {
-      name: "STACBOND",
-      tipo: "Composite de aluminio",
-      desc: "Panel composite para bandejas y placa, con despieces a medida y acabados metálicos.",
-    },
-    {
-      name: "Fundermax",
-      tipo: "Fenólico HPL",
-      desc: "Panel fenólico compacto, resistente a la humedad y a los impactos, en colores y acabados tipo madera.",
-    },
-    {
-      name: "Fibrocemento",
-      tipo: "Placas de fibrocemento",
-      desc: "Placas de gran formato con acabado mate, para fachadas ventiladas de viviendas y rehabilitación.",
-    },
-    {
-      name: "Dekton",
-      tipo: "Superficie ultracompacta",
-      desc: "Placas de gran formato muy resistentes, con acabados tipo piedra u hormigón para fachada ventilada.",
-    },
-  ] as const;
-
-  return (
-    <section className="py-14 lg:py-20 bg-white border-t border-border">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-8 lg:mb-10">
-          <h2 className="section-title mb-4">
-            Sistemas y materiales
-            <span className="block text-accent">que montamos</span>
-          </h2>
-          <p className="text-muted leading-relaxed">
-            Sistemas de montaje con los que trabajamos en nuestras obras. Si su proyecto
-            lleva otro sistema o material, consúltenos: lo valoramos a partir de los planos.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {sistemas.map((sistema) => (
-            <article
-              key={sistema.name}
-              className="overflow-hidden rounded-[20px] border border-border bg-[#0a1730]"
-            >
-              <div className="p-6">
-                <p className="text-sm uppercase tracking-wide text-accent font-medium">
-                  {sistema.tipo}
-                </p>
-                <h3 className="font-headline text-2xl uppercase mt-1 mb-2">{sistema.name}</h3>
-                <p className="text-base text-muted leading-relaxed">{sistema.desc}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-6 text-sm text-muted">
-          En esta web solo mostramos fotografías de obras de VentiX; puede verlas en la
-          galería de obras realizadas.
-        </p>
-      </div>
-    </section>
-  );
-}
 
 function ConstructorasBanner() {
   return (
@@ -614,13 +524,6 @@ function ConstructorasBanner() {
 }
 
 function ExperienceSection() {
-  const points = [
-    {
-      title: "Protección",
-      desc: "El nuevo cerramiento protege el edificio de la lluvia y del sol directo. La cámara de aire ventilada ayuda a evacuar la humedad y, junto con el aislamiento exterior, mejora el confort interior en invierno y en verano.",
-    },
-  ] as const;
-
   return (
     <section
       id="empresa"
@@ -657,26 +560,6 @@ function ExperienceSection() {
               comunidades de propietarios y promotores.
             </p>
 
-            <div className="border-t border-border">
-              {points.map(({ title, desc }) => (
-                <div key={title} className="py-5 border-b border-border">
-                  <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-2">
-                    {title}
-                  </h3>
-                  <p className="text-muted leading-relaxed">{desc}</p>
-                </div>
-              ))}
-
-              <div className="py-5">
-                <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-2 flex items-start gap-2">
-                  <MapPin weight="fill" className="w-5 h-5 shrink-0 mt-0.5" />
-                  <span>Navarra y más allá</span>
-                </h3>
-                <p className="text-muted leading-relaxed">
-                  Trabajamos en Navarra y alrededores. Para obras de mayor volumen, consúltenos disponibilidad.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -718,48 +601,6 @@ function TechnicalContent() {
     },
   ] as const;
 
-  const montajeSteps = [
-    {
-      title: "Replanteo",
-      desc: "Medición del paramento, marcado de ejes y cotas y preparación del despiece de placas y remates.",
-    },
-    {
-      title: "Subestructura",
-      desc: "Ménsulas y perfilería de aluminio ancladas al soporte y reguladas a plomo y a nivel, salvando los desplomes de la fachada existente.",
-    },
-    {
-      title: "Aislamiento",
-      desc: "Aislamiento continuo fijado por el exterior y cámara de aire ventilada: el aire asciende por efecto chimenea y ayuda a evacuar la humedad.",
-    },
-    {
-      title: "Revestimiento",
-      desc: "Colocación del revestimiento final —composite, cerámica, fenólico, chapa, fibrocemento o Dekton— con recercados, vierteaguas, albardillas y todos los encuentros cerrados.",
-    },
-  ];
-
-  const blocks = [
-    {
-      id: "eficiencia",
-      icon: Leaf,
-      title: "Eficiencia energética",
-      summary:
-        "El aislamiento por el exterior y la cámara ventilada mejoran el comportamiento térmico en invierno y en verano y reducen los puentes térmicos. En rehabilitación, la obra se hace desde fuera, con mucha menos molestia para los vecinos.",
-    },
-    {
-      id: "mejoras",
-      icon: TrendUp,
-      title: "Mejoras que aporta",
-      summary:
-        "Más confort interior, mejor protección frente a lluvia y sol y una imagen renovada del edificio, con el acabado que mejor encaje en su entorno.",
-    },
-    {
-      id: "mantenimiento",
-      icon: Wrench,
-      title: "Valor técnico y mantenimiento",
-      summary:
-        "Sistema por piezas, revisable y reparable: si una placa se daña, se sustituye sin rehacer la fachada. El mantenimiento se limita a revisiones y limpieza del revestimiento.",
-    },
-  ];
 
   return (
     <section id="servicios" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
@@ -773,7 +614,7 @@ function TechnicalContent() {
           Así se evitan esperas, solapes y responsabilidades diluidas entre gremios.
         </p>
 
-        <div className="grid gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:gap-x-8 lg:gap-x-10 mb-16 lg:mb-20">
+        <div className="grid gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:gap-x-8 lg:gap-x-10 ">
           {services.map(({ title, desc, icon: Icon }) => (
             <div key={title} className="relative">
               <Icon className="w-12 h-12 text-accent mb-5" weight="duotone" />
@@ -783,49 +624,6 @@ function TechnicalContent() {
           ))}
         </div>
 
-        <div className="bg-accent rounded-[24px] px-6 sm:px-8 lg:px-10 py-8 sm:py-10 lg:py-12 text-white mb-16 lg:mb-20">
-          <h2 className="font-headline text-[clamp(1.75rem,3.5vw,2.75rem)] uppercase leading-tight">
-            Montaje del sistema
-          </h2>
-          <p className="mt-4 text-white/90 leading-relaxed max-w-3xl">
-            Una fachada ventilada rinde según cómo se monte. Un replanteo preciso y una
-            subestructura bien nivelada evitan piezas forzadas, juntas irregulares e incidencias
-            posteriores.
-          </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mt-8 lg:mt-10">
-            {montajeSteps.map(({ title, desc }, index) => (
-              <div key={title}>
-                <span className="w-11 h-11 rounded-full bg-white text-accent font-headline text-xl flex items-center justify-center mb-4">
-                  {index + 1}
-                </span>
-                <h3 className="font-headline text-lg uppercase leading-tight mb-2">{title}</h3>
-                <p className="text-white/85 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="border-t border-border pt-14 lg:pt-16">
-          <h2 className="font-headline text-[clamp(1.75rem,3.5vw,2.5rem)] uppercase leading-tight mb-8 lg:mb-10">
-            Rendimiento técnico
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4 lg:gap-5">
-            {blocks.map(({ id, title, summary, icon: Icon }) => (
-              <article
-                key={id}
-                id={id}
-                className="flex flex-col rounded-[24px] border border-border bg-white p-6 lg:p-7 scroll-mt-24 lg:scroll-mt-28 transition-colors hover:border-accent/40"
-              >
-                <Icon className="w-12 h-12 text-accent mb-5" weight="duotone" />
-                <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-3">
-                  {title}
-                </h3>
-                <p className="text-base text-muted leading-relaxed">{summary}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -988,29 +786,6 @@ function VideoSection() {
 }
 
 function RehabilitationSection() {
-  const services = [
-    {
-      icon: ThermometerSimple,
-      title: "Aislamiento térmico",
-      desc: "Aislamiento por el exterior para mejorar el confort y reducir el gasto de calefacción y refrigeración.",
-    },
-    {
-      icon: PaintRoller,
-      title: "Renovación estética",
-      desc: "Nueva imagen para el edificio, con acabados actuales y duraderos a elegir.",
-    },
-    {
-      icon: Drop,
-      title: "Patologías de humedad",
-      desc: "La cámara ventilada ayuda a evacuar la humedad, protege el muro de la lluvia directa y ataca las filtraciones y condensaciones de la envolvente.",
-    },
-    {
-      icon: Wind,
-      title: "Fachadas ventiladas",
-      desc: "Sistema completo sobre la fachada existente, adaptado al soporte: subestructura regulable, aislamiento, cámara de aire y revestimiento nuevo.",
-    },
-  ] as const;
-
   return (
     <section id="rehabilitacion" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -1025,70 +800,6 @@ function RehabilitationSection() {
           menos molestia para los vecinos.
         </p>
 
-        <div className="grid sm:grid-cols-2 gap-4 lg:gap-5">
-          {services.map(({ title, desc, icon: Icon }) => (
-            <article
-              key={title}
-              className="flex gap-4 lg:gap-5 rounded-[24px] border border-border bg-white p-6 lg:p-7 transition-colors hover:border-accent/40"
-            >
-              <Icon className="w-10 h-10 text-accent shrink-0" weight="duotone" />
-              <div className="min-w-0">
-                <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-2">
-                  {title}
-                </h3>
-                <p className="text-base text-muted leading-relaxed">{desc}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-5 flex items-center gap-2 text-base text-muted">
-          <MapPin weight="fill" className="w-4 h-4 text-accent shrink-0" />
-          Navarra y alrededores
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Guarantees() {
-  const items = [
-    {
-      icon: ShieldCheck,
-      title: "Garantía en la mano de obra",
-      desc: "Garantía escrita en la mano de obra de montaje.",
-    },
-    {
-      icon: Medal,
-      title: "Cuadrilla propia",
-      desc: "Profesionales especializados, sin subcontratar el montaje.",
-    },
-    {
-      icon: Eye,
-      title: "Supervisión en obra",
-      desc: "Control de replanteo, niveles y remates en cada fase del montaje.",
-    },
-  ];
-
-  return (
-    <section className="py-14 lg:py-20 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <h2 className="section-title text-center mb-12 lg:mb-14">
-          Nuestras
-          <span className="block text-accent">garantías</span>
-        </h2>
-        <div className="grid md:grid-cols-3 gap-10 lg:gap-12">
-          {items.map(({ title, desc, icon: Icon }) => (
-            <article
-              key={title}
-              className="flex flex-col items-center text-center px-6 lg:px-10"
-            >
-              <Icon className="w-12 h-12 text-accent mb-5" weight="duotone" />
-              <h3 className="font-headline text-xl uppercase leading-tight mb-2">{title}</h3>
-              <p className="text-muted leading-relaxed">{desc}</p>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -1174,22 +885,6 @@ function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
-    {
-      q: "¿Qué es una fachada ventilada?",
-      a: "Es un cerramiento formado por subestructura de aluminio, aislamiento exterior, una cámara de aire ventilada y el revestimiento final (composite, cerámica, fenólico, chapa, fibrocemento o Dekton). La cámara ayuda a evacuar la humedad y mejora el comportamiento térmico del edificio.",
-    },
-    {
-      q: "¿Qué materiales utilizáis?",
-      a: "Composite de aluminio, cerámica, panel fenólico, chapa, fibrocemento y Dekton, además de subestructura, aislamiento y remates. La elección depende del proyecto, del presupuesto y del acabado buscado.",
-    },
-    {
-      q: "¿Cuánto mejora la eficiencia energética?",
-      a: "El aislamiento exterior continuo reduce las pérdidas de calor en invierno y la cámara ventilada limita el sobrecalentamiento en verano. La mejora concreta depende del estado actual del edificio y del espesor de aislamiento.",
-    },
-    {
-      q: "¿Realizáis rehabilitación de fachadas?",
-      a: "Sí. Es una de nuestras especialidades: aislamiento exterior, renovación estética y solución de humedades en edificios existentes, trabajando desde fuera y con poca molestia para los vecinos.",
-    },
     {
       q: "¿Qué necesitan para preparar un presupuesto?",
       a: "Envíenos por WhatsApp la dirección, 1–2 fotos de la fachada, la altura o el número de plantas y si es obra nueva o rehabilitación. Si tiene planos, mejor todavía. Con eso le preparamos una primera valoración; el presupuesto cerrado se confirma tras ver la obra.",
@@ -1344,16 +1039,6 @@ function WorkZoneMap() {
             Trabajamos en <strong className="text-white">Navarra y alrededores</strong>, con base en
             Pamplona. Si su obra es de mayor volumen y queda más lejos, consúltenos.
           </p>
-          <div className="mt-8 flex flex-col gap-3 max-w-xl">
-            <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-[10px] bg-[#c9a227] px-6 py-4 font-headline text-xl uppercase tracking-wide text-[#050d1f] hover:bg-[#e3bc45] transition-colors">
-              <Phone className="h-5 w-5" weight="fill" />
-              Llamar al {PHONE}
-            </a>
-            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-[10px] border border-[#f5eedd]/70 px-6 py-4 font-headline text-xl uppercase tracking-wide text-[#f5eedd] hover:border-[#e3bc45] hover:text-[#e3bc45] transition-colors">
-              <WhatsappLogo className="h-6 w-6" weight="fill" />
-              Escribir por WhatsApp
-            </a>
-          </div>
         </div>
         <svg viewBox="0 0 800 600" role="img" aria-label="Mapa esquemático de la zona de trabajo: Pamplona, Navarra y alrededores, con Bilbao, Donostia, Vitoria-Gasteiz, Estella, Logroño, Tudela, Huesca, Soria y Zaragoza" className="w-full h-auto max-w-[560px] mx-auto">
           <circle cx="400" cy="300" r="282" fill="#0a1730" stroke="#c9a227" strokeWidth="3" />
@@ -1377,43 +1062,8 @@ function WorkZoneMap() {
 
 
 function VisitCTA() {
-  const canales = [
-    {
-      icon: Phone,
-      title: "Llamada",
-      desc: "Para contar su caso y resolver dudas en el momento: tipo de edificio, plazos y qué solución encaja.",
-      href: PHONE_HREF,
-      cta: PHONE,
-    },
-    {
-      icon: WhatsappLogo,
-      title: "WhatsApp",
-      desc: "El canal más rápido para enviar dirección, fotos de la fachada y medidas aproximadas y pedir la primera valoración.",
-      href: WHATSAPP_HREF,
-      cta: "Escribir por WhatsApp",
-    },
-    {
-      icon: EnvelopeSimple,
-      title: "Correo",
-      desc: "Para enviar planos, mediciones y documentación de la obra, sobre todo en presupuestos para constructoras.",
-      href: EMAIL_HREF,
-      cta: EMAIL,
-    },
-  ] as const;
   return (
     <section className="mx-4 sm:mx-6 mb-8 lg:mb-6">
-      <div className="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-4 lg:gap-5 mb-6">
-        {canales.map(({ icon: Icon, title, desc, href, cta }) => (
-          <article key={title} className="rounded-[24px] border border-border bg-[#0a1730] p-6">
-            <Icon className="w-10 h-10 text-accent mb-4" weight="duotone" />
-            <h3 className="font-headline text-xl uppercase text-accent leading-tight mb-2">{title}</h3>
-            <p className="text-base text-muted leading-relaxed mb-4">{desc}</p>
-            <a href={href} {...(title === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-medium text-white hover:text-[#e3bc45] transition-colors break-all">
-              {cta}
-            </a>
-          </article>
-        ))}
-      </div>
       <div className="max-w-[1200px] mx-auto rounded-[32px] bg-accent p-8 sm:p-10 lg:p-12 shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
           <div className="max-w-2xl">
