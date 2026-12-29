@@ -667,58 +667,77 @@ function TechnicalContent() {
 }
 
 function VideoSection() {
-  // Cuando Vitali elija el vídeo de YouTube, poner aquí su identificador
-  // (la parte tras "watch?v=" o "youtu.be/") y se incrustará automáticamente.
-  const YOUTUBE_ID = "";
-  const materiales = ["Composite", "Cerámica", "Fenólico", "Chapa"] as const;
+  const videos = [
+    { material: "Composite", id: "vhDz-4DaDPs", fuente: "STACBOND" },
+    { material: "Cerámica", id: "aUjVJeC5AMg", fuente: "EXAGRES" },
+    { material: "Fenólico", id: "0RiHQ5RxCT0", fuente: "Fundermax (en inglés)" },
+    { material: "Chapa", id: "4AYfTP9Ra8g", fuente: "Xavi Díaz" },
+  ] as const;
+  const [activo, setActivo] = useState<string | null>(null);
 
   return (
     <section id="video" className="py-14 lg:py-20 bg-[#050d1f] text-white scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-center">
-          <div>
-            <h2 className="section-title mb-4 text-white">
-              Cómo se monta
-              <span className="block text-[#e3bc45]">una fachada ventilada</span>
-            </h2>
-            <p className="text-white/75 leading-relaxed mb-6">
-              Replanteo, subestructura, aislamiento, cámara de aire y revestimiento final:
-              en el vídeo se ve el proceso paso a paso y cómo cambia el acabado según el
-              material elegido.
-            </p>
-            <ul className="flex flex-wrap gap-2" aria-label="Materiales del vídeo">
-              {materiales.map((material) => (
-                <li
-                  key={material}
-                  className="rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-sm text-[#e3bc45]"
-                >
-                  {material}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative aspect-video overflow-hidden rounded-[24px] border border-[#c9a227]/40 bg-black/40 shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
-            {YOUTUBE_ID ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`}
-                title="Vídeo: cómo se monta una fachada ventilada"
-                className="absolute inset-0 h-full w-full"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <Image
-                src={TRUST_CENTER_IMAGE}
-                alt="Montaje de una fachada ventilada paso a paso"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover object-center"
-              />
-            )}
-          </div>
+        <div className="max-w-3xl mb-8 lg:mb-10">
+          <h2 className="section-title mb-4 text-white">
+            Cómo se monta
+            <span className="block text-[#e3bc45]">una fachada ventilada</span>
+          </h2>
+          <p className="text-white/75 leading-relaxed">
+            Replanteo, subestructura, aislamiento, cámara de aire y revestimiento final.
+            Vea el proceso paso a paso en vídeo, con un ejemplo de montaje por cada material:
+            composite, cerámica, fenólico y chapa.
+          </p>
         </div>
+
+        <div className="grid sm:grid-cols-2 gap-5 lg:gap-6">
+          {videos.map(({ material, id, fuente }) => (
+            <article key={id} className="min-w-0">
+              <h3 className="font-headline text-xl uppercase text-[#e3bc45] mb-3">
+                {material}
+                <span className="ml-2 text-sm normal-case tracking-normal text-white/50">
+                  Vídeo: {fuente}
+                </span>
+              </h3>
+              <div className="relative aspect-video overflow-hidden rounded-[20px] border border-[#c9a227]/40 bg-black/40 shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
+                {activo === id ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+                    title={`Vídeo: cómo se monta una fachada ventilada de ${material.toLowerCase()}`}
+                    className="absolute inset-0 h-full w-full"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActivo(id)}
+                    aria-label={`Reproducir vídeo de montaje de fachada ventilada de ${material.toLowerCase()}`}
+                    className="group absolute inset-0 h-full w-full cursor-pointer"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 bg-[#050d1f]/35 transition-colors group-hover:bg-[#050d1f]/20" />
+                    <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#c9a227] shadow-lg transition-transform group-hover:scale-105">
+                      <span className="ml-1 border-y-[10px] border-l-[16px] border-y-transparent border-l-[#050d1f]" />
+                    </span>
+                  </button>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-6 text-sm text-white/50">
+          Vídeos de fabricantes y profesionales del sector, a modo ilustrativo del sistema de
+          montaje. El sistema concreto de cada obra se define en proyecto.
+        </p>
       </div>
     </section>
   );
