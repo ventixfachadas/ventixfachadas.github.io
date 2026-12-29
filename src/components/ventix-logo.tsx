@@ -21,7 +21,7 @@ export function VentixLogo({
       height={LOGO.height}
       fetchPriority={priority ? "high" : undefined}
       className={className}
-      style={{ width: "153px", maxWidth: "44vw", height: "40px", objectFit: "contain", display: "block", ...style }}
+      style={{ objectFit: "contain", display: "block", ...style }}
     />
   );
 }
