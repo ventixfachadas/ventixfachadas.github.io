@@ -49,20 +49,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <ContactSideTab />
-        <TrustWhy />
-        <ExperienceSection />
-        <TechnicalContent />
-        <LayerDiagram />
-        <BenefitsSection />
-        <VideoSection />
-        <RehabilitationSection />
-        <FinishesSelector />
-        <ConstructorasBanner />
-        <BeforeAfterSection />
-        <WorkGallery />
-        <FAQ />
-        <WorkZoneMap />
-        <VisitCTA />
+        <PointsAccordion />
       </main>
       <SiteFooter />
       <CookieBanner />
@@ -70,10 +57,85 @@ export default function Home() {
   );
 }
 
+const POINTS = [
+  { id: "empresa", label: "Quiénes somos", desc: "Cooperativa de Pamplona especializada solo en fachadas ventiladas, con cuadrilla propia." },
+  { id: "servicios", label: "Qué hacemos", desc: "Del estudio y el replanteo al revestimiento, los remates y la entrega." },
+  { id: "acabados", label: "Materiales", desc: "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton, con fotos de nuestras obras." },
+  { id: "beneficios", label: "Beneficios", desc: "Ahorro, confort, protección frente a la lluvia y mejora del edificio." },
+  { id: "capas", label: "Cómo se monta", desc: "Las capas de la fachada ventilada, paso a paso." },
+  { id: "video", label: "Vídeos", desc: "Vídeos explicativos de montaje por material." },
+  { id: "antes-despues", label: "Antes y después", desc: "El mismo edificio antes y después de la fachada ventilada." },
+  { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX." },
+  { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores." },
+  { id: "zona", label: "Zona de trabajo", desc: "Pamplona, Navarra y alrededores." },
+  { id: "faq", label: "Preguntas frecuentes", desc: "Presupuesto, mano de obra o suministro y zona." },
+  { id: "contacto", label: "Contacto", desc: "Envíenos dirección y fotos de su fachada por WhatsApp." },
+] as const;
+
+function PointsAccordion() {
+  const [open, setOpen] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fromHash = () => {
+      const id = window.location.hash.replace("#", "");
+      if (POINTS.some((point) => point.id === id)) setOpen(id);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const content: Record<string, React.ReactNode> = {
+    empresa: (<><ExperienceSection /><TrustWhy /></>),
+    servicios: (<><TechnicalContent /><RehabilitationSection /></>),
+    acabados: <FinishesSelector />,
+    beneficios: <BenefitsSection />,
+    capas: <LayerDiagram />,
+    video: <VideoSection />,
+    "antes-despues": <BeforeAfterSection />,
+    proyectos: <WorkGallery />,
+    constructoras: <ConstructorasBanner />,
+    zona: <WorkZoneMap />,
+    faq: <FAQ />,
+    contacto: <VisitCTA />,
+  };
+
+  return (
+    <section aria-label="Apartados de VentiX" className="bg-[#050d1f] py-6 lg:py-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <ul className="divide-y divide-[#c9a227]/30 rounded-[24px] border border-[#c9a227]/40 bg-[#0a1730] overflow-hidden">
+          {POINTS.map((point, i) => {
+            const isOpen = open === point.id;
+            return (
+              <li key={point.id}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : point.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={`punto-${point.id}`}
+                  className="flex w-full items-center gap-4 px-5 py-4 sm:px-7 sm:py-5 text-left text-white hover:bg-white/5 transition-colors"
+                >
+                  <span className="font-headline text-[#e3bc45] text-lg w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-headline text-xl sm:text-2xl uppercase leading-tight">{point.label}</span>
+                    {!isOpen ? <span className="block text-sm text-white/65 leading-snug mt-0.5">{point.desc}</span> : null}
+                  </span>
+                  <CaretDown className={`h-6 w-6 shrink-0 text-[#e3bc45] transition-transform ${isOpen ? "rotate-180" : ""}`} weight="bold" />
+                </button>
+                {isOpen ? <div id={`punto-${point.id}`}>{content[point.id]}</div> : null}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative">
-      <div className="relative h-[100svh] min-h-[680px] lg:min-h-[820px] w-full">
+      <div className="relative h-[78svh] min-h-[560px] lg:min-h-[640px] w-full">
         <Image
           src="/photo/IMG_20260714_094930.webp"
           alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
