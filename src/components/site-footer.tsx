@@ -58,7 +58,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-4 text-white/55 text-base leading-relaxed max-w-xs">
               Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y
-              chapa. Pamplona, Navarra y 150 km a la redonda.
+              chapa. Navarra y alrededores.
             </p>
 
             <div className="mt-6 flex items-center gap-3">

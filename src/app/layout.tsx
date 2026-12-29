@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | VentiX",
   },
   description:
-    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y chapa en Pamplona, Navarra y 150 km a la redonda. Cuadrilla propia y 2 años de garantía en mano de obra.",
+    "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y chapa en Navarra y alrededores. Cuadrilla propia y 2 años de garantía en mano de obra.",
   keywords: [
     "fachada ventilada Pamplona",
     "montaje fachada ventilada Navarra",
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Pamplona y 150 km a la redonda.",
+      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Navarra y alrededores.",
     images: [{ url: "/og-ventix.jpg", width: 1200, height: 630, alt: "VentiX, fachadas ventiladas en Pamplona" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fachadas ventiladas en Pamplona y Navarra | VentiX",
     description:
-      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Pamplona y 150 km a la redonda.",
+      "Composite, cerámica, fenólico y chapa. Cuadrilla propia, Navarra y alrededores.",
     images: ["/og-ventix.jpg"],
   },
 };
@@ -82,7 +82,7 @@ export default function RootLayout({
                 addressRegion: "Navarra",
                 addressCountry: "ES",
               },
-              areaServed: "Pamplona, Navarra y 150 km a la redonda",
+              areaServed: "Navarra y alrededores",
               openingHours: "Mo-Fr 08:00-18:00",
               description:
                 "Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y chapa.",

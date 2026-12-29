@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Mano de obra de fachada ventilada para constructoras",
   alternates: { canonical: "/para-constructoras" },
   description:
-    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico y chapa en Navarra, Gipuzkoa y 150 km desde Pamplona. Presupuesto de mano de obra por m² y metros lineales.",
+    "Cuadrilla propia de 22 profesionales para montar fachada ventilada de composite, cerámica, fenólico y chapa en Navarra y alrededores. Presupuesto de mano de obra por m² y metros lineales.",
 };
 
 const SISTEMAS = [
@@ -72,7 +72,7 @@ export default function ParaConstructorasPage() {
               ¿Necesita una cuadrilla especializada para montar su fachada ventilada? En
               VentiX ejecutamos entre 20.000 y 23.000 m² de fachada al año con una cuadrilla
               propia de 22 profesionales. Trabajamos para constructoras y empresas de
-              rehabilitación en Navarra, Gipuzkoa y un radio de 150 km desde Pamplona, con
+              rehabilitación en Navarra y alrededores, con
               2 años de garantía en la mano de obra.
             </p>
 
@@ -121,7 +121,7 @@ export default function ParaConstructorasPage() {
               <div>
                 <h2 className="font-headline text-2xl uppercase mb-4">Zona de trabajo</h2>
                 <p className="text-muted leading-relaxed">
-                  Pamplona y toda Navarra, Gipuzkoa y localidades en un radio de 150 km.
+                  Navarra y alrededores.
                   Para obras de mayor volumen, consúltenos disponibilidad fuera de esa zona.
                 </p>
               </div>

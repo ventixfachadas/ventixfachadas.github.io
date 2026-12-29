@@ -108,7 +108,7 @@ function Hero() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
             </div>
-            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia de 22 profesionales · Pamplona, Navarra y 150 km a la redonda</p>
+            <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia de 22 profesionales · Navarra y alrededores</p>
           </div>
         </div>
       </div>
@@ -576,8 +576,7 @@ function ExperienceSection() {
                   <span>Navarra y más allá</span>
                 </h3>
                 <p className="text-muted leading-relaxed">
-                  Trabajamos en Pamplona, toda Navarra, Gipuzkoa y localidades situadas en un
-                  radio de 150 km. Para obras de mayor volumen, consúltenos disponibilidad.
+                  Trabajamos en Navarra y alrededores. Para obras de mayor volumen, consúltenos disponibilidad.
                 </p>
               </div>
             </div>
@@ -931,7 +930,7 @@ function RehabilitationSection() {
 
         <p className="mt-5 flex items-center gap-2 text-base text-muted">
           <MapPin weight="fill" className="w-4 h-4 text-accent shrink-0" />
-          Pamplona y alrededores · 150 km
+          Navarra y alrededores
         </p>
       </div>
     </section>
@@ -1074,7 +1073,7 @@ function FAQ() {
     },
     {
       q: "¿Trabajan fuera de Navarra?",
-      a: "Trabajamos en Pamplona, toda Navarra, Gipuzkoa y un radio de 150 km. Para obras de mayor volumen fuera de esa zona, consúltenos disponibilidad.",
+      a: "Trabajamos en Navarra y alrededores. Para obras de mayor volumen fuera de esa zona, consúltenos disponibilidad.",
     },
   ];
 
