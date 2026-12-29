@@ -807,7 +807,7 @@ function RehabilitationSection() {
 
 function BeforeAfterSection() {
   return (
-    <section className="py-14 lg:py-20 bg-white border-t border-border">
+    <section id="antes-despues" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-8 lg:mb-10">
           <h2 className="section-title mb-4">
@@ -851,7 +851,7 @@ function BeforeAfterSection() {
 
 function WorkGallery() {
   return (
-    <section id="proyectos" className="py-14 lg:py-20 bg-white border-t border-border">
+    <section id="proyectos" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-8 mb-8">
           <div className="max-w-2xl">
@@ -900,7 +900,7 @@ function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-14 lg:py-20 bg-white border-t border-border">
+    <section id="faq" className="py-14 lg:py-20 bg-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[760px] mx-auto px-4 sm:px-6">
         <h2 className="section-title text-center mb-10">Preguntas frecuentes</h2>
         <div className="space-y-3">
@@ -1063,7 +1063,7 @@ function WorkZoneMap() {
 
 function VisitCTA() {
   return (
-    <section className="mx-4 sm:mx-6 mb-8 lg:mb-6">
+    <section id="contacto" className="mx-4 sm:mx-6 mb-8 lg:mb-6 scroll-mt-24 lg:scroll-mt-28">
       <div className="max-w-[1200px] mx-auto rounded-[32px] bg-accent p-8 sm:p-10 lg:p-12 shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
           <div className="max-w-2xl">
