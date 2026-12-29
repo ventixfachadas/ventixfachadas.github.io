@@ -57,8 +57,8 @@ export function SiteFooter() {
               <VentixLogo className="h-12 sm:h-14 w-auto" />
             </Link>
             <p className="mt-4 text-white/55 text-base leading-relaxed max-w-xs">
-              Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico y
-              chapa. Navarra y alrededores.
+              Montaje y rehabilitación de fachadas ventiladas de composite, cerámica, fenólico, chapa y
+              fibrocemento. Navarra y alrededores.
             </p>
 
             <div className="mt-6 flex items-center gap-3">

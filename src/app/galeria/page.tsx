@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Obras realizadas: galería de fachadas ventiladas",
   alternates: { canonical: "/galeria" },
   description:
-    "Fotografías de obras reales de fachada ventilada ejecutadas por VentiX en Pamplona, Navarra y alrededores: composite, cerámica, fenólico y chapa."
+    "Fotografías de obras reales de fachada ventilada ejecutadas por VentiX en Pamplona, Navarra y alrededores: composite, cerámica, fenólico, chapa y fibrocemento."
 };
 
 export default function GaleriaPage() {

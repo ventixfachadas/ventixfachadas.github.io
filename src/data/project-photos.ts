@@ -6,6 +6,11 @@ export type ProjectPhoto = {
 
 export const PROJECT_PHOTOS: ProjectPhoto[] = [
   {
+    src: "/photo/obra-fibrocemento-blanco.webp",
+    title: "Bloque de viviendas — fachada ventilada de fibrocemento",
+    desc: "Obra de VentiX en fibrocemento: bloque largo de viviendas en placas blancas de gran formato, con despiece regular y balcones integrados.",
+  },
+  {
     src: "/photo/obra-chapa-blanco-negro.webp",
     title: "Edificio blanco y negro — fachada ventilada de chapa",
     desc: "Obra de VentiX en chapa: revestimiento blanco y negro con despiece regular y huecos integrados en la fachada.",
