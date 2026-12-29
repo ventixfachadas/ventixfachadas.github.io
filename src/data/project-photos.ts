@@ -6,6 +6,11 @@ export type ProjectPhoto = {
 
 export const PROJECT_PHOTOS: ProjectPhoto[] = [
   {
+    src: "/photo/obra-chapa-blanco-negro.webp",
+    title: "Edificio blanco y negro — fachada ventilada de chapa",
+    desc: "Obra de VentiX en chapa: revestimiento blanco y negro con despiece regular y huecos integrados en la fachada.",
+  },
+  {
     src: "/photo/obra-composite-blanco-marron.webp",
     title: "Bloque de viviendas — fachada ventilada de composite blanco y marrón",
     desc: "Obra de VentiX en composite de aluminio: panel blanco con franjas marrones en huecos y balcones, con remates y esquinas integrados en el despiece.",

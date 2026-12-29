@@ -427,8 +427,8 @@ function FinishesSelector() {
     {
       id: "chapa",
       name: "Chapa",
-      image: "/photo/IMG_20260529_122626.webp",
-      alt: "Obra de VentiX: fachada de chapa grecada en tono verde",
+      image: "/photo/obra-chapa-blanco-negro.webp",
+      alt: "Obra de VentiX: edificio blanco y negro con fachada ventilada de chapa",
       desc: "Chapa grecada, lisa o perforada para naves y edificios singulares, con un aspecto industrial y actual.",
       puntos: ["Aspecto industrial", "Perforada o grecada", "Para naves y edificios singulares"],
     },
