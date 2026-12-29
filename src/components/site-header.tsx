@@ -79,7 +79,7 @@ export function SiteHeader() {
         <div className="relative bg-white rounded-2xl lg:rounded-full shadow-[0_2px_20px_rgba(0,0,0,0.08)] border border-border px-3 sm:px-5 h-[56px] flex items-center gap-2 sm:gap-4 min-w-0">
           <Link href="/" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center min-w-0" aria-label="VentiX, inicio">
             <VentixLogo
-              className="w-[210px] max-w-[58vw] h-[34px] lg:w-[260px] lg:h-[38px]"
+              className="w-[160px] max-w-[46vw] h-[26px] lg:w-[200px] lg:h-[30px]"
               priority
             />
           </Link>
