@@ -411,8 +411,8 @@ function FinishesSelector() {
     {
       id: "composite",
       name: "Composite de aluminio",
-      image: "/photo/IMG_20260725_141646.webp",
-      alt: "Obra de VentiX: nave con revestimiento de panel claro y vidrio",
+      image: "/photo/obra-composite-blanco-marron.webp",
+      alt: "Obra de VentiX: bloque de viviendas con fachada ventilada de composite blanco y marrón",
       desc: "Panel ligero que se trabaja en bandeja, pegado o remachado, con despieces a medida y acabados metálicos o de color.",
       puntos: ["Ligero y versátil", "Despiece a medida", "Acabados metálicos"],
     },
