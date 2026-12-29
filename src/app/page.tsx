@@ -57,6 +57,7 @@ export default function Home() {
         <BenefitsSection />
         <VideoSection />
         <RehabilitationSection />
+        <FinishesSelector />
         <MaterialsRow />
         <ConstructorasBanner />
         <Guarantees />
@@ -132,7 +133,7 @@ function ContactSideTab() {
   }, [open]);
   const benefits = [
     { icon: Receipt, text: "Presupuesto gratuito y sin compromiso" },
-    { icon: ChatCircleDots, text: "Respuesta en 24 horas" },
+    { icon: ChatCircleDots, text: "Envíenos dirección y fotos por WhatsApp" },
     { icon: Buildings, text: "Valoración inicial de su edificio u obra" },
   ] as const;
 
@@ -167,6 +168,9 @@ function ContactSideTab() {
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-sm leading-relaxed text-white/75">
+            Para responderle antes, envíenos: <span className="text-white">dirección, 1–2 fotos de la fachada, altura o número de plantas y si es obra nueva o rehabilitación</span>.
+          </p>
           <div className="mt-5 flex items-center gap-2 text-sm text-white/70">
             <Clock className="h-4 w-4 text-[#e3bc45]" />
             Lun–Vie: 8:00–18:00
@@ -393,6 +397,100 @@ function TrustCard({
     </div>
   );
 }
+
+function FinishesSelector() {
+  const acabados = [
+    {
+      id: "ceramica",
+      name: "Cerámica",
+      image: "/sistemas/faveker.webp",
+      alt: "Edificio rehabilitado con fachada ventilada cerámica",
+      desc: "Piezas cerámicas de gran formato, muy duraderas y con muchos colores y relieves. Muy usada en rehabilitación de viviendas.",
+      puntos: ["Gran durabilidad", "Amplia gama de colores", "Ideal en rehabilitación"],
+    },
+    {
+      id: "composite",
+      name: "Composite de aluminio",
+      image: "/sistemas/stacbond.webp",
+      alt: "Edificio con fachada ventilada de panel composite de aluminio",
+      desc: "Panel ligero que se trabaja en bandeja, pegado o remachado, con despieces a medida y acabados metálicos o de color.",
+      puntos: ["Ligero y versátil", "Despiece a medida", "Acabados metálicos"],
+    },
+    {
+      id: "fenolico",
+      name: "Fenólico HPL",
+      image: "/sistemas/fundermax.webp",
+      alt: "Edificio con fachada ventilada de panel fenólico",
+      desc: "Panel compacto muy resistente a la humedad y a los impactos, en colores lisos y acabados tipo madera.",
+      puntos: ["Resistente a la humedad", "Acabado tipo madera", "Poco mantenimiento"],
+    },
+    {
+      id: "chapa",
+      name: "Chapa",
+      image: "/sistemas/chapa.webp",
+      alt: "Edificio con fachada de chapa grecada y paneles perforados de colores",
+      desc: "Chapa grecada, lisa o perforada para naves y edificios singulares, con un aspecto industrial y actual.",
+      puntos: ["Aspecto industrial", "Perforada o grecada", "Para naves y edificios singulares"],
+    },
+  ] as const;
+  const [activo, setActivo] = useState<(typeof acabados)[number]["id"]>("ceramica");
+  const actual = acabados.find((a) => a.id === activo) ?? acabados[0];
+  return (
+    <section id="acabados" className="py-14 lg:py-20 bg-[#050d1f] text-white border-t border-border scroll-mt-24 lg:scroll-mt-28">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mb-8 lg:mb-10">
+          <h2 className="section-title mb-4 text-white">
+            Elija el acabado
+            <span className="block text-[#e3bc45]">de su fachada</span>
+          </h2>
+          <p className="text-white/75 leading-relaxed">
+            Toque cada material para ver cómo queda. El acabado concreto se define en
+            proyecto, según el edificio y el presupuesto.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Materiales de acabado">
+          {acabados.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              role="tab"
+              aria-selected={activo === a.id}
+              onClick={() => setActivo(a.id)}
+              className={`rounded-full px-5 py-2.5 font-headline text-lg uppercase tracking-wide transition-colors ${
+                activo === a.id
+                  ? "bg-[#c9a227] text-[#050d1f]"
+                  : "border border-[#c9a227]/50 text-white hover:border-[#e3bc45] hover:text-[#e3bc45]"
+              }`}
+            >
+              {a.name}
+            </button>
+          ))}
+        </div>
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
+          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden rounded-[24px] border border-[#c9a227]/40">
+            <Image key={actual.id} src={actual.image} alt={actual.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center" />
+          </div>
+          <div className="rounded-[24px] border border-border bg-[#0a1730] p-6 lg:p-8 flex flex-col justify-center">
+            <h3 className="font-headline text-3xl uppercase text-[#e3bc45] mb-3">{actual.name}</h3>
+            <p className="text-white/80 leading-relaxed mb-6">{actual.desc}</p>
+            <ul className="space-y-3">
+              {actual.puntos.map((punto) => (
+                <li key={punto} className="flex items-center gap-3 text-white/85">
+                  <CheckCircle className="h-6 w-6 shrink-0 text-[#e3bc45]" weight="duotone" />
+                  {punto}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-6 text-sm text-white/50">
+          Fotografías de ejemplo de fabricantes y del sector, no obras de VentiX.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 
 function MaterialsRow() {
   const sistemas = [
@@ -1071,7 +1169,7 @@ function FAQ() {
     },
     {
       q: "¿Qué necesitan para preparar un presupuesto?",
-      a: "Los planos de la fachada o, si no los tiene, unas fotografías del edificio y las medidas aproximadas. Con eso le preparamos una primera valoración; el presupuesto cerrado se confirma tras ver la obra.",
+      a: "Envíenos por WhatsApp la dirección, 1–2 fotos de la fachada, la altura o el número de plantas y si es obra nueva o rehabilitación. Si tiene planos, mejor todavía. Con eso le preparamos una primera valoración; el presupuesto cerrado se confirma tras ver la obra.",
     },
     {
       q: "¿Trabajan solo la mano de obra o también el suministro?",
@@ -1281,10 +1379,12 @@ function VisitCTA() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
           <div className="max-w-2xl">
             <h2 className="font-headline text-[clamp(1.75rem,3vw,2.5rem)] uppercase leading-tight mb-4 text-white">
-              Trabaje con VentiX
+              Envíenos su fachada por WhatsApp
             </h2>
             <p className="text-white/85 leading-relaxed">
-              Si busca una cuadrilla especializada, con plazos claros y garantía escrita en la mano de obra, hable hoy con nosotros.
+              Envíenos la dirección y unas fotos por WhatsApp y valoramos su fachada sin
+              compromiso. Para responderle antes, incluya: dirección, 1–2 fotos, altura o
+              número de plantas y si es obra nueva o rehabilitación.
             </p>
             <p className="mt-3 flex items-center gap-2 text-base text-white/85">
               <MapPin weight="fill" className="w-4 h-4 text-white flex-shrink-0" />
@@ -1306,7 +1406,7 @@ function VisitCTA() {
               rel="noopener noreferrer"
               className="btn-white w-full sm:w-auto lg:min-w-[220px]"
             >
-              Pedir presupuesto por WhatsApp
+              Enviar dirección y fotos
             </a>
             <a
               href={PHONE_HREF}
