@@ -387,22 +387,54 @@ function TrustCard({
 }
 
 function MaterialsRow() {
-  const materials = [
+  const sistemas = [
     {
-      name: "Cerámica",
-      desc: "Acabado cerámico duradero, con gran variedad de formatos y colores. Muy utilizado en rehabilitación y obra nueva.",
+      name: "Favemanc",
+      tipo: "Cerámica",
+      desc: "Piezas cerámicas de gran formato con fijación mecánica oculta. Acabados y relieves muy variados.",
+      image: "/sistemas/favemanc.webp",
+      alt: "Edificio con fachada ventilada cerámica Favemanc de piezas con relieve",
+      fuente: "Favemanc / Gresmanc Group",
     },
     {
-      name: "Composite",
-      desc: "Panel de aluminio ligero y plano, ideal para bandejas, despieces a medida y acabados metálicos.",
+      name: "Faveker",
+      tipo: "Cerámica",
+      desc: "Cerámica técnica para fachada ventilada, muy usada en rehabilitación de edificios de viviendas.",
+      image: "/sistemas/faveker.webp",
+      alt: "Edificio residencial rehabilitado con fachada ventilada cerámica Faveker",
+      fuente: "Faveker / Gres Aragón",
     },
     {
-      name: "Fenólico",
-      desc: "Panel compacto resistente a la humedad y a los impactos, con acabados tipo madera y colores lisos.",
+      name: "Buchtal",
+      tipo: "Cerámica",
+      desc: "Cerámica arquitectónica de Agrob Buchtal, con formatos y acabados especiales para cada proyecto.",
+      image: "/sistemas/buchtal.webp",
+      alt: "Edificio con fachada ventilada cerámica Buchtal con dibujo geométrico",
+      fuente: "Agrob Buchtal",
     },
     {
-      name: "Chapa",
-      desc: "Cerramientos y remates metálicos: albardillas, vierteaguas, recercados y piezas especiales.",
+      name: "Louvelia",
+      tipo: "Subestructura y fijaciones",
+      desc: "Sistemas de subestructura y fijación oculta que sujetan el revestimiento a la fachada.",
+      image: "/sistemas/louvelia.webp",
+      alt: "Edificio alto con fachada ventilada montada con subestructura Louvelia",
+      fuente: "Louvelia",
+    },
+    {
+      name: "STACBOND",
+      tipo: "Composite de aluminio",
+      desc: "Panel composite para bandejas y placa, con despieces a medida y acabados metálicos.",
+      image: "/sistemas/stacbond.webp",
+      alt: "Edificio con fachada ventilada de panel composite STACBOND azul",
+      fuente: "STACBOND",
+    },
+    {
+      name: "Fundermax",
+      tipo: "Fenólico HPL",
+      desc: "Panel fenólico compacto, resistente a la humedad y a los impactos, en colores y acabados tipo madera.",
+      image: "/sistemas/fundermax.webp",
+      alt: "Edificio con fachada ventilada de panel fenólico Fundermax en tono cobre",
+      fuente: "Fundermax",
     },
   ] as const;
 
@@ -411,29 +443,46 @@ function MaterialsRow() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-8 lg:mb-10">
           <h2 className="section-title mb-4">
-            Materiales y acabados
-            <span className="block text-accent">con los que trabajamos</span>
+            Sistemas y materiales
+            <span className="block text-accent">que montamos</span>
           </h2>
           <p className="text-muted leading-relaxed">
-            Trabajamos los acabados más habituales en obra nueva y rehabilitación. Si su
-            proyecto lleva otro sistema, consúltenos: lo valoramos a partir de los planos.
+            Ejemplos de los sistemas de montaje con los que trabajamos. Si su proyecto lleva
+            otro sistema o material, consúltenos: lo valoramos a partir de los planos.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 border-t border-border">
-          {materials.map((material) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {sistemas.map((sistema) => (
             <article
-              key={material.name}
-              className="flex items-start gap-4 py-6 border-b border-border sm:odd:pr-8 sm:even:pl-8 sm:even:border-l"
+              key={sistema.name}
+              className="overflow-hidden rounded-[20px] border border-border bg-white"
             >
-              <CheckCircle className="w-6 h-6 text-accent shrink-0 mt-1" weight="fill" />
-              <div className="min-w-0">
-                <h3 className="font-headline text-2xl uppercase mb-1.5">{material.name}</h3>
-                <p className="text-base text-muted leading-relaxed">{material.desc}</p>
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={sistema.image}
+                  alt={sistema.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="p-5">
+                <p className="text-sm uppercase tracking-wide text-accent font-medium">
+                  {sistema.tipo}
+                </p>
+                <h3 className="font-headline text-2xl uppercase mt-1 mb-2">{sistema.name}</h3>
+                <p className="text-base text-muted leading-relaxed">{sistema.desc}</p>
               </div>
             </article>
           ))}
         </div>
+
+        <p className="mt-6 text-sm text-muted">
+          Fotografías de ejemplo de los fabricantes: Favemanc/Gresmanc Group, Faveker/Gres
+          Aragón, Agrob Buchtal, Louvelia, STACBOND y Fundermax. No son obras de VentiX; nuestras
+          obras reales están en la galería.
+        </p>
       </div>
     </section>
   );
