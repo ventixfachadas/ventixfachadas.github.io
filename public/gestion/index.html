@@ -51,7 +51,8 @@ label{font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
-<header><h1><b>VENTIX</b> Gestión</h1><p>VentiX S. Coop · Pamplona · 697 48 07 30 · ventixfachadas@gmail.com</p></header>
+<header><h1><b>VENTIX</b> Gestión</h1><p>VentiX S. Coop · Pamplona · 697 48 07 30 · ventixfachadas@gmail.com</p>
+<p id="status" style="font-size:14px"><span id="statusDot" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2ecc71;margin-right:6px"></span><b id="statusTxt">Online</b> · <span id="lastTxt"></span></p></header>
 <div id="installBar">Instala VentiX Gestión en este dispositivo <button id="installBtn">Instalar</button></div>
 <nav id="nav"></nav>
 <main>
@@ -482,7 +483,14 @@ function renderAjustes(){
  <p><b>Ordenador (Chrome/Edge):</b> abre esta página y toca el icono de instalar en la barra de direcciones, o ⋮ → «Instalar VentiX Gestión».</p>
  <p><b>iPhone/iPad:</b> abre en Safari, Compartir → «Añadir a pantalla de inicio».</p>
  <p class="mut">Una vez instalada funciona sin conexión. Los datos que escribas se guardan en cada dispositivo; usa la copia de seguridad para pasarlos a otro.</p></div>
- <div class="card"><h2>Copia de seguridad</h2>
+ <div class="card"><h2>Autorizaciones y notificaciones de partes</h2>
+<p><b>Jefes de grupo:</b> su aplicación solo se activa con el código de autorización personal que tú les des. Sin código no pueden usarla.</p>
+<p><b>Partes:</b> cada parte te llega por <b>WhatsApp</b> cuando el jefe pulsa «Enviar parte a Vitali» y te lo manda con fotos y recibos. El teléfono suena con el aviso de WhatsApp.</p>
+<p class="mut">Notificaciones automáticas dentro de esta aplicación (sin WhatsApp) y ver si otros dispositivos están online necesitan un servidor con cuentas; todavía no está montado. Lo de arriba —online/offline y última entrada— es de este dispositivo.</p>
+<button class="btn" onclick="activarNotificaciones()">Activar notificaciones y sonido</button>
+<button class="btn sec" onclick="probarNotificacion()">Probar notificación con sonido</button>
+<p class="mut" id="notifState"></p></div>
+<div class="card"><h2>Copia de seguridad</h2>
  <button class="btn" onclick="exportar()">Descargar copia</button>
  <label style="display:block;margin-top:10px">Restaurar copia</label><input type="file" accept=".json,application/json" onchange="importar(this)">
  <button class="btn sec" onclick="if(confirm('¿Volver a los datos iniciales?')){db=structuredClone(SEED);save();renderAll();alert('Datos restablecidos')}">Restablecer datos</button></div>`;
@@ -496,6 +504,47 @@ let deferred=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBar").style.display="block"});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("installBar").style.display="none"};
 addEventListener("appinstalled",()=>{$("installBar").style.display="none"});
+
+// Estado online/offline y última entrada (este dispositivo)
+const prevEntryG=localStorage.getItem("ventix-gestion-ultima-entrada");
+localStorage.setItem("ventix-gestion-ultima-entrada",Date.now());
+setInterval(()=>localStorage.setItem("ventix-gestion-ultima-entrada",Date.now()),30000);
+function refreshStatusG(){
+ const on=navigator.onLine;
+ $("statusDot").style.background=on?"#2ecc71":"#e30613";
+ $("statusTxt").textContent=on?"Online":"Offline (sin conexión)";
+ $("lastTxt").textContent=prevEntryG?("Última vez que entraste: "+new Date(+prevEntryG).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})):"Primera vez en este dispositivo";
+}
+addEventListener("online",refreshStatusG);addEventListener("offline",refreshStatusG);refreshStatusG();
+// Sonido de notificación
+let audioCtxG=null;
+function sonarG(veces=4){
+ try{
+  audioCtxG=audioCtxG||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtxG.state==="suspended")audioCtxG.resume();
+  for(let i=0;i<veces;i++){
+   const o=audioCtxG.createOscillator(),gn=audioCtxG.createGain();
+   o.type="sine";o.frequency.value=880;
+   const tt=audioCtxG.currentTime+i*0.45;
+   gn.gain.setValueAtTime(0.0001,tt);gn.gain.exponentialRampToValueAtTime(0.5,tt+0.03);
+   gn.gain.exponentialRampToValueAtTime(0.0001,tt+0.38);
+   o.connect(gn).connect(audioCtxG.destination);o.start(tt);o.stop(tt+0.4);
+  }
+ }catch(e){}
+ if(navigator.vibrate)navigator.vibrate([300,150,300,150,600]);
+}
+window.notificarParte=(titulo,cuerpo)=>{
+ sonarG(4);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{new Notification(titulo,{body:cuerpo,requireInteraction:true})}catch(e){}
+ }
+};
+window.activarNotificaciones=async()=>{
+ sonarG(2);
+ if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission();
+ const el=$("notifState");if(el)el.textContent=("Notification" in window&&Notification.permission==="granted")?"Notificaciones activadas: sonará al llegar un aviso.":"Sonido activado. Permite las notificaciones en el navegador para ver el aviso fuera de la aplicación.";
+};
+window.probarNotificacion=()=>notificarParte("Parte VentiX","Así sonará cuando llegue un parte de un jefe de grupo.");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
