@@ -34,6 +34,15 @@ label{font-size:13px;color:var(--mut)}
 #installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
 #installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;margin-left:10px;cursor:pointer}
 @media(max-width:640px){nav{top:74px}header h1{font-size:21px}}
+#m-wrap{touch-action:none}
+.m-tools{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:rgba(7,21,44,.88);border-bottom:1px solid var(--line)}
+.m-tools button{flex:1 1 auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:15px;font-weight:700;cursor:pointer}
+.m-tools button.on{background:var(--gold);color:#07152c;border-color:var(--gold)}
+.m-tools button.mini{flex:0 1 auto;font-weight:400}
+#m-tools-toggle{position:absolute;right:8px;bottom:8px;z-index:6;background:rgba(7,21,44,.9);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
+#m-loupe{position:absolute;z-index:7;width:130px;height:130px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;display:none;background-repeat:no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+#m-loupe::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid var(--red);border-radius:50%}
+.m-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #0d2240;pointer-events:none}
 </style>
 </head>
 <body>
@@ -153,7 +162,7 @@ function distPx(a,b){return Math.hypot((a.x-b.x)*M.w,(a.y-b.y)*M.h)}
 function areaPx(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a.x*M.w*(b.y*M.h)-b.x*M.w*(a.y*M.h)}return Math.abs(s)/2}
 function lenPx(p){let s=0;for(let i=1;i<p.length;i++)s+=distPx(p[i-1],p[i]);return s}
 function renderMedir(){
- M={mode:"foto",tool:"calibrar",img:"",name:"",w:1000,h:750,calib:[],escala:null,shapes:[],current:[],seq:1};
+ M={mode:"foto",tool:"calibrar",img:"",name:"",w:1000,h:750,calib:[],escala:null,shapes:[],current:[],seq:1,showTools:true,drag:null};
  if(!Array.isArray(db.mediciones))db.mediciones=[];
  $("s-medir").innerHTML=`
  <div class="row" style="gap:8px">
@@ -172,18 +181,24 @@ function renderMedir(){
   <input id="m-cam" type="file" accept="image/*" capture="environment" style="display:none" onchange="pickFoto(this)">
   <p class="mut" id="m-name"></p></div>
   <div id="m-work" style="display:none">
-   <div class="row" style="gap:8px">
-    <button class="btn" data-tool="calibrar" onclick="setTool('calibrar')" style="flex:1">Escala</button>
-    <button class="btn sec" data-tool="zona" onclick="setTool('zona')" style="flex:1">Contorno</button>
-    <button class="btn sec" data-tool="hueco" onclick="setTool('hueco')" style="flex:1">Hueco</button>
-    <button class="btn sec" data-tool="linea" onclick="setTool('linea')" style="flex:1">Línea ml</button></div>
-   <div class="card" id="m-toolpanel"></div>
-   <div id="m-wrap" onclick="tapFoto(event)" style="position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);touch-action:manipulation;cursor:crosshair">
+   <div id="m-wrap" onpointerdown="fotoDown(event)" onpointermove="fotoMove(event)" onpointerup="fotoUp(event)" onpointercancel="fotoUp(event)" style="position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);cursor:crosshair">
     <img id="m-img" alt="Foto de la fachada para medir" style="display:block;width:100%" draggable="false"
      onload="M.w=this.naturalWidth||1000;M.h=this.naturalHeight||750;dibujar()">
     <svg id="m-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
     <div id="m-dots" style="position:absolute;inset:0;pointer-events:none"></div>
+    <div id="m-loupe"></div>
+    <div class="m-tools" id="m-tools" onpointerdown="event.stopPropagation()">
+     <button data-tool="calibrar" onclick="setTool('calibrar')">Escala</button>
+     <button data-tool="zona" onclick="setTool('zona')">Contorno</button>
+     <button data-tool="hueco" onclick="setTool('hueco')">Hueco</button>
+     <button data-tool="linea" onclick="setTool('linea')">Línea ml</button>
+     <button class="mini" onclick="deshacerPunto()">Deshacer</button>
+     <button class="mini" onclick="borrarTrazo()">Borrar</button>
+    </div>
+    <button id="m-tools-toggle" onpointerdown="event.stopPropagation()" onclick="toggleTools()">Herramientas</button>
    </div>
+   <p class="mut">Toca la foto para marcar puntos y ver las herramientas. <b>Arrastra cualquier esquina</b> para afinarla justo donde quieras: sale una lupa para verla de cerca.</p>
+   <div class="card" id="m-toolpanel"></div>
    <div id="m-shapes" style="margin-top:12px"></div>
    <div id="m-result"></div>
   </div>
@@ -214,10 +229,10 @@ window.pickFoto=input=>{const f=input.files[0];input.value="";if(!f)return;
  if(!f.type.startsWith("image/")){$("m-error").textContent="Hace falta una foto o imagen (JPG o PNG). Los PDF y DWG se miden por cotas.";return}
  $("m-error").textContent="";M.img=URL.createObjectURL(f);M.name=f.name;
  M.shapes=[];M.current=[];M.calib=[];M.escala=null;M.tool="calibrar";
- $("m-name").textContent=f.name;$("m-img").src=M.img;$("m-work").style.display="block";
+ $("m-name").textContent=f.name;$("m-img").src=M.img;$("m-work").style.display="block";M.showTools=true;syncTools();
  setTool("calibrar");dibujar()};
 window.setTool=t=>{M.tool=t;M.current=[];
- document.querySelectorAll("[data-tool]").forEach(b=>b.className="btn"+(b.dataset.tool===t?"":" sec"));
+ document.querySelectorAll("[data-tool]").forEach(b=>b.className=b.dataset.tool===t?"on":"");
  toolPanel();dibujar()};
 function toolPanel(){
  const p=$("m-toolpanel");if(!p)return;
@@ -237,12 +252,36 @@ function toolBtns(cerrar){return `<p class="mut">Toca la imagen para marcar punt
  <button class="btn" onclick="cerrarTrazo()">${cerrar}</button>
  <button class="btn sec" onclick="M.current.pop();dibujar()">Deshacer punto</button>
  <button class="btn sec" onclick="M.current=[];dibujar()">Cancelar</button>`}
-window.tapFoto=e=>{const r=$("m-wrap").getBoundingClientRect();
- const pt={x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
- $("m-error").textContent="";
- if(M.tool==="calibrar")M.calib=M.calib.length>=2?[pt]:[...M.calib,pt];
- else M.current.push(pt);
- dibujar()};
+window.syncTools=()=>{const t=$("m-tools");if(t)t.style.display=M.showTools?"flex":"none"};
+window.toggleTools=()=>{M.showTools=!M.showTools;syncTools()};
+window.deshacerPunto=()=>{if(M.tool==="calibrar"){M.calib.pop();if(M.escala&&M.calib.length<2)M.escala=null}else M.current.pop();dibujar()};
+window.borrarTrazo=()=>{if(M.tool==="calibrar"){M.calib=[];M.escala=null}else M.current=[];dibujar()};
+function fotoPt(e){const r=$("m-wrap").getBoundingClientRect();
+ return{r,x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+function puntosTodos(){const cal=M.tool==="calibrar"?(M.escala?[M.escala.a,M.escala.b]:M.calib):[];
+ return[...cal,...M.current,...M.shapes.flatMap(s=>s.points)]}
+function lupa(pt){const l=$("m-loupe"),r=$("m-wrap").getBoundingClientRect(),Z=2.5,S=130;
+ l.style.display="block";l.style.backgroundImage=`url(${M.img})`;
+ l.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;
+ l.style.backgroundPosition=`${S/2-pt.x*r.width*Z}px ${S/2-pt.y*r.height*Z}px`;
+ const lx=Math.min(Math.max(pt.x*r.width-S/2,4),r.width-S-4);
+ let ly=pt.y*r.height-S-24;if(ly<4)ly=pt.y*r.height+24;
+ l.style.left=lx+"px";l.style.top=ly+"px"}
+window.fotoDown=e=>{if(!M.img)return;e.preventDefault();
+ M.showTools=true;syncTools();
+ const{r,x,y}=fotoPt(e);$("m-error").textContent="";
+ let cerca=null,mejor=34; // px en pantalla para agarrar una esquina
+ for(const p of puntosTodos()){const d=Math.hypot((p.x-x)*r.width,(p.y-y)*r.height);
+  if(d<mejor){mejor=d;cerca=p}}
+ if(cerca){M.drag=cerca}
+ else{const pt={x,y};M.drag=pt;
+  if(M.tool==="calibrar")M.calib=M.calib.length>=2?[pt]:[...M.calib,pt];
+  else M.current.push(pt)}
+ try{$("m-wrap").setPointerCapture(e.pointerId)}catch(_){}
+ lupa(M.drag);dibujar()};
+window.fotoMove=e=>{if(!M.drag)return;e.preventDefault();
+ const{x,y}=fotoPt(e);M.drag.x=x;M.drag.y=y;lupa(M.drag);dibujar()};
+window.fotoUp=()=>{M.drag=null;const l=$("m-loupe");if(l)l.style.display="none";dibujar()};
 window.aplicarEscala=()=>{const metros=parseFloat(String($("m-calib-m").value).replace(",","."));
  if(M.calib.length!==2){$("m-error").textContent="Marca los dos puntos de la medida de referencia en la imagen.";return}
  if(!metros||metros<=0){$("m-error").textContent="Escribe cuántos metros reales hay entre los dos puntos.";return}
@@ -281,8 +320,9 @@ function dibujar(){
    svg+=`<polygon points="${pts(s.points)}" fill="${c}" fill-opacity="${s.kind==="hueco"?0.45:0.28}" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}}
  if(M.current.length>1)svg+=`<polyline points="${pts(M.current)}" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
  $("m-svg").innerHTML=svg;
- const dots=[...cal.map(p=>({p,c:"#fff"})),...M.current.map(p=>({p,c:"var(--gold)"}))];
- $("m-dots").innerHTML=dots.map(({p,c})=>`<span style="position:absolute;left:${p.x*100}%;top:${p.y*100}%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #0d2240;background:${c}"></span>`).join("");
+ const dots=[...M.shapes.flatMap(s=>s.points.map(p=>({p,c:s.kind==="hueco"?"#ff8a7a":s.kind==="linea"?"#6fb3d9":(COLORES[s.material]||"#d9b545"),s:14}))),
+  ...cal.map(p=>({p,c:"#fff",s:18})),...M.current.map(p=>({p,c:"var(--gold)",s:18}))];
+ $("m-dots").innerHTML=dots.map(({p,c,s})=>`<span class="m-dot" style="left:${p.x*100}%;top:${p.y*100}%;width:${M.drag===p?26:s}px;height:${M.drag===p?26:s}px;background:${c}"></span>`).join("");
  const mp=$("m-pts");if(mp)mp.textContent=M.current.length?M.current.length+" puntos marcados.":"";
  const r=resultados();
  $("m-shapes").innerHTML=M.shapes.map(s=>{
