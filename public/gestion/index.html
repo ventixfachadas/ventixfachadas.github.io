@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152c">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="VentiX Gestión: obras, cuadrillas, presupuestos, clientes y facturas de VentiX S. Coop">
+<title>VentiX Gestión</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#07152c;--panel:#0d2147;--panel2:#122a5a;--gold:#f7b500;--red:#e30613;--txt:#fff;--mut:#b9c6e4;--ok:#2ecc71;--line:#2a4478}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{position:sticky;top:0;background:var(--bg);padding:14px 16px 8px;border-bottom:2px solid var(--gold);z-index:5}
+header h1{margin:0;font-size:24px}header h1 b{color:var(--red)}header p{margin:2px 0 8px;color:var(--mut);font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;background:var(--bg);position:sticky;top:78px;z-index:5}
+nav button{flex:0 0 auto;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer}
+nav button.on{background:var(--gold);color:#07152c;font-weight:700;border-color:var(--gold)}
+main{padding:14px 16px 90px;max-width:1100px;margin:auto}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.card h2,.card h3{margin:0 0 8px}.mut{color:var(--mut);font-size:14px}.gold{color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.grid .card{margin:0;cursor:pointer}.grid .card:hover{border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:16px;margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}
+.btn{background:var(--gold);color:#07152c;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.btn.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 2px 2px 0}
+.big{font-size:26px;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
+#installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
+#installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;margin-left:10px;cursor:pointer}
+@media(max-width:640px){nav{top:74px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1><b>VENTIX</b> Gestión</h1><p>VentiX S. Coop · Pamplona · 697 48 07 30 · ventixfachadas@gmail.com</p></header>
+<div id="installBar">Instala VentiX Gestión en este dispositivo <button id="installBtn">Instalar</button></div>
+<nav id="nav"></nav>
+<main>
+<section id="s-hoy"></section>
+<section id="s-obras"></section>
+<section id="s-cuadrillas"></section>
+<section id="s-medir"></section>
+<section id="s-presupuestos"></section>
+<section id="s-facturas"></section>
+<section id="s-ajustes"></section>
+</main>
+<script>
+"use strict";
+const eur=n=>n.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const SEED={
+obras:[
+{n:"Alfonso el Batallador",c:"Jacar",z:"Pamplona y alrededores",j:"Vasile Platon",ini:"2025-12-31",fotos:0,nota:"5 facturas emitidas, total 47.652,70 €. 2 planos DWG de Jacar."},
+{n:"Caparroso / Rada",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:25,nota:"Composite. Facturas 1325 (Rada) y 1326 (Caparroso), noviembre 2026."},
+{n:"Nagusia 21",c:"Kursal",z:"San Sebastián",j:"Mijail Jechiu",ini:"2026-11-30",fotos:2,nota:"Factura 1320 con retención del 5 %. Contrato C260400: 22.582,32 € sin IVA."},
+{n:"Alza 14",c:"Mavertane",z:"San Sebastián",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
+{n:"Alza Torre (Alza 20)",c:"Mavertane",z:"San Sebastián",j:"Sergio Serbinov",ini:"",fotos:1,nota:"Corcho. Sin facturas localizadas."},
+{n:"Felipe IV",c:"Seom",z:"San Sebastián",j:"Víctor Tofan",ini:"",fotos:30,nota:"Oferta de mano de obra 45.730,30 € sin IVA (25/11/2026). Sin facturas localizadas."},
+{n:"Ayostegui",c:"Baro",z:"San Sebastián",j:"",ini:"2026-10-31",fotos:36,nota:"Facturas 1314 (6.442,04 €) y 1332 (15.588,61 €). Total 22.030,65 €, cobro sin constar."},
+{n:"Plaza San José (Burlada)",c:"Cubiertas",z:"Pamplona y alrededores",j:"Nazar Schab",ini:"",fotos:2,nota:""},
+{n:"Sancho el Fuerte",c:"Abilita",z:"Pamplona",j:"Mijail Jechiu",ini:"",fotos:0,nota:"Facturas 1312 y 1323."},
+{n:"Río Ega",c:"Abilita",z:"Pamplona y alrededores",j:"",ini:"",fotos:0,nota:"Facturas 1315 (Cubiertas) y 1322 (Abilita)."},
+{n:"Cisur C7",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:1,nota:"Sin facturas localizadas."},
+{n:"Plaza Estella",c:"Cubiertas",z:"Pamplona",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
+{n:"Olaz",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:37,nota:"Calle de Olatz 9-15. Cerámica terracota, piezas fisuradas documentadas."}],
+trabajadores:["Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00"],
+hoy:{fecha:"Martes 29/12/2026 — parte confirmado",lineas:[
+["Alfonso el Batallador (Jacar)","Vasile Platon, Ion Apostol, Ion Dranga, Marín Razovan"],
+["Caparroso / Rada","Sergio Serbinov, Vladic Mamaev"],
+["Nagusia 21 (Kursal)","Mijail Jechiu, Gheorghe Ganciari, Pavel Gîsca, Alexandru Chiriac"],
+["Alza 20 Torre (Mavertane, corcho)","Iurie Ivahnenco, Ruslan Rubaniak"],
+["Felipe IV (Seom)","Eduard Golub, Víctor Tofan, Ion Melega, Nazar Schab, Iván Voitctiv"]]},
+cuadrante:[
+["23/12/2026","15,5 jornadas en 6 obras"],
+["24/12/2026","17 personas: Burlada 5, Sancho el Fuerte 12. Falta trabajo realizado y m²"],
+["25/12/2026","Festivo"],
+["26/12/2026","13 personas en 3 obras"],
+["28/12/2026","11 personas en 5 obras. Felipe IV sin trabajar por lluvia"],
+["29/12/2026","17 personas en 5 obras, parte confirmado"]],
+presupuestos:[
+{n:"ACR Tudela — suministro y montaje",t:334863.82,e:"Sin enviar. Límite 18/01/2027"},
+{n:"ACR Tudela — solo mano de obra",t:88252.50,e:"Sin enviar. Límite 18/01/2027"},
+{n:"Felipe IV (Seom) — mano de obra",t:45730.30,e:"Oferta 25/11/2026"}],
+facturas:[
+{n:"1314 · Baro / Ayostegui",t:6442.04,e:"Emitida, cobro sin constar"},
+{n:"1332 · Baro / Ayostegui",t:15588.61,e:"Emitida, cobro sin constar"},
+{n:"1320 · Kursal / Nagusia 21",t:0,e:"Emitida con retención del 5 %"},
+{n:"Alfonso el Batallador (5 facturas)",t:47652.70,e:"Emitidas, cobro sin constar"}],
+proveedores:[
+{n:"Würth",t:182.95,e:"Giro 02/01/2027"},
+{n:"BigMat Asurmendi",t:363.11,e:"Vence 20/01/2027"},
+{n:"Vítaly",t:88.65,e:"Venció 23/12/2026 por giro, comprobar cargo"}],
+parte:""
+};
+let db;
+try{db=JSON.parse(localStorage.getItem("ventix-gestion"))||structuredClone(SEED)}catch(e){db=structuredClone(SEED)}
+const save=()=>localStorage.setItem("ventix-gestion",JSON.stringify(db));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Clientes / Facturas"],["ajustes","Instalar / Copia"]];
+$("nav").innerHTML=TABS.map(([k,t],i)=>`<button data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("");
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));TABS.forEach(([k])=>$("s-"+k).classList.toggle("on",k===b.dataset.t));window.scrollTo(0,0)};
+$("s-hoy").classList.add("on");
+
+function renderHoy(){
+ $("s-hoy").innerHTML=`<div class="row">
+ <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
+ <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
+ <div class="card"><div class="mut">Facturación 2026</div><div class="big">840.958,84 €</div><div class="mut">89 facturas · base 726.728,42 €</div></div>
+ <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
+ <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
+ <p class="mut">17 personas en 5 obras. Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
+ <div class="card"><h2>Parte del día</h2><label>Trabajo realizado, horas, m²…</label>
+ <textarea id="parte" rows="4" placeholder="Escribe aquí el parte. Se guarda en este dispositivo.">${esc(db.parte)}</textarea>
+ <button class="btn" onclick="db.parte=document.getElementById('parte').value;save();alert('Parte guardado')">Guardar parte</button></div>
+ <div class="card"><h2>Cuadrante</h2><table>${db.cuadrante.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></div>
+ <div class="card"><h2>Avisos</h2><p>· Reconocimiento de Dimitrie Rosca: lunes 04/01/2027, 09:00, Calle Monasterio de Alloz 2, Pamplona.</p>
+ <p>· Oferta ACR Tudela: límite 18/01/2027, sin enviar.</p><p>· Avenida Zarautz 111 (Kursaal): inicio 11/01/2027, planos sin localizar.</p></div>`;
+}
+function renderObras(){
+ $("s-obras").innerHTML=`<div class="grid">${db.obras.map((o,i)=>`<div class="card" onclick="verObra(${i})"><h3>${esc(o.n)}</h3>
+ <span class="tag">${esc(o.c)}</span><span class="tag">${esc(o.z)}</span>${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:""}
+ <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p><p>${esc(o.nota)}</p></div>`).join("")}</div>
+ <div class="card" style="margin-top:12px"><h2>Añadir obra</h2>
+ <label>Obra</label><input id="no-n"><label>Cliente</label><input id="no-c"><label>Zona</label><input id="no-z">
+ <button class="btn" onclick="addObra()">Añadir obra</button></div><div id="obra-detalle"></div>`;
+}
+window.verObra=i=>{const o=db.obras[i];$("obra-detalle").innerHTML=`<div class="card"><h2>${esc(o.n)}</h2>
+ <p>Cliente: <b>${esc(o.c)}</b> · Zona: ${esc(o.z)}${o.j?" · Jefe de grupo: "+esc(o.j):""}</p><p>${esc(o.nota)}</p>
+ <label>Notas de la obra (se guardan en este dispositivo)</label><textarea id="on-${i}" rows="3">${esc(o.nota)}</textarea>
+ <button class="btn" onclick="db.obras[${i}].nota=document.getElementById('on-${i}').value;save();renderObras();alert('Guardado')">Guardar notas</button></div>`;
+ $("obra-detalle").scrollIntoView({behavior:"smooth"})};
+window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
+ db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
+function renderCuadrillas(){
+ $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2>
+ <table>${db.trabajadores.map(t=>`<tr><td>${esc(t)}</td></tr>`).join("")}</table></div>
+ <div class="card"><h2>Jefes de grupo</h2><table>
+ <tr><td>Nagusia 21</td><td>Mijail Jechiu</td></tr><tr><td>Alfonso el Batallador</td><td>Vasile Platon</td></tr>
+ <tr><td>Felipe IV</td><td>Víctor Tofan</td></tr><tr><td>Alza Torre</td><td>Sergio Serbinov</td></tr>
+ <tr><td>Plaza San José (Burlada)</td><td>Nazar Schab</td></tr></table></div>`;
+}
+function renderMedir(){
+ $("s-medir").innerHTML=`<div class="card"><h2>Medir fachada</h2>
+ <label>Ancho (m)</label><input id="m-a" type="number" step="0.01" inputmode="decimal">
+ <label>Alto (m)</label><input id="m-h" type="number" step="0.01" inputmode="decimal">
+ <label>Huecos de ventana: número</label><input id="m-n" type="number" step="1" value="0">
+ <label>Ancho de cada hueco (m)</label><input id="m-wa" type="number" step="0.01" inputmode="decimal">
+ <label>Alto de cada hueco (m)</label><input id="m-wh" type="number" step="0.01" inputmode="decimal">
+ <button class="btn" onclick="medir()">Calcular</button><div id="m-r"></div></div>`;
+}
+window.medir=()=>{const a=+$("m-a").value||0,h=+$("m-h").value||0,n=+$("m-n").value||0,wa=+$("m-wa").value||0,wh=+$("m-wh").value||0;
+ const bruto=a*h,huecos=n*wa*wh,neto=bruto-huecos,ml=n*2*(wa+wh);
+ $("m-r").innerHTML=`<p>Superficie bruta: <b>${bruto.toFixed(2)} m²</b></p><p>Huecos: <b>${huecos.toFixed(2)} m²</b></p>
+ <p class="big">${neto.toFixed(2)} m² netos</p><p>Recercados: <b>${ml.toFixed(2)} ml</b></p>
+ <button class="btn sec" onclick="pasarPresupuesto(${neto.toFixed(2)},${ml.toFixed(2)})">Pasar al presupuesto</button>`};
+window.pasarPresupuesto=(m2,ml)=>{document.querySelector('[data-t="presupuestos"]').click();
+ $("p-m2").value=m2;$("p-ml").value=ml;calcPresupuesto()};
+function renderPresupuestos(){
+ $("s-presupuestos").innerHTML=`<div class="card"><h2>Presupuesto de fachada</h2>
+ <label>Obra / cliente</label><input id="p-obra">
+ <label>Fachada (m²)</label><input id="p-m2" type="number" step="0.01" inputmode="decimal" oninput="calcPresupuesto()">
+ <label>Precio m² (€)</label><input id="p-pm2" type="number" step="0.01" inputmode="decimal" oninput="calcPresupuesto()">
+ <label>Recercados (ml)</label><input id="p-ml" type="number" step="0.01" inputmode="decimal" oninput="calcPresupuesto()">
+ <label>Precio ml (€)</label><input id="p-pml" type="number" step="0.01" inputmode="decimal" oninput="calcPresupuesto()">
+ <label>IVA (%)</label><input id="p-iva" type="number" step="1" value="21" oninput="calcPresupuesto()">
+ <div id="p-r"></div>
+ <button class="btn" onclick="guardarPresupuesto()">Guardar presupuesto</button>
+ <button class="btn sec" onclick="copiarPresupuesto()">Copiar texto</button></div>
+ <div class="card"><h2>Presupuestos guardados</h2><table>${db.presupuestos.map(p=>`<tr><td><b>${esc(p.n)}</b><br><span class="mut">${esc(p.e)}</span></td><td>${eur(p.t)}<br><span class="mut">sin IVA</span></td></tr>`).join("")}</table></div>`;
+ calcPresupuesto();
+}
+window.calcPresupuesto=()=>{const m2=+$("p-m2").value||0,pm2=+$("p-pm2").value||0,ml=+$("p-ml").value||0,pml=+$("p-pml").value||0,iva=+$("p-iva").value||0;
+ const base=m2*pm2+ml*pml;
+ $("p-r").innerHTML=`<p>Fachada: ${m2.toFixed(2)} m² × ${eur(pm2)} = <b>${eur(m2*pm2)}</b></p>
+ <p>Recercados: ${ml.toFixed(2)} ml × ${eur(pml)} = <b>${eur(ml*pml)}</b></p>
+ <p>Base sin IVA: <b>${eur(base)}</b> · IVA ${iva} %: ${eur(base*iva/100)}</p><p class="big">Total: ${eur(base*(1+iva/100))}</p>`;return base};
+window.guardarPresupuesto=()=>{const base=calcPresupuesto();const n=$("p-obra").value.trim()||"Presupuesto sin nombre";
+ db.presupuestos.unshift({n,t:base,e:"Guardado en este dispositivo"});save();renderPresupuestos();alert("Presupuesto guardado")};
+window.copiarPresupuesto=()=>{const base=calcPresupuesto(),iva=+$("p-iva").value||0;
+ const txt=`VENTIX S. Coop — Presupuesto ${$("p-obra").value}\nFachada: ${$("p-m2").value||0} m² × ${$("p-pm2").value||0} €\nRecercados: ${$("p-ml").value||0} ml × ${$("p-pml").value||0} €\nBase sin IVA: ${eur(base)}\nTotal con IVA: ${eur(base*(1+iva/100))}`;
+ navigator.clipboard.writeText(txt).then(()=>alert("Texto copiado"))};
+function renderFacturas(){
+ $("s-facturas").innerHTML=`<div class="row">
+ <div class="card"><div class="mut">Facturación 2026</div><div class="big">840.958,84 €</div><div class="mut">89 facturas · base 726.728,42 € · IVA 114.625,73 €</div></div>
+ <div class="card"><div class="mut">Clientes principales</div><p>Cubiertas y Montajes Iruña<br>JACAR Montajes<br>Abilita · Kursaal · Baro</p></div></div>
+ <div class="card"><h2>Facturas de obras actuales</h2><table>${db.facturas.map((f,i)=>`<tr><td><b>${esc(f.n)}</b><br><span class="mut">${esc(f.e)}</span></td>
+ <td>${f.t?eur(f.t):"—"}</td><td><button class="btn sec" onclick="db.facturas[${i}].e='Cobrada';save();renderFacturas()">Marcar cobrada</button></td></tr>`).join("")}</table></div>
+ <div class="card"><h2>Añadir factura</h2><label>Concepto</label><input id="f-n"><label>Importe (€)</label><input id="f-t" type="number" step="0.01" inputmode="decimal">
+ <button class="btn" onclick="addFactura()">Añadir factura</button></div>
+ <div class="card"><h2>Proveedores pendientes</h2><table>${db.proveedores.map(p=>`<tr><td><b>${esc(p.n)}</b><br><span class="mut">${esc(p.e)}</span></td><td>${eur(p.t)}</td></tr>`).join("")}</table>
+ <p class="mut">Total por comprobar: 634,71 €</p></div>`;
+}
+window.addFactura=()=>{const n=$("f-n").value.trim();if(!n)return alert("Pon el concepto");
+ db.facturas.unshift({n,t:+$("f-t").value||0,e:"Emitida, cobro sin constar"});save();renderFacturas()};
+function renderAjustes(){
+ $("s-ajustes").innerHTML=`<div class="card"><h2>Instalar en otro dispositivo</h2>
+ <p><b>Android / tablet:</b> abre esta página en Chrome, toca ⋮ y «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+ <p><b>Ordenador (Chrome/Edge):</b> abre esta página y toca el icono de instalar en la barra de direcciones, o ⋮ → «Instalar VentiX Gestión».</p>
+ <p><b>iPhone/iPad:</b> abre en Safari, Compartir → «Añadir a pantalla de inicio».</p>
+ <p class="mut">Una vez instalada funciona sin conexión. Los datos que escribas se guardan en cada dispositivo; usa la copia de seguridad para pasarlos a otro.</p></div>
+ <div class="card"><h2>Copia de seguridad</h2>
+ <button class="btn" onclick="exportar()">Descargar copia</button>
+ <label style="display:block;margin-top:10px">Restaurar copia</label><input type="file" accept=".json,application/json" onchange="importar(this)">
+ <button class="btn sec" onclick="if(confirm('¿Volver a los datos iniciales?')){db=structuredClone(SEED);save();renderAll();alert('Datos restablecidos')}">Restablecer datos</button></div>`;
+}
+window.exportar=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+ a.download="ventix-gestion-copia.json";a.click()};
+window.importar=input=>{const f=input.files[0];if(!f)return;f.text().then(t=>{db=JSON.parse(t);save();renderAll();alert("Copia restaurada")}).catch(()=>alert("Archivo no válido"))};
+function renderAll(){renderHoy();renderObras();renderCuadrillas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
+renderAll();
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBar").style.display="block"});
+$("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("installBar").style.display="none"};
+addEventListener("appinstalled",()=>{$("installBar").style.display="none"});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
