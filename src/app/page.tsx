@@ -154,10 +154,16 @@ function Hero() {
         />
         <div className="absolute inset-0">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-start pt-28 sm:pt-28 lg:pt-32">
-            <span className="flex items-center gap-3 text-white text-sm font-semibold tracking-[0.22em] uppercase mb-5 [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_12px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.8)]">
-              <MapPin weight="fill" className="w-4 h-4 text-white drop-shadow-[0_1px_4px_rgba(5,13,31,1)]" />
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Calle+R%C3%ADo+Salado+4+bajo%2C+31005+Pamplona"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir en Google Maps la ubicación de VentiX: calle Río Salado 4 bajo, 31005 Pamplona"
+              className="mb-3 inline-flex w-fit items-center gap-3 py-2 text-sm font-semibold uppercase tracking-[0.22em] text-white underline decoration-white/70 underline-offset-4 transition-colors hover:text-[#e3bc45] hover:decoration-[#e3bc45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_12px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.8)]"
+            >
+              <MapPin weight="fill" className="h-4 w-4 shrink-0 text-white drop-shadow-[0_1px_4px_rgba(5,13,31,1)]" />
               Pamplona, Navarra
-            </span>
+            </a>
             <h1 className="font-headline text-white text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl [text-shadow:0_2px_4px_rgba(5,13,31,1),0_4px_18px_rgba(5,13,31,0.95),0_0_32px_rgba(5,13,31,0.85)]">
               Fachadas ventiladas montadas por especialistas
             </h1>
