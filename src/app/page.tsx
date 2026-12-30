@@ -40,7 +40,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { BEFORE_AFTER_PROJECTS } from "@/data/before-after";
 import { PROJECT_PHOTOS } from "@/data/project-photos";
-import { EMAIL, EMAIL_HREF, EMPRESA_IMAGE, WHATSAPP_HREF, GALLERY_PREVIEW_COUNT, HERO_IMAGE, PHONE, PHONE_HREF, TRUST_CENTER_IMAGE } from "@/lib/site";
+import { EMAIL, EMAIL_HREF, INFO_EMAIL, INFO_EMAIL_HREF, EMPRESA_IMAGE, WHATSAPP_HREF, GALLERY_PREVIEW_COUNT, HERO_IMAGE, PHONE, PHONE_HREF, TRUST_CENTER_IMAGE } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -216,6 +216,10 @@ function ContactSideTab() {
           <a href={EMAIL_HREF} className="mt-4 flex items-center gap-2.5 break-all text-sm text-white/85 hover:text-white">
             <EnvelopeSimple className="h-5 w-5 shrink-0 text-[#e3bc45]" weight="fill" />
             {EMAIL}
+          </a>
+          <a href={INFO_EMAIL_HREF} className="mt-2 flex items-center gap-2.5 break-all text-sm text-white/85 hover:text-white">
+            <EnvelopeSimple className="h-5 w-5 shrink-0 text-[#e3bc45]" weight="fill" />
+            {INFO_EMAIL}
           </a>
           <ul className="mt-5 space-y-3">
             {benefits.map(({ icon: Icon, text }) => (
@@ -1141,10 +1145,17 @@ function VisitCTA() {
             </p>
             <a
               href={EMAIL_HREF}
-              className="mt-2 inline-flex items-center gap-2 text-base text-white/85 hover:text-white transition-colors break-all"
+              className="mt-3 flex items-center gap-2 text-base text-white/85 hover:text-white transition-colors break-all"
             >
               <EnvelopeSimple className="w-4 h-4 text-white flex-shrink-0" weight="fill" />
               {EMAIL}
+            </a>
+            <a
+              href={INFO_EMAIL_HREF}
+              className="mt-1 flex items-center gap-2 text-base text-white/85 hover:text-white transition-colors break-all"
+            >
+              <EnvelopeSimple className="w-4 h-4 text-white flex-shrink-0" weight="fill" />
+              {INFO_EMAIL}
             </a>
           </div>
 

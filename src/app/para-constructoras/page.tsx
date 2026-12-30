@@ -6,6 +6,8 @@ import { CookieBanner } from "@/components/cookie-banner";
 import {
   EMAIL,
   EMAIL_HREF,
+  INFO_EMAIL,
+  INFO_EMAIL_HREF,
   EMPRESA_IMAGE,
   PHONE,
   PHONE_HREF,
@@ -212,6 +214,12 @@ export default function ParaConstructorasPage() {
                 className="inline-flex items-center justify-center min-h-[48px] px-[22px] rounded-[10px] border border-white/40 font-medium transition-colors hover:bg-white/10 break-all"
               >
                 {EMAIL}
+              </a>
+              <a
+                href={INFO_EMAIL_HREF}
+                className="inline-flex items-center justify-center min-h-[48px] px-[22px] rounded-[10px] border border-white/40 font-medium transition-colors hover:bg-white/10 break-all"
+              >
+                {INFO_EMAIL}
               </a>
             </div>
           </div>

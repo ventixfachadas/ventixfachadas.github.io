@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
-import { EMAIL, EMAIL_HREF } from "@/lib/site";
+import { EMAIL, EMAIL_HREF, INFO_EMAIL, INFO_EMAIL_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de cookies | VentiX",
@@ -48,7 +48,7 @@ export default function CookiesPage() {
       <p>
         Para más detalles sobre cómo tratamos sus datos, consulte nuestra{" "}
         <Link href="/privacidad">política de privacidad</Link>. Si tiene cualquier duda, puede
-        escribirnos a <a href={EMAIL_HREF}>{EMAIL}</a>.
+        escribirnos a <a href={EMAIL_HREF}>{EMAIL}</a> o <a href={INFO_EMAIL_HREF}>{INFO_EMAIL}</a>.
       </p>
     </LegalPage>
   );

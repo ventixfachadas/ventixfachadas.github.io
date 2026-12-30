@@ -1,9 +1,9 @@
 export const PHONE = "+34 697 48 07 30";
 export const PHONE_HREF = "tel:+34697480730";
-// Provisional: info@ventixfachadas.com no existe todavía (Google lo rechaza).
-// Cuando el buzón funcione, volver a poner info@ventixfachadas.com aquí.
 export const EMAIL = "ventixfachadas@gmail.com";
 export const EMAIL_HREF = "mailto:ventixfachadas@gmail.com";
+export const INFO_EMAIL = "info@ventixfachadas.com";
+export const INFO_EMAIL_HREF = "mailto:info@ventixfachadas.com";
 export const WHATSAPP_HREF = "https://wa.me/34697480730";
 
 export const LOGO = {

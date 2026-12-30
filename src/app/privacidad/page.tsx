@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
-import { EMAIL, EMAIL_HREF } from "@/lib/site";
+import { EMAIL, EMAIL_HREF, INFO_EMAIL, INFO_EMAIL_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidad | VentiX",
@@ -23,7 +23,7 @@ export default function PrivacidadPage() {
       <p>
         El responsable del tratamiento de sus datos es <strong>VentiX S. Coop</strong> (CIF
         F71447023), con domicilio en calle Río Salado 4 bajo, 31005 Pamplona (Navarra). Puede contactar con nosotros en el correo electrónico{" "}
-        <a href={EMAIL_HREF}>{EMAIL}</a>.
+        <a href={EMAIL_HREF}>{EMAIL}</a> o <a href={INFO_EMAIL_HREF}>{INFO_EMAIL}</a>.
       </p>
 
       <h2>Datos que recopilamos</h2>
@@ -69,7 +69,7 @@ export default function PrivacidadPage() {
       <p>
         Usted tiene derecho a acceder, rectificar y suprimir sus datos, así como a otros derechos
         (limitación, oposición y portabilidad), tal como se explica en la normativa vigente. Para
-        ejercerlos, puede escribirnos a <a href={EMAIL_HREF}>{EMAIL}</a>. También tiene derecho a
+        ejercerlos, puede escribirnos a <a href={EMAIL_HREF}>{EMAIL}</a> o <a href={INFO_EMAIL_HREF}>{INFO_EMAIL}</a>. También tiene derecho a
         presentar una reclamación ante la Agencia Española de Protección de Datos.
       </p>
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
-import { EMAIL, EMAIL_HREF, PHONE } from "@/lib/site";
+import { EMAIL, EMAIL_HREF, INFO_EMAIL, INFO_EMAIL_HREF, PHONE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Aviso legal | VentiX",
@@ -20,7 +20,7 @@ export default function AvisoLegalPage() {
       </p>
       <p>
         Puede contactar con nosotros en el teléfono {PHONE} o en el correo{" "}
-        <a href={EMAIL_HREF}>{EMAIL}</a>.
+        <a href={EMAIL_HREF}>{EMAIL}</a> o <a href={INFO_EMAIL_HREF}>{INFO_EMAIL}</a>.
       </p>
       <p>
         El acceso a este sitio web es gratuito. Los contenidos, textos e imágenes son propiedad

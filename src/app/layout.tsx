@@ -75,7 +75,7 @@ export default function RootLayout({
               name: "VentiX S. Coop",
               url: "https://ventixfachadas.com",
               telephone: "+34697480730",
-              email: "ventixfachadas@gmail.com",
+              email: ["ventixfachadas@gmail.com", "info@ventixfachadas.com"],
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Calle Río Salado 4 bajo",

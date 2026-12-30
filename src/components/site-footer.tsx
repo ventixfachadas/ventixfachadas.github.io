@@ -9,7 +9,7 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { VentixLogo } from "@/components/ventix-logo";
-import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP_HREF } from "@/lib/site";
+import { EMAIL, EMAIL_HREF, INFO_EMAIL, INFO_EMAIL_HREF, PHONE, PHONE_HREF, WHATSAPP_HREF } from "@/lib/site";
 
 const FOOTER_LINKS = [
   ["Empresa", "/#empresa"],
@@ -99,6 +99,13 @@ export function SiteFooter() {
               >
                 <EnvelopeSimple className="w-5 h-5 text-accent shrink-0" weight="fill" />
                 <span className="break-all font-medium">{EMAIL}</span>
+              </a>
+              <a
+                href={INFO_EMAIL_HREF}
+                className="flex items-center gap-3 text-white hover:text-accent transition-colors"
+              >
+                <EnvelopeSimple className="w-5 h-5 text-accent shrink-0" weight="fill" />
+                <span className="break-all font-medium">{INFO_EMAIL}</span>
               </a>
               <p className="flex items-center gap-3 text-white/50">
                 <MapPin className="w-5 h-5 text-accent shrink-0" weight="fill" />
