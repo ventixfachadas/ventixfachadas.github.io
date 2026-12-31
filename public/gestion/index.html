@@ -30,6 +30,10 @@ label{font-size:13px;color:var(--mut)}
 .btn{background:var(--gold);color:#07152c;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
 .btn.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
 .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 2px 2px 0}
+.trab-foto{position:relative;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--panel2);border:2px solid var(--line);color:var(--gold);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.trab-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.trab-foto .cam{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);border-radius:8px;font-size:16px;padding:2px 6px}
+.trab-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
 .big{font-size:26px;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
 #installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
 #installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;margin-left:10px;cursor:pointer}
@@ -113,7 +117,12 @@ parte:""
 };
 let db;
 try{db=JSON.parse(localStorage.getItem("ventix-gestion"))||structuredClone(SEED)}catch(e){db=structuredClone(SEED)}
-const save=()=>localStorage.setItem("ventix-gestion",JSON.stringify(db));
+const baseName=s=>String(s||"").split(" (")[0].split(" — ")[0].trim();
+const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
+ // Cuadrilla preparada en la principal (nombres y fotos) para que la
+ // aplicación de jefes de grupo solo la muestre, sin editarla.
+ try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({actualizado:Date.now(),
+  trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:(db.fotos||{})[baseName(t)]||""}))}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Clientes / Facturas"],["ajustes","Instalar / Copia"]];
@@ -153,12 +162,51 @@ window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el no
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 function renderCuadrillas(){
  $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2>
- <table>${db.trabajadores.map(t=>`<tr><td>${esc(t)}</td></tr>`).join("")}</table></div>
+ <p class="mut">Aquí se edita todo: toca la foto para poner o cambiar la cara de cada trabajador, y toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
+ <table>${db.trabajadores.map((t,i)=>{const f=(db.fotos||{})[baseName(t)];
+  const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+  return `<tr><td style="width:96px"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div></td>
+ <td><input id="trab-${i}" value="${esc(t)}" aria-label="Nombre del trabajador" style="width:100%;box-sizing:border-box">
+ <button class="btn" onclick="renameTrab(${i})">Guardar nombre</button></td></tr>`}).join("")}</table></div>
  <div class="card"><h2>Jefes de grupo</h2><table>
- <tr><td>Nagusia 21</td><td>Mijail Jechiu</td></tr><tr><td>Alfonso el Batallador</td><td>Vasile Platon</td></tr>
- <tr><td>Felipe IV</td><td>Víctor Tofan</td></tr><tr><td>Alza Torre</td><td>Sergio Serbinov</td></tr>
- <tr><td>Plaza San José (Burlada)</td><td>Nazar Schab</td></tr></table></div>`;
+ ${db.obras.filter(o=>o.j).map(o=>`<tr><td>${esc(o.n)}</td><td>${esc(o.j)}</td></tr>`).join("")}</table></div>`;
 }
+window.renameTrab=i=>{
+ const nuevo=$("trab-"+i).value.trim();
+ if(!nuevo)return alert("El nombre no puede quedar vacío");
+ const viejo=db.trabajadores[i];
+ if(nuevo===viejo)return alert("Sin cambios");
+ if(db.trabajadores.some((t,k)=>k!==i&&t.toLowerCase()===nuevo.toLowerCase()))return alert("Ya hay un trabajador con ese nombre");
+ const base=s=>s.split(" (")[0].split(" — ")[0].trim();
+ const ob=base(viejo),nb=base(nuevo);
+ const rep=s=>{if(typeof s!=="string")return s;let r=s.split(viejo).join(nuevo);if(ob&&nb&&ob!==nb)r=r.split(ob).join(nb);return r};
+ db.trabajadores[i]=nuevo;
+ if(db.fotos&&ob!==nb&&db.fotos[ob]){db.fotos[nb]=db.fotos[ob];delete db.fotos[ob]}
+ db.obras.forEach(o=>{o.j=rep(o.j)});
+ if(db.hoy&&Array.isArray(db.hoy.lineas))db.hoy.lineas=db.hoy.lineas.map(l=>[l[0],rep(l[1])]);
+ save();renderCuadrillas();renderHoy();renderObras();
+ alert("Nombre guardado: "+nuevo);
+};
+window.fotoTrab=async(i,input)=>{
+ const file=input.files&&input.files[0];input.value="";
+ if(!file)return;
+ const quien=baseName(db.trabajadores[i]);
+ try{
+  let bmp=null;
+  if(window.createImageBitmap){try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){}}
+  if(!bmp){const url=URL.createObjectURL(file);
+   bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url});bmp._url=url}
+  const w=bmp.width,h=bmp.height,lado=Math.min(w,h);
+  const sx=Math.round((w-lado)/2),sy=Math.max(0,Math.min(h-lado,Math.round(h*0.10)));
+  const guardar=(px,q)=>{const cv=document.createElement("canvas");cv.width=px;cv.height=px;
+   cv.getContext("2d").drawImage(bmp,sx,sy,lado,lado,0,0,px,px);
+   if(!db.fotos)db.fotos={};db.fotos[quien]=cv.toDataURL("image/jpeg",q)};
+  guardar(480,0.85);
+  try{save()}catch(e){guardar(320,0.72);save()}
+  if(bmp.close)bmp.close();if(bmp._url)URL.revokeObjectURL(bmp._url);
+  renderCuadrillas();alert("✅ Foto guardada: "+quien);
+ }catch(e){alert("No se ha podido cargar esa foto. Prueba con otra de la galería o haz una con la cámara.")}
+};
 const MATERIALES=["Composite de aluminio","Cerámica Buchtal","Fenólico","Chapa","Corcho","Otro"];
 const TIPOS_LINEA=["Recercado de ventana","Alero","Vierteaguas","Albardilla","Remate","Otro"];
 const COLORES={"Composite de aluminio":"#d9b545","Cerámica Buchtal":"#e07a4f","Fenólico":"#7fb069","Chapa":"#6fb3d9","Corcho":"#c98f4e","Otro":"#b8a7e8","General":"#ff8a7a"};
