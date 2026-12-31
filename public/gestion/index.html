@@ -95,6 +95,7 @@ label{font-size:13px;color:var(--mut)}
 <main>
 <section id="s-hoy"></section>
 <section id="s-obras"></section>
+<section id="s-partes"></section>
 <section id="s-cuadrillas"></section>
 <section id="s-furgonetas"></section>
 <section id="s-medir"></section>
@@ -291,17 +292,18 @@ const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["furgonetas","Furgonetas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Euros / Facturas"],["ajustes","Instalar / Copia"]];
+const TABS=[["hoy","Hoy"],["obras","Obras"],["partes","Partes"],["cuadrillas","Cuadrillas"],["furgonetas","Furgonetas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Euros / Facturas"],["ajustes","Instalar / Copia"]];
 $("nav").innerHTML=TABS.map(([k,t],i)=>`<button data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("");
 window.goTab=k=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));TABS.forEach(([t])=>$("s-"+t).classList.toggle("on",t===k));window.scrollTo(0,0)};
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
 $("s-hoy").classList.add("on");
 
-function renderHoy(){
+function renderHoy(){setTimeout(actualizarContadorPartes,0);
  $("s-hoy").innerHTML=`<p class="mut">Versión 31/12 · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
  <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
  <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
  <div class="card" onclick="goTab('furgonetas')" style="cursor:pointer"><div class="mut">Furgonetas</div><div class="big">${db.furgonetas.length}</div><div class="mut">Foto, conductor, mantenimiento, km y repostajes ›</div></div>
+ <div class="card" onclick="goTab('partes')" style="cursor:pointer"><div class="mut">Partes de los jefes de grupo</div><div class="big" id="hoyPartes">…</div><div class="mut">Guardados por día y obra, con fotos, planos, incidencias y repostajes ›</div></div>
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
  ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
@@ -1063,7 +1065,120 @@ async function entrarConCodigo(){
 }
 $("lockPinBtn").onclick=entrarConCodigo;
 $("lockPin").addEventListener("keydown",e=>{if(e.key==="Enter")entrarConCodigo()});
-function renderAll(){renderHoy();renderObras();renderCuadrillas();renderFurgonetas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
+
+// --- Partes de los jefes de grupo: historial completo por día y obra ---
+// Los guarda la aplicación de jefes en IndexedDB (misma dirección): en este
+// mismo móvil llegan solos al enviar el parte. Desde otros móviles llegan por
+// WhatsApp como paquete del parte y se importan aquí con un toque.
+const PARTES_DB="ventix-partes-db";
+function abrirPartesDB(){return new Promise((res,rej)=>{const r=indexedDB.open(PARTES_DB,1);
+ r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains("partes")){const st=db.createObjectStore("partes",{keyPath:"id"});st.createIndex("fecha","fecha");st.createIndex("obra","obra")}};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function leerPartesDB(){const db=await abrirPartesDB();return new Promise((res,rej)=>{const rq=db.transaction("partes").objectStore("partes").getAll();rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>rej(rq.error)})}
+async function guardarParteDB(rec){const db=await abrirPartesDB();return new Promise((res,rej)=>{const tx=db.transaction("partes","readwrite");tx.objectStore("partes").put(rec);tx.oncomplete=()=>res(rec);tx.onerror=()=>rej(tx.error)})}
+async function borrarParteDB(id){const db=await abrirPartesDB();return new Promise((res,rej)=>{const tx=db.transaction("partes","readwrite");tx.objectStore("partes").delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function contarPartesDB(){try{const db=await abrirPartesDB();return await new Promise(res=>{const rq=db.transaction("partes").objectStore("partes").count();rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(-1)})}catch(e){return -1}}
+let filtroFechaParte="",filtroObraParte="",urlsPartes=[],partesConocidos=-1;
+const fechaBonita=f=>{const p=String(f||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:f};
+async function migrarPartesAntiguos(){
+ if(localStorage.getItem("ventix-partes-migrados"))return;
+ try{const viejos=JSON.parse(localStorage.getItem("ventix-partes")||"[]");
+  for(let i=0;i<viejos.length;i++){const v=viejos[i];
+   await guardarParteDB({id:"antiguo-"+i+"-"+(v.fecha||"")+"-"+(v.obra||""),fecha:v.fecha||"",obra:v.obra||"",jefe:v.jefe||"",personas:[],texto:v.texto||"",enviado:true,creado:0,origen:"guardado anterior (solo texto)",adjuntos:[]})}
+ }catch(e){}
+ localStorage.setItem("ventix-partes-migrados","1");
+}
+async function actualizarContadorPartes(){
+ const n=await contarPartesDB();partesConocidos=n;
+ const el=$("hoyPartes");if(el&&n>=0)el.textContent=n;
+}
+function adjuntoHTML(a){
+ const url=URL.createObjectURL(a.blob);urlsPartes.push(url);
+ const nombre=esc(a.nombre||"archivo"),cat=esc(a.categoria||"Adjunto");
+ if(String(a.tipo||"").startsWith("image/"))
+  return `<a href="${url}" target="_blank" rel="noopener" style="display:inline-block;margin:4px;text-align:center;vertical-align:top"><img src="${url}" alt="${nombre}" style="width:118px;height:118px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);display:block"><span class="mut" style="font-size:12px">${cat}</span></a>`;
+ return `<p style="margin:6px 0"><a href="${url}" download="${nombre}" style="color:var(--gold);font-weight:700">📎 ${nombre}</a> <span class="mut">(${cat})</span></p>`;
+}
+function parteCardHTML(p){
+ const r=p.repostaje||{};
+ const lineas=[];
+ if(p.personas&&p.personas.length)lineas.push(`<p><b>Personas (${p.personas.length}):</b> ${esc(p.personas.join(", "))}</p>`);
+ if(p.trabajo)lineas.push(`<p><b>Trabajo realizado:</b> ${esc(p.trabajo)}</p>`);
+ const medidas=[p.m2?esc(p.m2)+" m²":"",p.ml?esc(p.ml)+" ml":"",p.horas?esc(p.horas)+" h":""].filter(Boolean).join(" · ");
+ if(medidas)lineas.push(`<p><b>Medición:</b> ${medidas}</p>`);
+ if(p.material)lineas.push(`<p><b>Material que falta:</b> ${esc(p.material)}</p>`);
+ if(p.incidencia)lineas.push(`<p><b>⚠️ Incidencia:</b> ${esc(p.incidencia)}</p>`);
+ if(r.importe||r.furgoneta)lineas.push(`<p><b>Repostaje:</b> ${esc(r.importe||"—")} € · ${esc(r.litros||"—")} l · ${esc(r.furgoneta||"—")} · km ${esc(r.km||"—")}</p>`);
+ if(p.herramientas&&p.herramientas.length)lineas.push(`<p><b>Herramientas poco usadas:</b> ${p.herramientas.map(h=>esc(h.nombre)+" — "+esc(h.quien||"sin asignar")+" — "+esc(h.obra||"sin obra")).join(" · ")}</p>`);
+ if(!lineas.length&&p.texto)lineas.push(`<pre style="white-space:pre-wrap;font-family:inherit">${esc(p.texto)}</pre>`);
+ const adj=(p.adjuntos||[]).length?`<div>${p.adjuntos.map(adjuntoHTML).join("")}</div>`:`<p class="mut">Sin archivos adjuntos.</p>`;
+ return `<div class="card"><h3>${esc(p.obra||"Sin obra")} <span class="tag">${p.enviado?"✅ Enviado":"🕘 Guardado sin enviar"}</span></h3>
+ <p class="mut">${fechaBonita(p.fecha)} · Jefe de grupo: ${esc(p.jefe||"—")} · ${(p.adjuntos||[]).length} archivo(s)</p>
+ ${lineas.join("")}${adj}
+ <button class="btn sec" onclick="exportarParte('${p.id}')">Descargar paquete del parte</button>
+ <button class="btn sec" onclick="eliminarParte('${p.id}')">Eliminar</button></div>`;
+}
+async function renderPartes(){
+ const sec=$("s-partes");if(!sec)return;
+ urlsPartes.forEach(u=>URL.revokeObjectURL(u));urlsPartes=[];
+ let partes=[];
+ try{await migrarPartesAntiguos();partes=await leerPartesDB()}catch(e){}
+ partes.sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||(b.creado||0)-(a.creado||0));
+ partesConocidos=partes.length;actualizarContadorPartes();
+ const obras=[...new Set(partes.map(p=>p.obra).filter(Boolean))].sort();
+ const visibles=partes.filter(p=>(!filtroFechaParte||p.fecha===filtroFechaParte)&&(!filtroObraParte||p.obra===filtroObraParte));
+ let html=`<div class="card"><h2>📋 Partes de los jefes de grupo</h2>
+ <p class="mut">Aquí quedan guardados <b>todos los partes de todos los días</b>, con sus fotos, planos, incidencias y repostajes, consultables por día y obra. En este mismo móvil llegan solos al enviar el parte desde la aplicación de jefes. Desde los móviles de los jefes llegan por WhatsApp: importa aquí el paquete del parte (archivo <b>parte-ventix-….json</b>) y queda guardado igual.</p>
+ <label>Importar paquete(s) del parte recibidos por WhatsApp</label>
+ <input type="file" id="importarPartes" accept=".json,application/json" multiple onchange="importarPartes(this)">
+ <p class="mut" id="importarMsg"></p>
+ <div class="row"><div><label>Día</label><input type="date" id="filtroFechaParte" value="${filtroFechaParte}" onchange="filtroFechaParte=this.value;renderPartes()"></div>
+ <div><label>Obra</label><select id="filtroObraParte" onchange="filtroObraParte=this.value;renderPartes()"><option value="">Todas las obras</option>${obras.map(o=>`<option${o===filtroObraParte?" selected":""}>${esc(o)}</option>`).join("")}</select></div></div>
+ ${(filtroFechaParte||filtroObraParte)?`<button class="btn sec" onclick="filtroFechaParte='';filtroObraParte='';renderPartes()">Ver todos</button>`:""}
+ <p class="mut">${visibles.length} parte(s)${partes.length!==visibles.length?" de "+partes.length+" guardados":" guardados"}.</p></div>`;
+ if(!visibles.length)html+=`<div class="card"><p class="mut">Todavía no hay partes guardados${(filtroFechaParte||filtroObraParte)?" para ese filtro":""}. Cuando un jefe envíe el parte, quedará aquí con todos sus archivos.</p></div>`;
+ let diaActual="";
+ for(const p of visibles){
+  if(p.fecha!==diaActual){diaActual=p.fecha;html+=`<h2 style="margin:18px 0 10px">📅 ${fechaBonita(diaActual)}</h2>`}
+  html+=parteCardHTML(p);
+ }
+ sec.innerHTML=html;
+}
+window.renderPartes=renderPartes;
+window.eliminarParte=async id=>{if(!confirm("¿Eliminar este parte y sus archivos de la aplicación principal?"))return;await borrarParteDB(id);renderPartes();renderHoy()};
+function blobADataURLP(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)})}
+window.exportarParte=async id=>{
+ const partes=await leerPartesDB();const p=partes.find(x=>x.id===id);if(!p)return;
+ const adjuntos=[];
+ for(const a of p.adjuntos||[])adjuntos.push({categoria:a.categoria,nombre:a.nombre,tipo:a.tipo,tamano:a.tamano,datos:await blobADataURLP(a.blob)});
+ const blob=new Blob([JSON.stringify({...p,adjuntos,paqueteVentix:1})],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="parte-ventix-"+p.fecha+"-"+String(p.obra).replace(/[^\wáéíóúñ]+/gi,"-")+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+window.importarPartes=async input=>{
+ const msg=$("importarMsg");let ok=0,mal=0;
+ for(const f of input.files){
+  try{
+   const datos=JSON.parse(await f.text());
+   if(!datos||datos.paqueteVentix!==1||!datos.fecha)throw new Error("no es un paquete del parte");
+   const adjuntos=[];
+   for(const a of datos.adjuntos||[]){
+    const blob=await (await fetch(a.datos)).blob();
+    adjuntos.push({categoria:a.categoria,nombre:a.nombre,tipo:a.tipo||blob.type,tamano:a.tamano||blob.size,blob});
+   }
+   await guardarParteDB({...datos,adjuntos,enviado:true,origen:"importado de WhatsApp"});
+   ok++;
+  }catch(e){mal++}
+ }
+ await renderPartes();renderHoy();
+ const m2=$("importarMsg");
+ if(m2)m2.textContent=(ok?`✅ ${ok} parte(s) importado(s) y guardado(s) con todos sus archivos.`:"")+(mal?` ⚠️ ${mal} archivo(s) no eran un paquete del parte.`:"");
+};
+// Si llega un parte nuevo (misma pestaña u otra), se refleja sin recargar.
+setInterval(async()=>{const n=await contarPartesDB();if(n>=0&&n!==partesConocidos){partesConocidos=n;actualizarContadorPartes();if($("s-partes").classList.contains("on"))renderPartes()}},5000);
+
+function renderAll(){renderHoy();renderObras();renderPartes();renderCuadrillas();renderFurgonetas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
 // Al abrir: si la protección está activada, primero huella o código y
 // los datos (euros incluidos) no se pintan hasta entrar.
 if(proteccionActiva())$("lock").classList.add("on");
