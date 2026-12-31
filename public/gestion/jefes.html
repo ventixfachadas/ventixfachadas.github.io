@@ -465,7 +465,7 @@ $("notifBtn").onclick=async()=>{
 };
 
 // --- Autorización de Vitali (código por jefe; sin servidor) ---
-const CODIGOS={"1f360ac0bd65be":"Vitali","1e6ee4753f498e":"Mijail Jechiu","1f5ab472c74d8f":"Vasile Platon","154761bc53ef51":"Víctor Tofan","189a8ce43eabff":"Sergio Serbinov","1c2c482daecdad":"Nazar Schab"};
+const CODIGOS={"1f360ac0bd65be":"Vitali","152558f2699ac7":"Mijail Jechiu","1844547219bee2":"Vasile Platon","120ecea5700b88":"Víctor Tofan","54442bc65fc62":"Sergio Serbinov","5bdc4b328a13c":"Nazar Schab"};
 const hashCod=str=>{let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 // --- Protección con huella (WebAuthn); el código queda de alternativa ---
 const HUELLA_KEY="ventix-jefes-huella";

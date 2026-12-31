@@ -305,7 +305,7 @@ function renderHoy(){
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
  ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
- <p class="mut">17 personas en 5 obras. Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
+ <p class="mut">Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
  <div class="card"><h2>Parte del día</h2><label>Trabajo realizado, horas, m²…</label>
  <textarea id="parte" rows="4" placeholder="Escribe aquí el parte. Se guarda en este dispositivo.">${esc(db.parte)}</textarea>
  <button class="btn" onclick="db.parte=document.getElementById('parte').value;save();alert('Parte guardado')">Guardar parte</button></div>
