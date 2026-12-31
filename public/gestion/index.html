@@ -135,7 +135,7 @@ obras:[
 {n:"Cisur C7",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:1,nota:"Sin facturas localizadas."},
 {n:"Plaza Estella",c:"Cubiertas",z:"Pamplona",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
 {n:"Olaz",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:37,nota:"Calle de Olatz 9-15. Cerámica terracota, piezas fisuradas documentadas."}],
-trabajadores:["Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00","Daniel Cozma","Vitali"],
+trabajadores:["Vitali","Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00","Daniel Cozma"],
 hoy:{fecha:"Martes 29/12/2026 — parte confirmado",lineas:[
 ["Alfonso el Batallador (Jacar)","Vasile Platon, Ion Apostol, Ion Dranga, Marín Razovan"],
 ["Caparroso / Rada","Sergio Serbinov, Vladic Mamaev"],
@@ -214,10 +214,12 @@ const FOTOS_DEFECTO={
  "Vitali":"./caras/vitali.jpg"};
 if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("Daniel Cozma");
 if(!db.fotos)db.fotos={};
-// Vitali se añade a sí mismo a la cuadrilla (31/12/2026) con ese nombre,
-// sin duplicar si ya estuviera guardado con el nombre completo.
+// Vitali se añade a sí mismo a la cuadrilla (31/12/2026) con ese nombre
+// y el primero de la lista, sin duplicar si ya estuviera guardado con
+// el nombre completo.
 {const i=db.trabajadores.findIndex(t=>/^vitali/i.test(baseName(t)));
- if(i<0)db.trabajadores.push("Vitali");else db.trabajadores[i]="Vitali";
+ if(i>=0)db.trabajadores.splice(i,1);
+ db.trabajadores.unshift("Vitali");
  ["Vitalie Gaidau Ilco","Vitali Gaidau Ilco"].forEach(n=>{
   if(db.fotos[n]&&!/caras\//.test(db.fotos[n])&&!db.fotos["Vitali"])db.fotos["Vitali"]=db.fotos[n];
   delete db.fotos[n]})}
