@@ -48,7 +48,6 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <PresentationVideo />
         <ContactSideTab />
         <PointsAccordion />
       </main>
@@ -59,6 +58,7 @@ export default function Home() {
 }
 
 const POINTS = [
+  { id: "conozca-ventix", label: "Conozca VentiX", desc: "Vídeo de presentación: nuestras obras y nuestra cuadrilla propia." },
   { id: "empresa", label: "Quiénes somos", desc: "Cooperativa de Pamplona especializada solo en fachadas ventiladas, con cuadrilla propia." },
   { id: "servicios", label: "Qué hacemos", desc: "Del estudio y el replanteo al revestimiento, los remates y la entrega." },
   { id: "acabados", label: "Materiales", desc: "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton, con fotos de nuestras obras." },
@@ -87,6 +87,7 @@ function PointsAccordion() {
   }, []);
 
   const content: Record<string, React.ReactNode> = {
+    "conozca-ventix": <PresentationVideo />,
     empresa: (<><ExperienceSection /><TrustWhy /></>),
     servicios: (<><TechnicalContent /><RehabilitationSection /></>),
     acabados: <FinishesSelector />,
