@@ -183,6 +183,7 @@ const baseName=s=>String(s||"").split(" (")[0].split(" — ")[0].trim();
 // Caras identificadas por Vitali el 31/12/2026, recortadas solo la cara.
 // Son fotos por defecto: no pisan una foto que él ya haya puesto en su móvil.
 const FOTOS_DEFECTO={
+ "Mijail Jechiu":"./caras/mijail-jechiu.jpg",
  "Gheorghe Ganciari":"./caras/gheorghe-ganciari.jpg",
  "Ion Ceban":"./caras/ion-ceban.jpg",
  "Ruslan Rubaniak":"./caras/ruslan-rubaniak.jpg",
@@ -306,7 +307,7 @@ window.delHoraObra=(i,k)=>{const o=db.obras[i];if(!o.horas||!o.horas[k])return;
 window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 function renderCuadrillas(){
- $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2><p class="mut">Versión 31/12 · 20 caras puestas</p>
+ $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2><p class="mut">Versión 31/12 · 21 caras puestas</p>
  <p class="mut">Aquí se edita todo: toca la foto redonda para poner o cambiar la cara de cada trabajador; al elegirla podrás acercarla con dos dedos o con la barra hasta que se vea solo la cara en el redondo. Toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
  <table>${db.trabajadores.map((t,i)=>{const f=fotoDe(t);
   const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
