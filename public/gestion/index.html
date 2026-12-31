@@ -30,9 +30,17 @@ label{font-size:13px;color:var(--mut)}
 .btn{background:var(--gold);color:#07152c;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
 .btn.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
 .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 2px 2px 0}
-.trab-foto{position:relative;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--panel2);border:2px solid var(--line);color:var(--gold);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.trab-foto{position:relative;width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--panel2);border:3px solid var(--gold);color:var(--gold);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .trab-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.trab-foto .cam{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);border-radius:8px;font-size:16px;padding:2px 6px}
+.trab-foto .cam{position:absolute;right:2px;bottom:8px;background:rgba(0,0,0,.65);border-radius:999px;font-size:15px;padding:2px 6px}
+.editar-cara{display:block;margin:6px auto 0;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+#cara-editor{position:fixed;inset:0;z-index:80;background:rgba(3,10,24,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+#cara-editor.on{display:flex}
+#cara-editor h2{margin:0;font-size:22px}
+#cara-vista{position:relative;border-radius:50%;overflow:hidden;border:4px solid var(--gold);background:#000;touch-action:none;cursor:grab;flex:0 0 auto}
+#cara-vista img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#cara-zoom{width:min(82vw,340px);accent-color:var(--gold);height:36px}
+.cara-botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .trab-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
 .big{font-size:26px;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
 #installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
@@ -162,10 +170,10 @@ window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el no
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 function renderCuadrillas(){
  $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2>
- <p class="mut">Aquí se edita todo: toca la foto para poner o cambiar la cara de cada trabajador, y toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
+ <p class="mut">Aquí se edita todo: toca la foto redonda para poner o cambiar la cara de cada trabajador; al elegirla podrás acercarla con dos dedos o con la barra hasta que se vea solo la cara en el redondo. Toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
  <table>${db.trabajadores.map((t,i)=>{const f=(db.fotos||{})[baseName(t)];
   const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
-  return `<tr><td style="width:96px"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div></td>
+  return `<tr><td style="width:100px;text-align:center"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div>${f?`<button class="editar-cara" onclick="editarCaraGuardada(${i})">✂️ Acercar cara</button>`:""}</td>
  <td><input id="trab-${i}" value="${esc(t)}" aria-label="Nombre del trabajador" style="width:100%;box-sizing:border-box">
  <button class="btn" onclick="renameTrab(${i})">Guardar nombre</button></td></tr>`}).join("")}</table></div>
  <div class="card"><h2>Jefes de grupo</h2><table>
@@ -187,25 +195,105 @@ window.renameTrab=i=>{
  save();renderCuadrillas();renderHoy();renderObras();
  alert("Nombre guardado: "+nuevo);
 };
+let ED=null;
+async function cargarImagen(fuente){
+ let bmp=null;
+ if(window.createImageBitmap&&fuente instanceof Blob){try{bmp=await createImageBitmap(fuente,{imageOrientation:"from-image"})}catch(e){}}
+ if(!bmp){const url=typeof fuente==="string"?fuente:URL.createObjectURL(fuente);
+  bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url});
+  if(typeof fuente!=="string")bmp._url=url}
+ return bmp;
+}
+function abrirEditorCara(quien,bmp){
+ let ov=$("cara-editor");
+ if(!ov){ov=document.createElement("div");ov.id="cara-editor";
+  ov.innerHTML=`<h2 id="cara-titulo"></h2>
+  <p class="mut" style="margin:0">Mueve la foto con el dedo y acércala con dos dedos o con la barra, hasta que se vea <b>solo la cara</b> en el redondo.</p>
+  <div id="cara-vista"><img id="cara-img" alt=""></div>
+  <input id="cara-zoom" type="range" min="100" max="600" value="100" aria-label="Acercar la cara">
+  <div class="cara-botones"><button class="btn" id="cara-guardar">✅ Guardar cara</button>
+  <button class="btn sec" id="cara-cancelar">Cancelar</button></div>`;
+  document.body.appendChild(ov);
+  const vista=$("cara-vista"),img=$("cara-img"),zoom=$("cara-zoom");
+  const ptrs=new Map();let pinch0=0,scale0=1;
+  vista.addEventListener("pointerdown",e=>{vista.setPointerCapture(e.pointerId);
+   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(ptrs.size===2){const a=[...ptrs.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);scale0=ED.scale}});
+  vista.addEventListener("pointermove",e=>{if(!ED||!ptrs.has(e.pointerId))return;
+   const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(ptrs.size===1){ED.x+=e.clientX-prev.x;ED.y+=e.clientY-prev.y}
+   else if(ptrs.size===2&&pinch0>0){const a=[...ptrs.values()];
+    const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    fijarEscala(scale0*d/pinch0,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,true)}
+   pintarEditor()});
+  const soltar=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0};
+  vista.addEventListener("pointerup",soltar);vista.addEventListener("pointercancel",soltar);
+  zoom.addEventListener("input",()=>{if(!ED)return;
+   fijarEscala(ED.minScale*Number(zoom.value)/100);pintarEditor()});
+  $("cara-cancelar").onclick=()=>cerrarEditorCara(false);
+  $("cara-guardar").onclick=()=>cerrarEditorCara(true);
+ }
+ const D=Math.min(Math.round(window.innerWidth*0.82),340);
+ const vista=$("cara-vista");vista.style.width=D+"px";vista.style.height=D+"px";
+ const w=bmp.width,h=bmp.height,minScale=D/Math.min(w,h);
+ ED={quien,bmp,w,h,D,minScale,scale:minScale*1.6,
+     x:0,y:0};
+ // Arranque ya acercado a la cara: centro horizontal, tercio superior vertical
+ ED.x=(D-w*ED.scale)/2;ED.y=Math.min(0,D*0.5-h*ED.scale*0.32);
+ $("cara-titulo").textContent="Solo la cara de "+quien;
+ const img=$("cara-img");
+ img.src=bmp._url||bmp._src||"";
+ if(!img.src){const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  cv.getContext("2d").drawImage(bmp,0,0);img.src=cv.toDataURL("image/jpeg",0.92)}
+ ov.classList.add("on");pintarEditor();
+}
+function fijarEscala(nueva,cx,cy,esCliente){
+ if(!ED)return;
+ const max=ED.minScale*6;
+ nueva=Math.max(ED.minScale,Math.min(max,nueva));
+ if(cx!==undefined){const r=$("cara-vista").getBoundingClientRect();
+  const px=esCliente?cx-r.left:cx,py=esCliente?cy-r.top:cy;
+  ED.x=px-(px-ED.x)*nueva/ED.scale;ED.y=py-(py-ED.y)*nueva/ED.scale}
+ else{ED.x=ED.D/2-(ED.D/2-ED.x)*nueva/ED.scale;ED.y=ED.D/2-(ED.D/2-ED.y)*nueva/ED.scale}
+ ED.scale=nueva;
+}
+function pintarEditor(){
+ if(!ED)return;
+ ED.x=Math.min(0,Math.max(ED.D-ED.w*ED.scale,ED.x));
+ ED.y=Math.min(0,Math.max(ED.D-ED.h*ED.scale,ED.y));
+ const img=$("cara-img");
+ img.style.width=(ED.w*ED.scale)+"px";img.style.height=(ED.h*ED.scale)+"px";
+ img.style.left=ED.x+"px";img.style.top=ED.y+"px";
+ $("cara-zoom").value=Math.round(ED.scale/ED.minScale*100);
+}
+function cerrarEditorCara(guardar){
+ const ov=$("cara-editor");if(ov)ov.classList.remove("on");
+ if(!ED)return;
+ const{quien,bmp}=ED;
+ if(guardar){
+  const lado=ED.D/ED.scale,sx=-ED.x/ED.scale,sy=-ED.y/ED.scale;
+  const guardarPx=(px,q)=>{const cv=document.createElement("canvas");cv.width=px;cv.height=px;
+   cv.getContext("2d").drawImage(bmp,sx,sy,lado,lado,0,0,px,px);
+   if(!db.fotos)db.fotos={};db.fotos[quien]=cv.toDataURL("image/jpeg",q)};
+  guardarPx(480,0.88);
+  try{save()}catch(e){guardarPx(320,0.75);save()}
+  renderCuadrillas();alert("✅ Cara guardada: "+quien);
+ }
+ if(bmp.close)bmp.close();if(bmp._url)URL.revokeObjectURL(bmp._url);
+ ED=null;
+}
 window.fotoTrab=async(i,input)=>{
  const file=input.files&&input.files[0];input.value="";
  if(!file)return;
  const quien=baseName(db.trabajadores[i]);
- try{
-  let bmp=null;
-  if(window.createImageBitmap){try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){}}
-  if(!bmp){const url=URL.createObjectURL(file);
-   bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url});bmp._url=url}
-  const w=bmp.width,h=bmp.height,lado=Math.min(w,h);
-  const sx=Math.round((w-lado)/2),sy=Math.max(0,Math.min(h-lado,Math.round(h*0.10)));
-  const guardar=(px,q)=>{const cv=document.createElement("canvas");cv.width=px;cv.height=px;
-   cv.getContext("2d").drawImage(bmp,sx,sy,lado,lado,0,0,px,px);
-   if(!db.fotos)db.fotos={};db.fotos[quien]=cv.toDataURL("image/jpeg",q)};
-  guardar(480,0.85);
-  try{save()}catch(e){guardar(320,0.72);save()}
-  if(bmp.close)bmp.close();if(bmp._url)URL.revokeObjectURL(bmp._url);
-  renderCuadrillas();alert("✅ Foto guardada: "+quien);
- }catch(e){alert("No se ha podido cargar esa foto. Prueba con otra de la galería o haz una con la cámara.")}
+ try{abrirEditorCara(quien,await cargarImagen(file))}
+ catch(e){alert("No se ha podido cargar esa foto. Prueba con otra de la galería o haz una con la cámara.")}
+};
+window.editarCaraGuardada=async i=>{
+ const quien=baseName(db.trabajadores[i]);
+ const f=(db.fotos||{})[quien];if(!f)return;
+ try{const bmp=await cargarImagen(f);bmp._src=f;abrirEditorCara(quien,bmp)}
+ catch(e){alert("No se ha podido abrir esa foto. Tócala para elegir otra.")}
 };
 const MATERIALES=["Composite de aluminio","Cerámica Buchtal","Fenólico","Chapa","Corcho","Otro"];
 const TIPOS_LINEA=["Recercado de ventana","Alero","Vierteaguas","Albardilla","Remate","Otro"];
