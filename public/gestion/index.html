@@ -126,11 +126,27 @@ parte:""
 let db;
 try{db=JSON.parse(localStorage.getItem("ventix-gestion"))||structuredClone(SEED)}catch(e){db=structuredClone(SEED)}
 const baseName=s=>String(s||"").split(" (")[0].split(" — ")[0].trim();
+// Caras identificadas por Vitali el 31/12/2026, recortadas solo la cara.
+// Son fotos por defecto: no pisan una foto que él ya haya puesto en su móvil.
+const FOTOS_DEFECTO={
+ "Gheorghe Ganciari":"./caras/gheorghe-ganciari.jpg",
+ "Ion Ceban":"./caras/ion-ceban.jpg",
+ "Ruslan Rubaniak":"./caras/ruslan-rubaniak.jpg",
+ "Víctor Tofan":"./caras/victor-tofan.jpg",
+ "Eduard Golub":"./caras/eduard-golub.jpg",
+ "Iurie Ivahnenco":"./caras/iurie-ivahnenco.jpg",
+ "Vasile Platon":"./caras/vasile-platon.jpg",
+ "Ion Dranga":"./caras/ion-dranga.jpg",
+ "Ion Apostol":"./caras/ion-apostol.jpg",
+ "Nazar Schab":"./caras/nazar-schab.jpg"};
+if(!db.fotos)db.fotos={};
+Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
  // Cuadrilla preparada en la principal (nombres y fotos) para que la
  // aplicación de jefes de grupo solo la muestre, sin editarla.
  try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({actualizado:Date.now(),
   trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:(db.fotos||{})[baseName(t)]||""}))}))}catch(e){}};
+try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Clientes / Facturas"],["ajustes","Instalar / Copia"]];
