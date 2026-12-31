@@ -94,7 +94,7 @@ obras:[
 {n:"Cisur C7",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:1,nota:"Sin facturas localizadas."},
 {n:"Plaza Estella",c:"Cubiertas",z:"Pamplona",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
 {n:"Olaz",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:37,nota:"Calle de Olatz 9-15. Cerámica terracota, piezas fisuradas documentadas."}],
-trabajadores:["Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00"],
+trabajadores:["Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00","Daniel Cozma"],
 hoy:{fecha:"Martes 29/12/2026 — parte confirmado",lineas:[
 ["Alfonso el Batallador (Jacar)","Vasile Platon, Ion Apostol, Ion Dranga, Marín Razovan"],
 ["Caparroso / Rada","Sergio Serbinov, Vladic Mamaev"],
@@ -138,7 +138,10 @@ const FOTOS_DEFECTO={
  "Vasile Platon":"./caras/vasile-platon.jpg",
  "Ion Dranga":"./caras/ion-dranga.jpg",
  "Ion Apostol":"./caras/ion-apostol.jpg",
- "Nazar Schab":"./caras/nazar-schab.jpg"};
+ "Nazar Schab":"./caras/nazar-schab.jpg",
+ "Alexandru Chiriac":"./caras/alexandru-chiriac.jpg",
+ "Daniel Cozma":"./caras/daniel-cozma.jpg"};
+if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("Daniel Cozma");
 if(!db.fotos)db.fotos={};
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
