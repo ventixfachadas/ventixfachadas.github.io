@@ -305,6 +305,7 @@ function renderHoy(){setTimeout(actualizarContadorPartes,0);
  <div class="card" onclick="goTab('furgonetas')" style="cursor:pointer"><div class="mut">Furgonetas</div><div class="big">${db.furgonetas.length}</div><div class="mut">Foto, conductor, mantenimiento, km y repostajes ›</div></div>
  <div class="card" onclick="goTab('partes')" style="cursor:pointer"><div class="mut">Partes de los jefes de grupo</div><div class="big" id="hoyPartes">…</div><div class="mut">Guardados por día y obra, con fotos, planos, incidencias y repostajes ›</div></div>
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
+ <div id="entradasJefes">${entradasJefesHTML()}</div>
  ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
  <p class="mut">Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
@@ -1118,6 +1119,63 @@ function parteCardHTML(p){
  <button class="btn sec" onclick="exportarParte('${p.id}')">Descargar paquete del parte</button>
  <button class="btn sec" onclick="eliminarParte('${p.id}')">Eliminar</button></div>`;
 }
+// --- Entradas de los jefes de grupo: quién ha entrado y a qué hora ---
+// La aplicación de jefes guarda cada entrada (código, huella o apertura) con
+// su hora en "ventix-jefes-entradas". En este mismo móvil se ve al momento.
+// Desde los móviles de los jefes llega dentro del paquete del parte: al
+// importarlo, sus entradas quedan registradas aquí igual.
+const ENTRADAS_KEY="ventix-jefes-entradas";
+function leerEntradasJefes(){try{return JSON.parse(localStorage.getItem(ENTRADAS_KEY)||"{}")}catch(e){return{}}}
+function fusionarEntradasJefes(nuevas){
+ if(!nuevas||typeof nuevas!=="object")return;
+ const e=leerEntradasJefes();
+ for(const [nombre,r] of Object.entries(nuevas)){
+  if(!r||typeof r!=="object")continue;
+  const a=e[nombre]||{primera:r.primera||r.ultima||0,ultima:0,veces:0,ultimoVisto:0,historial:[]};
+  const vistos=new Set((a.historial||[]).map(h=>h.t+"|"+h.via));
+  for(const h of r.historial||[])if(h&&h.t&&!vistos.has(h.t+"|"+h.via)){a.historial.push(h);vistos.add(h.t+"|"+h.via)}
+  a.historial.sort((x,y)=>x.t-y.t);a.historial=a.historial.slice(-60);
+  a.primera=Math.min(a.primera||Infinity,r.primera||Infinity);
+  if(!isFinite(a.primera))a.primera=r.ultima||0;
+  a.ultima=Math.max(a.ultima||0,r.ultima||0);
+  a.ultimoVisto=Math.max(a.ultimoVisto||0,r.ultimoVisto||0);
+  a.veces=Math.max(a.veces||0,r.veces||0,a.historial.length);
+  e[nombre]=a;
+ }
+ try{localStorage.setItem(ENTRADAS_KEY,JSON.stringify(e))}catch(x){}
+}
+const fmtHora=ts=>ts?new Date(+ts).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+function entradasJefesHTML(){
+ const e=leerEntradasJefes();
+ const jefes=[...new Set(db.obras.map(o=>o.j).filter(Boolean))];
+ for(const n of Object.keys(e))if(!jefes.includes(n))jefes.push(n);
+ const ahora=Date.now();
+ const filas=jefes.map(n=>{const r=e[n];
+  if(!r||!r.ultima)return `<tr><td><b>${esc(n)}</b></td><td>Sin entrar todavía</td><td><span class="mut">Sin registro</span></td></tr>`;
+  const dentro=r.ultimoVisto&&ahora-r.ultimoVisto<150000;
+  return `<tr><td><b>${esc(n)}</b></td><td>${fmtHora(r.ultima)}<br><span class="mut">${r.veces||1} entrada(s) · primera ${fmtHora(r.primera)}</span></td>
+  <td>${dentro?"🟢 Dentro ahora":"Última actividad<br>"+fmtHora(r.ultimoVisto||r.ultima)}</td></tr>`}).join("");
+ const historial=jefes.flatMap(n=>((e[n]||{}).historial||[]).map(h=>({n,t:h.t,via:h.via})))
+  .sort((a,b)=>b.t-a.t).slice(0,10);
+ return `<div class="card"><h2>👷 Jefes de grupo que han entrado</h2>
+ <p class="mut">Hora de registro de cada jefe en la aplicación de jefes de grupo. En este mismo móvil se ve al momento; desde el móvil de cada jefe, sus entradas llegan con el paquete del parte y quedan aquí al importarlo. Para verlas en directo desde sus móviles haría falta un servidor con cuentas, aún no montado.</p>
+ <table><tr><th>Jefe de grupo</th><th>Última entrada</th><th>Estado</th></tr>${filas}</table>
+ ${historial.length?`<h3>Últimas entradas registradas</h3><table>${historial.map(h=>`<tr><td>${fmtHora(h.t)}</td><td><b>${esc(h.n)}</b></td><td class="mut">${esc(h.via||"apertura")}</td></tr>`).join("")}</table>`:""}
+ </div>`;
+}
+let entradasVistas=localStorage.getItem(ENTRADAS_KEY);
+function refrescarEntradasJefes(){
+ const v=localStorage.getItem(ENTRADAS_KEY);
+ if(v===entradasVistas)return;entradasVistas=v;
+ const el=$("entradasJefes");if(el)el.innerHTML=entradasJefesHTML();
+}
+addEventListener("storage",ev=>{if(ev.key===ENTRADAS_KEY)refrescarEntradasJefes()});
+let _entradasTick=0;
+setInterval(()=>{_entradasTick++;
+ // Cada 30 s se repinta igual, para que «Dentro ahora» caduque solo.
+ if(_entradasTick%6===0){entradasVistas=null}
+ refrescarEntradasJefes()},5000);
+
 async function renderPartes(){
  const sec=$("s-partes");if(!sec)return;
  urlsPartes.forEach(u=>URL.revokeObjectURL(u));urlsPartes=[];
@@ -1168,6 +1226,7 @@ window.importarPartes=async input=>{
     adjuntos.push({categoria:a.categoria,nombre:a.nombre,tipo:a.tipo||blob.type,tamano:a.tamano||blob.size,blob});
    }
    await guardarParteDB({...datos,adjuntos,enviado:true,origen:"importado de WhatsApp"});
+   fusionarEntradasJefes(datos.entradasJefes);
    ok++;
   }catch(e){mal++}
  }
