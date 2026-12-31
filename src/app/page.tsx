@@ -48,6 +48,7 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
+        <PresentationVideo />
         <ContactSideTab />
         <PointsAccordion />
       </main>
@@ -177,6 +178,59 @@ function Hero() {
             </div>
             <p className="mt-6 text-sm text-white tracking-wide [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_12px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.8)]">Cuadrilla propia · Navarra y alrededores</p>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PresentationVideo() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section aria-label="Vídeo de presentación de VentiX" className="bg-[#050d1f] text-white">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14 grid items-center gap-8 lg:grid-cols-2">
+        <div className="max-w-xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#e3bc45]">
+            Vídeo de presentación
+          </p>
+          <h2 className="section-title mb-4 text-white">
+            Conozca VentiX
+            <span className="block text-[#e3bc45]">y nuestras obras</span>
+          </h2>
+          <p className="text-white/75 leading-relaxed">
+            Fachadas ventiladas de composite, cerámica, fenólico, chapa, fibrocemento y
+            Dekton, montadas por nuestra cuadrilla propia en Navarra y alrededores.
+            Toque el vídeo para verlo.
+          </p>
+        </div>
+        <div className="relative mx-auto w-full max-w-[340px] overflow-hidden rounded-[24px] border border-[#c9a227]/40 bg-black shadow-[0_16px_50px_rgba(0,0,0,0.45)]">
+          <video
+            className="aspect-[9/16] w-full"
+            poster="/video/video-presentacion-ventix-poster.jpg"
+            preload="none"
+            controls={playing}
+            playsInline
+            onPlay={() => setPlaying(true)}
+            aria-label="Vídeo de presentación de VentiX: obras de fachadas ventiladas"
+          >
+            <source src="/video/video-presentacion-ventix.mp4" type="video/mp4" />
+          </video>
+          {!playing ? (
+            <button
+              type="button"
+              aria-label="Reproducir el vídeo de presentación de VentiX"
+              className="group absolute inset-0 h-full w-full cursor-pointer"
+              onClick={(event) => {
+                const video = event.currentTarget.parentElement?.querySelector("video");
+                void video?.play();
+              }}
+            >
+              <span className="absolute inset-0 bg-[#050d1f]/25 transition-colors group-hover:bg-[#050d1f]/10" />
+              <span className="absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#c9a227] shadow-lg transition-transform group-hover:scale-105">
+                <span className="ml-1 border-y-[12px] border-l-[19px] border-y-transparent border-l-[#050d1f]" />
+              </span>
+            </button>
+          ) : null}
         </div>
       </div>
     </section>
