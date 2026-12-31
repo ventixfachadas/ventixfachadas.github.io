@@ -204,7 +204,7 @@ window.verObra=i=>{const o=db.obras[i];$("obra-detalle").innerHTML=`<div class="
 window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 function renderCuadrillas(){
- $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2>
+ $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2><p class="mut">Versión 31/12 · 20 caras puestas</p>
  <p class="mut">Aquí se edita todo: toca la foto redonda para poner o cambiar la cara de cada trabajador; al elegirla podrás acercarla con dos dedos o con la barra hasta que se vea solo la cara en el redondo. Toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
  <table>${db.trabajadores.map((t,i)=>{const f=fotoDe(t);
   const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
@@ -716,7 +716,18 @@ window.activarNotificaciones=async()=>{
  const el=$("notifState");if(el)el.textContent=("Notification" in window&&Notification.permission==="granted")?"Notificaciones activadas: sonará al llegar un aviso.":"Sonido activado. Permite las notificaciones en el navegador para ver el aviso fuera de la aplicación.";
 };
 window.probarNotificacion=()=>notificarParte("Parte VentiX","Así sonará cuando llegue un parte de un jefe de grupo.");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+if("serviceWorker" in navigator){
+ // Forzar actualización: sin caché HTTP para el service worker y recarga
+ // automática una sola vez cuando entra la versión nueva, para que el
+ // móvil no se quede con una versión anterior guardada.
+ let recargado=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(recargado||sessionStorage.getItem("ventix-sw-recarga"))return;
+  recargado=true;sessionStorage.setItem("ventix-sw-recarga","1");location.reload();
+ });
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"})
+  .then(r=>r.update()).catch(()=>{});
+}
 </script>
 </body>
 </html>
