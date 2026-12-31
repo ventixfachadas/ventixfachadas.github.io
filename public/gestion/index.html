@@ -173,7 +173,7 @@ proveedores:[
 {n:"BigMat Asurmendi",t:363.11,e:"Vence 20/01/2027"},
 {n:"Vítaly",t:88.65,e:"Venció 23/12/2026 por giro, comprobar cargo"}],
 furgonetas:[
-{id:"1698HZN",modelo:"Opel Vivaro",matricula:"1698HZN",conductor:"",foto:"",km:"",itv:"",prox:"",nota:"Aceite hecho el 21/12/2026 en Norauto.",mantenimientos:[
+{id:"1698HZN",modelo:"Opel Vivaro",matricula:"1698HZN",conductor:"",foto:"./furgonetas/opel-vivaro-1698hzn.jpg",km:"",itv:"",prox:"",nota:"Aceite hecho el 21/12/2026 en Norauto.",mantenimientos:[
  {fecha:"2026-12-21",taller:"Norauto Navarra Cordovilla",trabajo:"Revisión viaje 5W30 C3: aceite y filtro + filtro de combustible",km:"",importe:191,foto:""},
  {fecha:"2026-10-20",taller:"Norauto Navarra Cordovilla",trabajo:"2 neumáticos 205/65R16 4Seasons + montaje/equilibrado + geometría",km:"",importe:363.98,foto:""},
  {fecha:"2026-09-29",taller:"Norauto Navarra Cordovilla",trabajo:"Amortiguadores de portón, caja y bomba de agua, manguitos, líquido de frenos y anticongelante",km:"",importe:1166.50,foto:""},
@@ -1066,7 +1066,7 @@ function renderAjustes(){
  <p class="mut">Una vez instalada funciona sin conexión. Los datos que escribas se guardan en cada dispositivo; usa la copia de seguridad para pasarlos a otro.</p></div>
  <div class="card"><h2>Autorizaciones y notificaciones de partes</h2>
 <p><b>Jefes de grupo:</b> su aplicación solo se activa con el código de autorización personal que tú les des. Sin código no pueden usarla.</p>
-<p><b>Partes:</b> cada parte te llega por <b>WhatsApp</b> cuando el jefe pulsa «Enviar parte a Vitali» y te lo manda con fotos y recibos. El teléfono suena con el aviso de WhatsApp.</p>
+<p><b>Partes:</b> al pulsar el jefe «Enviar parte a Vitali», el parte va <b>directo a esta aplicación principal</b> del mismo teléfono, sin ventana de compartir, y queda en la pestaña Partes con fotos y recibos. Desde el teléfono de cada jefe al tuyo todavía hace falta servidor con cuentas para que llegue solo; mientras tanto puede mandarte una copia por WhatsApp con el botón aparte de su aplicación y la importas en Partes.</p>
 <p class="mut">Notificaciones automáticas dentro de esta aplicación (sin WhatsApp) y ver si otros dispositivos están online necesitan un servidor con cuentas; todavía no está montado. Lo de arriba —online/offline y última entrada— es de este dispositivo.</p>
 <button class="btn" onclick="activarNotificaciones()">Activar notificaciones y sonido</button>
 <button class="btn sec" onclick="probarNotificacion()">Probar notificación con sonido</button>
@@ -1295,7 +1295,7 @@ async function renderPartes(){
  const obras=[...new Set(partes.map(p=>p.obra).filter(Boolean))].sort();
  const visibles=partes.filter(p=>(!filtroFechaParte||p.fecha===filtroFechaParte)&&(!filtroObraParte||p.obra===filtroObraParte));
  let html=`<div class="card"><h2>📋 Partes de los jefes de grupo</h2>
- <p class="mut">Aquí quedan guardados <b>todos los partes de todos los días</b>, con sus fotos, planos, incidencias y repostajes, consultables por día y obra. En este mismo móvil llegan solos al enviar el parte desde la aplicación de jefes. Desde los móviles de los jefes llegan por WhatsApp: importa aquí el paquete del parte (archivo <b>parte-ventix-….json</b>) y queda guardado igual.</p>
+ <p class="mut">Aquí quedan guardados <b>todos los partes de todos los días</b>, con sus fotos, planos, incidencias y repostajes, consultables por día y obra. En este mismo móvil llegan <b>directos</b> al enviar el parte desde la aplicación de jefes, sin ventana de compartir. Desde los móviles de los jefes al tuyo hace falta servidor con cuentas para que lleguen solos; mientras tanto, importa aquí la copia por WhatsApp (archivo <b>parte-ventix-….json</b>) y queda guardada igual.</p>
  <label>Importar paquete(s) del parte recibidos por WhatsApp</label>
  <input type="file" id="importarPartes" accept=".json,application/json" multiple onchange="importarPartes(this)">
  <p class="mut" id="importarMsg"></p>
@@ -1323,21 +1323,32 @@ window.exportarParte=async id=>{
  a.download="parte-ventix-"+p.fecha+"-"+String(p.obra).replace(/[^\wáéíóúñ]+/gi,"-")+".json";a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 };
+async function guardarPaqueteParte(datos,origen){
+ if(!datos||datos.paqueteVentix!==1||!datos.fecha)throw new Error("no es un paquete del parte");
+ const adjuntos=[];
+ for(const a of datos.adjuntos||[]){
+  const blob=await (await fetch(a.datos)).blob();
+  adjuntos.push({categoria:a.categoria,nombre:a.nombre,tipo:a.tipo||blob.type,tamano:a.tamano||blob.size,blob});
+ }
+ await guardarParteDB({...datos,adjuntos,enviado:true,origen});
+ fusionarEntradasJefes(datos.entradasJefes);
+}
+// Parte que llega DIRECTO desde la aplicación de jefes de este mismo
+// teléfono (APK: intención directa a VentiX Gestión, sin compartir).
+window.importarParteDirecto=async textoJson=>{
+ try{
+  const datos=typeof textoJson==="string"?JSON.parse(textoJson):textoJson;
+  await guardarPaqueteParte(datos,"directo de la aplicación de jefes");
+  await actualizarContadorPartes();
+  if(appRenderizada){await renderPartes();renderHoy();goTab("partes")}
+  return "ok";
+ }catch(e){return "error: "+(e&&e.message||e)}
+};
 window.importarPartes=async input=>{
  const msg=$("importarMsg");let ok=0,mal=0;
  for(const f of input.files){
-  try{
-   const datos=JSON.parse(await f.text());
-   if(!datos||datos.paqueteVentix!==1||!datos.fecha)throw new Error("no es un paquete del parte");
-   const adjuntos=[];
-   for(const a of datos.adjuntos||[]){
-    const blob=await (await fetch(a.datos)).blob();
-    adjuntos.push({categoria:a.categoria,nombre:a.nombre,tipo:a.tipo||blob.type,tamano:a.tamano||blob.size,blob});
-   }
-   await guardarParteDB({...datos,adjuntos,enviado:true,origen:"importado de WhatsApp"});
-   fusionarEntradasJefes(datos.entradasJefes);
-   ok++;
-  }catch(e){mal++}
+  try{await guardarPaqueteParte(JSON.parse(await f.text()),"importado de WhatsApp");ok++}
+  catch(e){mal++}
  }
  await renderPartes();renderHoy();
  const m2=$("importarMsg");
