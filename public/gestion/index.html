@@ -225,10 +225,16 @@ if(!db.horasAlfonsoDic2026){const oa=db.obras.find(o=>normName(o.n)==="alfonso e
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 db.trabajadores.forEach(t=>{const b=baseName(t),d=fotoDefectoDe(t);if(d&&!db.fotos[b])db.fotos[b]=d});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
- // Cuadrilla preparada en la principal (nombres y fotos) para que la
- // aplicación de jefes de grupo solo la muestre, sin editarla.
- try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({actualizado:Date.now(),
-  trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:fotoDe(t)}))}))}catch(e){}};
+ // Sincronización con la aplicación de jefes de grupo en el mismo
+ // dispositivo y navegador: trabajadores con su cara, obras y jefes de
+ // grupo, tal como están editados aquí. Las fotos por defecto van con
+ // dirección completa para que se vean también fuera de /gestion/.
+ // Entre móviles distintos haría falta un servidor con cuentas.
+ const fotoAbs=f=>f&&!/^(data:|https?:)/.test(f)?new URL(f,location.href).href:f;
+ try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({version:2,actualizado:Date.now(),
+  trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:fotoAbs(fotoDe(t))})),
+  obras:db.obras.map(o=>({nombre:o.n,cliente:o.c||"",zona:o.z||"",jefe:o.j||""})),
+  jefes:[...new Set(db.obras.map(o=>o.j).filter(Boolean))]}))}catch(e){}};
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
