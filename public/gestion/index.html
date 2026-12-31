@@ -43,6 +43,11 @@ label{font-size:13px;color:var(--mut)}
 .cara-botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .trab-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
 .big{font-size:26px;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
+#lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
+#lock.on{display:flex}
+#lock .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%}
+#lock h1{margin:0 0 6px;font-size:26px}#lock h1 b{color:var(--red)}
+#lockErr{color:#ff8a7a;font-weight:700;min-height:22px}
 #installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
 #installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;margin-left:10px;cursor:pointer}
 @media(max-width:640px){nav{top:74px}header h1{font-size:21px}}
@@ -67,6 +72,14 @@ label{font-size:13px;color:var(--mut)}
 <p id="status" style="font-size:14px"><span id="statusDot" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2ecc71;margin-right:6px"></span><b id="statusTxt">Online</b> · <span id="lastTxt"></span></p></header>
 <div id="installBar">Instala VentiX Gestión en este dispositivo <button id="installBtn">Instalar</button></div>
 <nav id="nav"></nav>
+<div id="lock"><div class="box"><h1><b>VENTIX</b> Gestión</h1>
+<h2>🔒 Protección con huella</h2>
+<p class="mut">Toca el botón y pon tu huella para entrar. Si la huella no funciona, entra con tu código de respaldo.</p>
+<button class="btn" id="lockHuella" style="width:100%">Desbloquear con huella</button>
+<label>Código de respaldo</label>
+<input id="lockPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="····">
+<button class="btn sec" id="lockPinBtn" style="width:100%">Entrar con código</button>
+<p id="lockErr"></p></div></div>
 <main>
 <section id="s-hoy"></section>
 <section id="s-obras"></section>
@@ -168,17 +181,18 @@ const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Clientes / Facturas"],["ajustes","Instalar / Copia"]];
+const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Euros / Facturas"],["ajustes","Instalar / Copia"]];
 $("nav").innerHTML=TABS.map(([k,t],i)=>`<button data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("");
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));TABS.forEach(([k])=>$("s-"+k).classList.toggle("on",k===b.dataset.t));window.scrollTo(0,0)};
+window.goTab=k=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));TABS.forEach(([t])=>$("s-"+t).classList.toggle("on",t===k));window.scrollTo(0,0)};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
 $("s-hoy").classList.add("on");
 
 function renderHoy(){
- $("s-hoy").innerHTML=`<div class="row">
+ $("s-hoy").innerHTML=`<p class="mut">Versión 31/12 · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
  <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
  <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
- <div class="card"><div class="mut">Facturación 2026</div><div class="big">840.958,84 €</div><div class="mut">89 facturas · base 726.728,42 €</div></div>
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
+ ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
  <p class="mut">17 personas en 5 obras. Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
  <div class="card"><h2>Parte del día</h2><label>Trabajo realizado, horas, m²…</label>
@@ -636,7 +650,7 @@ window.copiarPresupuesto=()=>{const base=calcPresupuesto(),iva=+$("p-iva").value
  const txt=`VENTIX S. Coop — Presupuesto ${$("p-obra").value}\nFachada: ${$("p-m2").value||0} m² × ${$("p-pm2").value||0} €\nRecercados: ${$("p-ml").value||0} ml × ${$("p-pml").value||0} €\nBase sin IVA: ${eur(base)}\nTotal con IVA: ${eur(base*(1+iva/100))}`;
  navigator.clipboard.writeText(txt).then(()=>alert("Texto copiado"))};
 function renderFacturas(){
- $("s-facturas").innerHTML=`<div class="row">
+ $("s-facturas").innerHTML=`<div class="card"><h2>💶 Cantidades en euros</h2><p class="mut">Aquí quedan escondidas: no se ven en la pantalla Hoy al abrir la aplicación.</p></div><div class="row">
  <div class="card"><div class="mut">Facturación 2026</div><div class="big">840.958,84 €</div><div class="mut">89 facturas · base 726.728,42 € · IVA 114.625,73 €</div></div>
  <div class="card"><div class="mut">Clientes principales</div><p>Cubiertas y Montajes Iruña<br>JACAR Montajes<br>Abilita · Kursaal · Baro</p></div></div>
  <div class="card"><h2>Facturas de obras actuales</h2><table>${db.facturas.map((f,i)=>`<tr><td><b>${esc(f.n)}</b><br><span class="mut">${esc(f.e)}</span></td>
@@ -661,6 +675,14 @@ function renderAjustes(){
 <button class="btn" onclick="activarNotificaciones()">Activar notificaciones y sonido</button>
 <button class="btn sec" onclick="probarNotificacion()">Probar notificación con sonido</button>
 <p class="mut" id="notifState"></p></div>
+<div class="card"><h2>🔒 Protección con huella</h2>
+<p class="mut" id="protState">${proteccionActiva()?"Protección activada: al abrir la aplicación pedirá tu huella o tu código de respaldo.":"Sin activar. La primera vez: escribe un código de respaldo de 4 a 6 dígitos, repítelo y toca «Activar huella + código» poniendo tu huella cuando el móvil la pida."}</p>
+<label>Código de respaldo (4 a 6 dígitos)</label><input id="prot-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
+<label>Repite el código</label><input id="prot-pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
+<button class="btn" onclick="activarHuella()">Activar huella + código</button>
+<button class="btn sec" onclick="activarSoloCodigo()">Activar solo código</button>
+<button class="btn sec" onclick="desactivarProteccion()">Desactivar protección</button>
+<p class="mut" id="protMsg"></p></div>
 <div class="card"><h2>Copia de seguridad</h2>
  <button class="btn" onclick="exportar()">Descargar copia</button>
  <label style="display:block;margin-top:10px">Restaurar copia</label><input type="file" accept=".json,application/json" onchange="importar(this)">
@@ -669,8 +691,91 @@ function renderAjustes(){
 window.exportar=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
  a.download="ventix-gestion-copia.json";a.click()};
 window.importar=input=>{const f=input.files[0];if(!f)return;f.text().then(t=>{db=JSON.parse(t);save();renderAll();alert("Copia restaurada")}).catch(()=>alert("Archivo no válido"))};
+// --- Protección con huella (WebAuthn) y código de respaldo ---
+// La huella es la del móvil (biometría del dispositivo); el código de
+// respaldo evita quedarse fuera si la huella no está disponible.
+const PROT_KEY="ventix-gestion-proteccion";
+const getProt=()=>{try{return JSON.parse(localStorage.getItem(PROT_KEY)||"null")}catch(e){return null}};
+window.proteccionActiva=()=>{const p=getProt();return !!(p&&(p.credId||p.pinHash))};
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64uDec=str=>Uint8Array.from(atob(str.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const reto=()=>crypto.getRandomValues(new Uint8Array(32));
+async function hashPin(pin,salt){
+ const txt=salt+":"+pin;
+ if(crypto.subtle){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
+  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+ let x=0;for(const c of txt)x=(Math.imul(x,31)+c.charCodeAt(0))|0;return "h"+(x>>>0).toString(16);
+}
+async function huellaDisponible(){
+ try{return !!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext&&
+  (!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable||await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))}
+ catch(e){return false}
+}
+function pinValido(){
+ const pin=$("prot-pin").value.trim(),pin2=$("prot-pin2").value.trim();
+ if(!/^\d{4,6}$/.test(pin)){$("protMsg").textContent="Pon un código de respaldo de 4 a 6 dígitos.";return null}
+ if(pin!==pin2){$("protMsg").textContent="Los dos códigos no coinciden. Repítelo igual.";return null}
+ return pin;
+}
+async function guardarProt(pin,credId){
+ const salt=b64u(reto());
+ localStorage.setItem(PROT_KEY,JSON.stringify({credId:credId||"",salt,pinHash:await hashPin(pin,salt)}));
+}
+window.activarHuella=async()=>{
+ const pin=pinValido();if(!pin)return;
+ if(!await huellaDisponible()){$("protMsg").textContent="Este móvil o navegador no ofrece huella aquí. Toca «Activar solo código» para no quedarte fuera.";return}
+ try{
+  const cred=await navigator.credentials.create({publicKey:{
+   challenge:reto(),rp:{name:"VentiX Gestión"},
+   user:{id:new TextEncoder().encode("ventix-gestion"),name:"ventix",displayName:"VentiX"},
+   pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+   timeout:60000,attestation:"none"}});
+  await guardarProt(pin,b64u(cred.rawId));
+  $("protMsg").textContent="✅ Huella activada. La próxima vez que abras la aplicación te pedirá la huella; tu código queda de respaldo.";
+  renderHoy();
+ }catch(e){$("protMsg").textContent="No se ha podido activar la huella (cancelada o no disponible). Prueba otra vez o toca «Activar solo código»."}
+};
+window.activarSoloCodigo=async()=>{
+ const pin=pinValido();if(!pin)return;
+ await guardarProt(pin,"");
+ $("protMsg").textContent="✅ Código activado. La próxima vez que abras la aplicación te pedirá el código.";
+ renderHoy();
+};
+window.desactivarProteccion=async()=>{
+ const p=getProt();if(!p){$("protMsg").textContent="La protección no está activada.";return}
+ const pin=$("prot-pin").value.trim();
+ if(!pin||await hashPin(pin,p.salt)!==p.pinHash){$("protMsg").textContent="Para desactivarla escribe tu código de respaldo en la primera casilla.";return}
+ localStorage.removeItem(PROT_KEY);
+ $("protMsg").textContent="Protección desactivada.";renderHoy();
+};
+let appRenderizada=false;
+function desbloquear(){
+ $("lock").classList.remove("on");$("lockErr").textContent="";$("lockPin").value="";
+ if(!appRenderizada){appRenderizada=true;renderAll()}
+}
+$("lockHuella").onclick=async()=>{
+ const p=getProt();
+ if(!p||!p.credId){$("lockErr").textContent="No hay huella activada en este móvil: entra con tu código de respaldo.";return}
+ try{
+  await navigator.credentials.get({publicKey:{challenge:reto(),
+   allowCredentials:[{id:b64uDec(p.credId),type:"public-key",transports:["internal"]}],
+   userVerification:"required",timeout:60000}});
+  desbloquear();
+ }catch(e){$("lockErr").textContent="Huella no reconocida o cancelada. Prueba otra vez o entra con tu código de respaldo."}
+};
+async function entrarConCodigo(){
+ const p=getProt(),pin=$("lockPin").value.trim();
+ if(p&&pin&&await hashPin(pin,p.salt)===p.pinHash)desbloquear();
+ else $("lockErr").textContent="Código no válido. Prueba otra vez.";
+}
+$("lockPinBtn").onclick=entrarConCodigo;
+$("lockPin").addEventListener("keydown",e=>{if(e.key==="Enter")entrarConCodigo()});
 function renderAll(){renderHoy();renderObras();renderCuadrillas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
-renderAll();
+// Al abrir: si la protección está activada, primero huella o código y
+// los datos (euros incluidos) no se pintan hasta entrar.
+if(proteccionActiva())$("lock").classList.add("on");
+else{appRenderizada=true;renderAll()}
 let deferred=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBar").style.display="block"});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("installBar").style.display="none"};
