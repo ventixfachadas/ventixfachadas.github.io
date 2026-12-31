@@ -234,7 +234,8 @@ const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
  try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({version:2,actualizado:Date.now(),
   trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:fotoAbs(fotoDe(t))})),
   obras:db.obras.map(o=>({nombre:o.n,cliente:o.c||"",zona:o.z||"",jefe:o.j||""})),
-  jefes:[...new Set(db.obras.map(o=>o.j).filter(Boolean))]}))}catch(e){}};
+  jefes:[...new Set(db.obras.map(o=>o.j).filter(Boolean))],
+  furgonetas:(db.furgonetas||[]).map(v=>({modelo:v.modelo||"",matricula:v.matricula||"",conductor:v.conductor||"",foto:fotoAbs(v.foto||"")}))}))}catch(e){}};
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
