@@ -181,6 +181,24 @@ let NOMBRES=GENTE;
 // refleja aquí cuando ambas se abren en el mismo dispositivo y navegador:
 // la principal lo guarda en "ventix-cuadrilla" y esta aplicación lo lee al
 // abrir, al volver a ella y en cuanto cambia en otra pestaña.
+// Misma matrícula aunque venga sin espacio o al revés (BKM1510 = 1510 BKM):
+// así la Iveco no sale repetida en jefes aunque la sincronización traiga
+// datos guardados antes de corregir la principal.
+const claveMatricula=s=>{const limpio=String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const m=limpio.match(/^(\d{4})([A-Z]{3})$/)||limpio.match(/^([A-Z]{3})(\d{4})$/);
+ return m?(m[1].length===4?m[1]+m[2]:m[2]+m[1]):limpio};
+const sinFurgonetasRepetidas=lista=>{const porMatricula=new Map(),salida=[];
+ (lista||[]).forEach(v=>{const clave=claveMatricula(v.matricula);
+  if(!clave||!porMatricula.has(clave)){porMatricula.set(clave,v);salida.push(v);return}
+  const actual=porMatricula.get(clave);
+  const puntos=x=>(x.matricula==="1510 BKM"?4:0)+(x.modelo==="Iveco"?2:0)+(x.foto?1:0)+(x.conductor?1:0);
+  const base=puntos(v)>puntos(actual)?v:actual,extra=base===v?actual:v;
+  if(!base.conductor&&extra.conductor)base.conductor=extra.conductor;
+  if(!base.foto&&extra.foto)base.foto=extra.foto;
+  if(clave==="1510BKM"){base.modelo="Iveco";base.matricula="1510 BKM"}
+  salida[salida.indexOf(actual)]=base;porMatricula.set(clave,base)});
+ return salida};
+FURGONETAS=sinFurgonetasRepetidas(FURGONETAS);
 function aplicarSincronizacion(){
  try{const cuad=JSON.parse(localStorage.getItem("ventix-cuadrilla")||"null");
   if(!cuad)return;
@@ -197,10 +215,11 @@ function aplicarSincronizacion(){
    :(Array.isArray(cuad.obras)?[...new Set(cuad.obras.map(o=>o.jefe).filter(Boolean))]:[]);
   if(jefes.length)JEFES=[...jefes,"Otro"];
   if(Array.isArray(cuad.furgonetas)&&cuad.furgonetas.length){
-   const serie=FURGONETAS;
-   FURGONETAS=cuad.furgonetas.map(v=>{const d=serie.find(x=>x.matricula===v.matricula);
-    return {modelo:v.modelo||(d&&d.modelo)||"",matricula:v.matricula||"",conductor:v.conductor||"",foto:fotoValida(v.foto)||(d&&d.foto)||""}});
-   serie.forEach(d=>{if(!FURGONETAS.some(v=>v.matricula===d.matricula))FURGONETAS.push(d)});
+   const serie=sinFurgonetasRepetidas(FURGONETAS);
+   FURGONETAS=cuad.furgonetas.map(v=>{const d=serie.find(x=>claveMatricula(x.matricula)===claveMatricula(v.matricula));
+    return {modelo:v.modelo||(d&&d.modelo)||"",matricula:v.matricula||"",conductor:v.conductor||(d&&d.conductor)||"",foto:fotoValida(v.foto)||(d&&d.foto)||""}});
+   serie.forEach(d=>{if(!FURGONETAS.some(v=>claveMatricula(v.matricula)===claveMatricula(d.matricula)))FURGONETAS.push(d)});
+   FURGONETAS=sinFurgonetasRepetidas(FURGONETAS);
   }
   rellenarSelects();
   if(window.renderPeople)renderPeople();

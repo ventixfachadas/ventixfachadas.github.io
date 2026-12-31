@@ -215,10 +215,35 @@ if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("
 if(!db.fotos)db.fotos={};
 // Furgonetas: si el móvil guarda datos anteriores, se añaden las conocidas
 // sin pisar foto, conductor, km, mantenimientos ni repostajes ya guardados.
+// La matrícula se compara sin espacios y también al revés (BKM1510 es la
+// misma que 1510 BKM), para que una furgoneta no salga repetida al actualizar.
+const claveMatricula=s=>{const limpio=String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const m=limpio.match(/^(\d{4})([A-Z]{3})$/)||limpio.match(/^([A-Z]{3})(\d{4})$/);
+ return m?(m[1].length===4?m[1]+m[2]:m[2]+m[1]):limpio};
+const unirEntradas=(a,b)=>{const vistas=new Set((a||[]).map(x=>JSON.stringify(x)));
+ return [...(a||[]),...(b||[]).filter(x=>!vistas.has(JSON.stringify(x)))]};
+const fusionarFurgoneta=(base,extra)=>{["conductor","foto","km","itv","prox"].forEach(k=>{if(!base[k]&&extra[k])base[k]=extra[k]});
+ if(/^data:/.test(extra.foto||"")&&!/^data:/.test(base.foto||""))base.foto=extra.foto;
+ if(extra.nota&&extra.nota!==base.nota)base.nota=base.nota?base.nota+" "+extra.nota:extra.nota;
+ base.mantenimientos=unirEntradas(base.mantenimientos,extra.mantenimientos);
+ base.repostajes=unirEntradas(base.repostajes,extra.repostajes);return base};
 if(!Array.isArray(db.furgonetas))db.furgonetas=[];
-SEED.furgonetas.forEach(v=>{if(!db.furgonetas.some(x=>x.matricula===v.matricula))db.furgonetas.push(structuredClone(v))});
-db.furgonetas.forEach(v=>{v.mantenimientos=v.mantenimientos||[];v.repostajes=v.repostajes||[];v.conductor=v.conductor||"";v.foto=v.foto||"";
- const semilla=SEED.furgonetas.find(x=>x.matricula===v.matricula);if(semilla&&semilla.foto&&!v.foto)v.foto=semilla.foto});
+db.furgonetas.forEach(v=>{v.mantenimientos=Array.isArray(v.mantenimientos)?v.mantenimientos:[];
+ v.repostajes=Array.isArray(v.repostajes)?v.repostajes:[];v.conductor=v.conductor||"";v.foto=v.foto||""});
+{const porMatricula=new Map(),sinRepetir=[];
+ db.furgonetas.forEach(v=>{const clave=claveMatricula(v.matricula||v.id),semilla=SEED.furgonetas.find(x=>claveMatricula(x.matricula)===clave);
+  if(!clave||!porMatricula.has(clave)){porMatricula.set(clave,v);sinRepetir.push(v);return}
+  const actual=porMatricula.get(clave);
+  const puntos=x=>(semilla&&x.matricula===semilla.matricula?4:0)+(semilla&&x.modelo===semilla.modelo?2:0)+(x.foto?1:0);
+  const base=puntos(v)>puntos(actual)?v:actual,extra=base===v?actual:v;
+  fusionarFurgoneta(base,extra);sinRepetir[sinRepetir.indexOf(actual)]=base;porMatricula.set(clave,base)});
+ db.furgonetas=sinRepetir}
+SEED.furgonetas.forEach(semilla=>{const v=db.furgonetas.find(x=>claveMatricula(x.matricula||x.id)===claveMatricula(semilla.matricula));
+ if(!v){db.furgonetas.push(structuredClone(semilla));return}
+ v.id=semilla.id;v.matricula=semilla.matricula;
+ if(/dally/i.test(v.modelo||""))v.modelo=semilla.modelo;
+ if(semilla.foto&&!v.foto)v.foto=semilla.foto;
+ if(semilla.nota&&!v.nota)v.nota=semilla.nota});
 // Nombre normalizado (sin acentos ni mayúsculas) para que la foto por
 // defecto se ponga aunque el nombre guardado en el móvil difiera un poco.
 const normName=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
@@ -503,9 +528,9 @@ window.borrarEntrada=(i,tipo,k)=>{
  db.furgonetas[i][tipo].splice(k,1);save();renderFurgonetas();
 };
 window.addFurgoneta=()=>{
- const modelo=$("nv-modelo").value.trim(),matricula=$("nv-matricula").value.trim().toUpperCase().replace(/\s+/g,"");
+ const modelo=$("nv-modelo").value.trim(),matricula=claveMatricula($("nv-matricula").value);
  if(!modelo||!matricula)return alert("Pon el modelo y la matrícula");
- if(db.furgonetas.some(v=>v.matricula===matricula))return alert("Esa matrícula ya está en la lista");
+ if(db.furgonetas.some(v=>claveMatricula(v.matricula||v.id)===matricula))return alert("Esa matrícula ya está en la lista");
  db.furgonetas.push({id:matricula,modelo,matricula,conductor:"",foto:"",km:"",itv:"",prox:"",nota:"",mantenimientos:[],repostajes:[]});
  vanAbierta=matricula;
  if(guardarSeguro()){renderFurgonetas();renderHoy();alert("✅ Furgoneta añadida: "+modelo+" "+matricula)}
