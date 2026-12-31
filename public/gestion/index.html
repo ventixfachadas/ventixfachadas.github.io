@@ -64,6 +64,11 @@ label{font-size:13px;color:var(--mut)}
 #m-tools-toggle{position:absolute;right:8px;bottom:8px;z-index:6;background:rgba(7,21,44,.9);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
 #m-loupe{position:absolute;z-index:7;width:130px;height:130px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;display:none;background-repeat:no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.6)}
 #m-loupe::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid var(--red);border-radius:50%}
+.van-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--panel2);border:2px solid var(--gold);min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:44px;cursor:pointer}
+.van-foto img{width:100%;height:190px;object-fit:cover;display:block}
+.van-foto .cam{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:6px 10px}
+.van-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
+.factura-thumb{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;display:block}
 .m-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #0d2240;pointer-events:none}
 </style>
 </head>
@@ -84,6 +89,7 @@ label{font-size:13px;color:var(--mut)}
 <section id="s-hoy"></section>
 <section id="s-obras"></section>
 <section id="s-cuadrillas"></section>
+<section id="s-furgonetas"></section>
 <section id="s-medir"></section>
 <section id="s-presupuestos"></section>
 <section id="s-facturas"></section>
@@ -134,6 +140,25 @@ proveedores:[
 {n:"Würth",t:182.95,e:"Giro 02/01/2027"},
 {n:"BigMat Asurmendi",t:363.11,e:"Vence 20/01/2027"},
 {n:"Vítaly",t:88.65,e:"Venció 23/12/2026 por giro, comprobar cargo"}],
+furgonetas:[
+{id:"1698HZN",modelo:"Opel Vivaro",matricula:"1698HZN",conductor:"",foto:"",km:"",itv:"",prox:"",nota:"Aceite hecho el 21/12/2026 en Norauto.",mantenimientos:[
+ {fecha:"2026-12-21",taller:"Norauto Navarra Cordovilla",trabajo:"Revisión viaje 5W30 C3: aceite y filtro + filtro de combustible",km:"",importe:191,foto:""},
+ {fecha:"2026-10-20",taller:"Norauto Navarra Cordovilla",trabajo:"2 neumáticos 205/65R16 4Seasons + montaje/equilibrado + geometría",km:"",importe:363.98,foto:""},
+ {fecha:"2026-09-29",taller:"Norauto Navarra Cordovilla",trabajo:"Amortiguadores de portón, caja y bomba de agua, manguitos, líquido de frenos y anticongelante",km:"",importe:1166.50,foto:""},
+ {fecha:"2026-04-30",taller:"Norauto Navarra Cordovilla",trabajo:"Discos y pastillas delanteras, geometría y equilibrado",km:"",importe:418.30,foto:""}],repostajes:[]},
+{id:"0484HWV",modelo:"Opel Vivaro",matricula:"0484HWV",conductor:"",foto:"",km:"",itv:"",prox:"",nota:"",mantenimientos:[
+ {fecha:"2026-12-01",taller:"Norauto Navarra Cordovilla",trabajo:"Amortiguadores y copelas, rótulas/bieletas, 2 neumáticos 215/65R16 y bombillas",km:"",importe:1599.85,foto:""}],repostajes:[]},
+{id:"0535HKG",modelo:"Renault Trafic",matricula:"0535HKG",conductor:"",foto:"",km:306504,itv:"",prox:"",nota:"Km según factura de octubre de 2026.",mantenimientos:[
+ {fecha:"2026-10-19",taller:"Ecorueda Motors (Noáin)",trabajo:"Pinchazo (x4)",km:306504,importe:40.03,foto:""},
+ {fecha:"2025-05-06",taller:"Ecorueda Motors (Noáin)",trabajo:"Kit de embrague + aceite caja 75W80",km:306458,importe:1129.89,foto:""}],repostajes:[]},
+{id:"8287FHS",modelo:"Nissan Primastar",matricula:"8287FHS",conductor:"",foto:"",km:293216,itv:"",prox:"",nota:"ITV pasada en taller en abril de 2025; caducidad sin constar.",mantenimientos:[
+ {fecha:"2025-04-23",taller:"Ecorueda Motors (Noáin)",trabajo:"Turbo reconstruido, sensores, filtro combustible y pasar ITV",km:293216,importe:926.17,foto:""}],repostajes:[]},
+{id:"4370DWN",modelo:"Nissan Primastar",matricula:"4370DWN",conductor:"",foto:"",km:"",itv:"",prox:"",nota:"",mantenimientos:[
+ {fecha:"2026-12-19",taller:"Norauto Navarra Cordovilla",trabajo:"Cambio de líquido de frenos",km:"",importe:56,foto:""},
+ {fecha:"2026-12-15",taller:"Norauto Navarra Cordovilla",trabajo:"Alineación / geometría de dirección",km:"",importe:70,foto:""},
+ {fecha:"2025-04-11",taller:"Ecorueda Motors (Noáin)",trabajo:"Amortiguador delantero derecho + copela derecha",km:"",importe:358.22,foto:""}],repostajes:[]},
+{id:"8689NFB",modelo:"Nissan Primastar",matricula:"8689NFB",conductor:"",foto:"",km:"",itv:"",prox:"",nota:"Rotulada.",mantenimientos:[
+ {fecha:"2026-09-26",taller:"Norauto Navarra Cordovilla",trabajo:"Pastillas de freno delanteras + montaje, batería 70Ah y luz V16",km:"",importe:239.98,foto:""}],repostajes:[]}],
 parte:""
 };
 let db;
@@ -164,6 +189,11 @@ const FOTOS_DEFECTO={
  "Franklin Iglesias Moran":"./caras/franklin-iglesias-moran.jpg"};
 if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("Daniel Cozma");
 if(!db.fotos)db.fotos={};
+// Furgonetas: si el móvil guarda datos anteriores, se añaden las conocidas
+// sin pisar foto, conductor, km, mantenimientos ni repostajes ya guardados.
+if(!Array.isArray(db.furgonetas))db.furgonetas=[];
+SEED.furgonetas.forEach(v=>{if(!db.furgonetas.some(x=>x.matricula===v.matricula))db.furgonetas.push(structuredClone(v))});
+db.furgonetas.forEach(v=>{v.mantenimientos=v.mantenimientos||[];v.repostajes=v.repostajes||[];v.conductor=v.conductor||"";v.foto=v.foto||""});
 // Nombre normalizado (sin acentos ni mayúsculas) para que la foto por
 // defecto se ponga aunque el nombre guardado en el móvil difiera un poco.
 const normName=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
@@ -181,7 +211,7 @@ const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Euros / Facturas"],["ajustes","Instalar / Copia"]];
+const TABS=[["hoy","Hoy"],["obras","Obras"],["cuadrillas","Cuadrillas"],["furgonetas","Furgonetas"],["medir","Medir"],["presupuestos","Presupuestos"],["facturas","Euros / Facturas"],["ajustes","Instalar / Copia"]];
 $("nav").innerHTML=TABS.map(([k,t],i)=>`<button data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("");
 window.goTab=k=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===k));TABS.forEach(([t])=>$("s-"+t).classList.toggle("on",t===k));window.scrollTo(0,0)};
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)};
@@ -191,6 +221,7 @@ function renderHoy(){
  $("s-hoy").innerHTML=`<p class="mut">Versión 31/12 · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
  <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
  <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
+ <div class="card" onclick="goTab('furgonetas')" style="cursor:pointer"><div class="mut">Furgonetas</div><div class="big">${db.furgonetas.length}</div><div class="mut">Foto, conductor, mantenimiento, km y repostajes ›</div></div>
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
  ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
@@ -344,6 +375,139 @@ window.editarCaraGuardada=async i=>{
  try{const bmp=await cargarImagen(f);bmp._src=f;abrirEditorCara(quien,bmp)}
  catch(e){alert("No se ha podido abrir esa foto. Tócala para elegir otra.")}
 };
+
+// --- Furgonetas: foto, conductor, mantenimiento, km y repostajes ---
+const fmtFecha=f=>{if(!f)return"";const[a,m,d]=String(f).split("-");return d?`${d}/${m}/${a}`:f};
+const fmtKm=n=>n===""||n==null||isNaN(+n)?"—":(+n).toLocaleString("es-ES")+" km";
+async function fotoReducida(file,maxPx,calidad){
+ const bmp=await cargarImagen(file);
+ const esc=Math.min(1,maxPx/Math.max(bmp.width,bmp.height));
+ const cv=document.createElement("canvas");
+ cv.width=Math.max(1,Math.round(bmp.width*esc));cv.height=Math.max(1,Math.round(bmp.height*esc));
+ cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+ if(bmp.close)bmp.close();if(bmp._url)URL.revokeObjectURL(bmp._url);
+ return cv.toDataURL("image/jpeg",calidad);
+}
+function guardarSeguro(){
+ try{save();return true}catch(e){
+  alert("No cabe más en este móvil: borra alguna foto de factura antigua o haz la copia de seguridad en «Instalar / Copia».");
+  return false}
+}
+window.fotoFurgoneta=async(i,input)=>{
+ const file=input.files&&input.files[0];input.value="";if(!file)return;
+ try{db.furgonetas[i].foto=await fotoReducida(file,1000,0.82);
+  if(guardarSeguro()){renderFurgonetas();alert("✅ Foto guardada: "+db.furgonetas[i].modelo+" "+db.furgonetas[i].matricula)}
+ }catch(e){alert("No se ha podido cargar esa foto. Prueba con otra.")}
+};
+window.guardarFurgoneta=i=>{
+ const v=db.furgonetas[i];
+ v.conductor=$("van-cond-"+i).value;
+ v.km=$("van-km-"+i).value===""?"":+$("van-km-"+i).value;
+ v.itv=$("van-itv-"+i).value;v.prox=$("van-prox-"+i).value.trim();
+ if(guardarSeguro()){renderFurgonetas();alert("✅ Guardado: "+v.modelo+" "+v.matricula+(v.conductor?" · conductor "+v.conductor:""))}
+};
+window.addMantenimiento=async i=>{
+ const v=db.furgonetas[i];
+ const trabajo=$("man-trabajo-"+i).value.trim();
+ if(!trabajo)return alert("Escribe el trabajo realizado");
+ const entrada={fecha:$("man-fecha-"+i).value||new Date().toISOString().slice(0,10),
+  taller:$("man-taller-"+i).value.trim(),trabajo,
+  km:$("man-km-"+i).value===""?"":+$("man-km-"+i).value,
+  importe:+String($("man-importe-"+i).value).replace(",",".")||0,foto:""};
+ const file=$("man-foto-"+i).files[0];
+ if(file){try{entrada.foto=await fotoReducida(file,1200,0.8)}catch(e){alert("La foto de la factura no se ha podido cargar; se guarda sin foto.")}}
+ v.mantenimientos.unshift(entrada);
+ if(entrada.km!==""&&(+v.km||0)<entrada.km)v.km=entrada.km;
+ if(guardarSeguro()){renderFurgonetas();alert("✅ Mantenimiento añadido a "+v.matricula)}
+};
+window.addRepostaje=async i=>{
+ const v=db.furgonetas[i];
+ const importe=+String($("rep-importe-"+i).value).replace(",",".")||0;
+ const litros=+String($("rep-litros-"+i).value).replace(",",".")||0;
+ const km=$("rep-km-"+i).value===""?"":+$("rep-km-"+i).value;
+ if(!importe&&!litros)return alert("Pon el importe o los litros del repostaje");
+ const entrada={fecha:$("rep-fecha-"+i).value||new Date().toISOString().slice(0,10),importe,litros,km,foto:""};
+ const file=$("rep-foto-"+i).files[0];
+ if(file){try{entrada.foto=await fotoReducida(file,1200,0.8)}catch(e){alert("La foto del recibo no se ha podido cargar; se guarda sin foto.")}}
+ v.repostajes.unshift(entrada);
+ if(km!==""&&(+v.km||0)<km)v.km=km;
+ if(guardarSeguro()){renderFurgonetas();alert("✅ Repostaje añadido a "+v.matricula)}
+};
+window.borrarEntrada=(i,tipo,k)=>{
+ if(!confirm("¿Borrar esta entrada?"))return;
+ db.furgonetas[i][tipo].splice(k,1);save();renderFurgonetas();
+};
+window.addFurgoneta=()=>{
+ const modelo=$("nv-modelo").value.trim(),matricula=$("nv-matricula").value.trim().toUpperCase().replace(/\s+/g,"");
+ if(!modelo||!matricula)return alert("Pon el modelo y la matrícula");
+ if(db.furgonetas.some(v=>v.matricula===matricula))return alert("Esa matrícula ya está en la lista");
+ db.furgonetas.push({id:matricula,modelo,matricula,conductor:"",foto:"",km:"",itv:"",prox:"",nota:"",mantenimientos:[],repostajes:[]});
+ if(guardarSeguro()){renderFurgonetas();renderHoy();alert("✅ Furgoneta añadida: "+modelo+" "+matricula)}
+};
+function renderFurgonetas(){
+ const hoy=new Date().toISOString().slice(0,10);
+ const conductores=db.trabajadores.map(baseName);
+ $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2>
+ <p class="mut">Toca la foto de cada furgoneta para ponerla o cambiarla. Asigna el conductor de la cuadrilla y lleva el seguimiento: facturas de mantenimiento con su foto, km, ITV, próximo mantenimiento y repostajes.</p></div>
+ ${db.furgonetas.map((v,i)=>{
+  const gastoMan=v.mantenimientos.reduce((s,m)=>s+(+m.importe||0),0);
+  const gastoRep=v.repostajes.reduce((s,r)=>s+(+r.importe||0),0);
+  const litros=v.repostajes.reduce((s,r)=>s+(+r.litros||0),0);
+  const kms=[+v.km||0,...v.mantenimientos.map(m=>+m.km||0),...v.repostajes.map(r=>+r.km||0)];
+  const kmMax=Math.max(0,...kms);
+  const conKm=v.repostajes.filter(r=>r.km!==""&&+r.litros>0).sort((a,b)=>a.km-b.km);
+  let consumo="";
+  if(conKm.length>=2){const dist=conKm[conKm.length-1].km-conKm[0].km;
+   const lit=conKm.slice(1).reduce((s,r)=>s+(+r.litros||0),0);
+   if(dist>0&&lit>0)consumo=(lit/dist*100).toLocaleString("es-ES",{maximumFractionDigits:1})+" l/100 km"}
+  return `<div class="card">
+  <div class="van-foto" aria-label="Foto de ${esc(v.modelo)} ${esc(v.matricula)}">${v.foto?`<img src="${v.foto}" alt="${esc(v.modelo)} ${esc(v.matricula)}">`:"🚐"}<span class="cam">📷 ${v.foto?"Cambiar foto":"Añadir foto"}</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(v.matricula)}" onchange="fotoFurgoneta(${i},this)"></div>
+  <h2 style="margin-top:12px">${esc(v.modelo)} · <span class="gold">${esc(v.matricula)}</span></h2>
+  <p>${v.conductor?`Conductor: <b>${esc(v.conductor)}</b>`:`<span class="mut">Sin conductor asignado</span>`} · ${kmMax?fmtKm(kmMax):"km sin constar"}${v.itv?` · ITV hasta el ${fmtFecha(v.itv)}`:""}${v.prox?` · Próximo mantenimiento: ${esc(v.prox)}`:""}</p>
+  ${v.nota?`<p class="mut">${esc(v.nota)}</p>`:""}
+  <div class="row">
+   <div class="card"><div class="mut">Mantenimiento registrado</div><div class="big">${eur(gastoMan)}</div><div class="mut">${v.mantenimientos.length} facturas/entradas</div></div>
+   <div class="card"><div class="mut">Repostajes</div><div class="big">${eur(gastoRep)}</div><div class="mut">${litros?litros.toLocaleString("es-ES",{maximumFractionDigits:2})+" litros":"sin litros"}${consumo?" · "+consumo:""}</div></div>
+  </div>
+  <label>Conductor asignado</label>
+  <select id="van-cond-${i}"><option value="">Sin asignar</option>${conductores.map(c=>`<option ${c===v.conductor?"selected":""}>${esc(c)}</option>`).join("")}</select>
+  <label>Km actuales</label><input id="van-km-${i}" type="number" step="1" inputmode="numeric" value="${v.km===""?"":esc(v.km)}" placeholder="Ej.: 293216">
+  <label>ITV válida hasta</label><input id="van-itv-${i}" type="date" value="${esc(v.itv||"")}">
+  <label>Próximo mantenimiento (fecha o km)</label><input id="van-prox-${i}" value="${esc(v.prox||"")}" placeholder="Ej.: aceite a los 310.000 km">
+  <button class="btn" onclick="guardarFurgoneta(${i})">Guardar conductor, km e ITV</button>
+
+  <h3 style="margin-top:18px">🔧 Mantenimiento y facturas</h3>
+  ${v.mantenimientos.length?`<table>${v.mantenimientos.map((m,k)=>`<tr>
+    <td style="width:84px">${m.foto?`<img class="factura-thumb" src="${m.foto}" alt="Factura" onclick="window.open(this.src)">`:`<span class="mut">Sin foto</span>`}</td>
+    <td><b>${esc(m.trabajo)}</b><br><span class="mut">${fmtFecha(m.fecha)}${m.taller?" · "+esc(m.taller):""}${m.km!==""?" · "+fmtKm(m.km):""}</span></td>
+    <td>${m.importe?eur(+m.importe):"—"}<br><button class="btn sec" onclick="borrarEntrada(${i},'mantenimientos',${k})">Borrar</button></td></tr>`).join("")}</table>`
+   :`<p class="mut">Todavía sin mantenimientos registrados.</p>`}
+  <label>Fecha</label><input id="man-fecha-${i}" type="date" value="${hoy}">
+  <label>Taller</label><input id="man-taller-${i}" placeholder="Ej.: Norauto, TDR…">
+  <label>Trabajo realizado</label><input id="man-trabajo-${i}" placeholder="Ej.: cambio de aceite y filtro">
+  <label>Km</label><input id="man-km-${i}" type="number" step="1" inputmode="numeric">
+  <label>Importe factura (€)</label><input id="man-importe-${i}" type="number" step="0.01" inputmode="decimal">
+  <label>Foto de la factura</label><input id="man-foto-${i}" type="file" accept="image/*">
+  <button class="btn" onclick="addMantenimiento(${i})">Añadir factura / mantenimiento</button>
+
+  <h3 style="margin-top:18px">⛽ Repostajes</h3>
+  ${v.repostajes.length?`<table>${v.repostajes.map((r,k)=>`<tr>
+    <td style="width:84px">${r.foto?`<img class="factura-thumb" src="${r.foto}" alt="Recibo" onclick="window.open(this.src)">`:`<span class="mut">Sin foto</span>`}</td>
+    <td><b>${fmtFecha(r.fecha)}</b><br><span class="mut">${r.litros?(+r.litros).toLocaleString("es-ES",{maximumFractionDigits:2})+" litros":""}${r.km!==""?" · "+fmtKm(r.km):""}${r.importe&&r.litros?" · "+eur(r.importe/r.litros)+"/l":""}</span></td>
+    <td>${r.importe?eur(+r.importe):"—"}<br><button class="btn sec" onclick="borrarEntrada(${i},'repostajes',${k})">Borrar</button></td></tr>`).join("")}</table>`
+   :`<p class="mut">Todavía sin repostajes registrados.</p>`}
+  <label>Fecha</label><input id="rep-fecha-${i}" type="date" value="${hoy}">
+  <label>Importe (€)</label><input id="rep-importe-${i}" type="number" step="0.01" inputmode="decimal">
+  <label>Litros</label><input id="rep-litros-${i}" type="number" step="0.01" inputmode="decimal">
+  <label>Km</label><input id="rep-km-${i}" type="number" step="1" inputmode="numeric">
+  <label>Foto del recibo</label><input id="rep-foto-${i}" type="file" accept="image/*">
+  <button class="btn" onclick="addRepostaje(${i})">Añadir repostaje</button>
+  </div>`}).join("")}
+ <div class="card"><h2>Añadir furgoneta</h2>
+ <label>Modelo</label><input id="nv-modelo" placeholder="Ej.: Opel Vivaro">
+ <label>Matrícula</label><input id="nv-matricula" placeholder="Ej.: 1234ABC" style="text-transform:uppercase">
+ <button class="btn" onclick="addFurgoneta()">Añadir furgoneta</button></div>`;
+}
 const MATERIALES=["Composite de aluminio","Cerámica Buchtal","Fenólico","Chapa","Corcho","Otro"];
 const TIPOS_LINEA=["Recercado de ventana","Alero","Vierteaguas","Albardilla","Remate","Otro"];
 const COLORES={"Composite de aluminio":"#d9b545","Cerámica Buchtal":"#e07a4f","Fenólico":"#7fb069","Chapa":"#6fb3d9","Corcho":"#c98f4e","Otro":"#b8a7e8","General":"#ff8a7a"};
@@ -771,7 +935,7 @@ async function entrarConCodigo(){
 }
 $("lockPinBtn").onclick=entrarConCodigo;
 $("lockPin").addEventListener("keydown",e=>{if(e.key==="Enter")entrarConCodigo()});
-function renderAll(){renderHoy();renderObras();renderCuadrillas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
+function renderAll(){renderHoy();renderObras();renderCuadrillas();renderFurgonetas();renderMedir();renderPresupuestos();renderFacturas();renderAjustes()}
 // Al abrir: si la protección está activada, primero huella o código y
 // los datos (euros incluidos) no se pintan hasta entrar.
 if(proteccionActiva())$("lock").classList.add("on");
