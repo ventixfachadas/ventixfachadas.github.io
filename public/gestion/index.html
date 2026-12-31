@@ -136,19 +136,17 @@ obras:[
 {n:"Plaza Estella",c:"Cubiertas",z:"Pamplona",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
 {n:"Olaz",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:37,nota:"Calle de Olatz 9-15. Cerámica terracota, piezas fisuradas documentadas."}],
 trabajadores:["Vitali","Mijail Jechiu","Gheorghe Ganciari (Jora)","Ion Ceban (Nelu) — vacaciones hasta el 04/01/2027","Alexandru Chiriac (Sașa)","Sergio Serbinov (Serioja)","Ruslan Rubaniak","Víctor Tofan","Eduard Golub","Iurie Ivahnenco (Iura)","Vasile Platon (Vasea)","Ion Dranga","Ion Apostol","Marín Razovan","Vladic Mamaev","Nazar Schab","Iván Voitctiv","Pavel Gîsca","Ion Melega","Franklin Iglesias Moran","Dimitrie Rosca — reconocimiento 04/01/2027 09:00","Daniel Cozma"],
-hoy:{fecha:"Martes 29/12/2026 — parte confirmado",lineas:[
-["Alfonso el Batallador (Jacar)","Vasile Platon, Ion Apostol, Ion Dranga, Marín Razovan"],
-["Caparroso / Rada","Sergio Serbinov, Vladic Mamaev"],
-["Nagusia 21 (Kursal)","Mijail Jechiu, Gheorghe Ganciari, Pavel Gîsca, Alexandru Chiriac"],
-["Alza 20 Torre (Mavertane, corcho)","Iurie Ivahnenco, Ruslan Rubaniak"],
-["Felipe IV (Seom)","Eduard Golub, Víctor Tofan, Ion Melega, Nazar Schab, Iván Voitctiv"]]},
+hoy:{fecha:"Jueves 31/12/2026 — todos en casa descansando",lineas:[
+["Sin obra","Todos en casa descansando (Ion Ceban de vacaciones hasta el 04/01/2027)"]]},
 cuadrante:[
 ["23/12/2026","15,5 jornadas en 6 obras"],
 ["24/12/2026","17 personas: Burlada 5, Sancho el Fuerte 12. Falta trabajo realizado y m²"],
 ["25/12/2026","Festivo"],
 ["26/12/2026","13 personas en 3 obras"],
 ["28/12/2026","11 personas en 5 obras. Felipe IV sin trabajar por lluvia"],
-["29/12/2026","17 personas en 5 obras, parte confirmado"]],
+["29/12/2026","17 personas en 5 obras, parte confirmado"],
+["30/12/2026","14 personas en 3 obras"],
+["31/12/2026","Todos en casa descansando, sin obra"]],
 presupuestos:[
 {n:"ACR Tudela — suministro y montaje",t:334863.82,e:"Sin enviar. Límite 18/01/2027"},
 {n:"ACR Tudela — solo mano de obra",t:88252.50,e:"Sin enviar. Límite 18/01/2027"},
@@ -267,6 +265,15 @@ const fotoDe=t=>{const b=baseName(t);const f=db.fotos[b]||db.fotos[t]||Object.en
 if(!db.horasAlfonsoDic2026){const oa=db.obras.find(o=>normName(o.n)==="alfonso el batallador");
  if(oa&&!(oa.horas&&oa.horas.length))oa.horas=structuredClone(HORAS_ALFONSO_DIC2026);
  db.horasAlfonsoDic2026=true}
+// Parte del jueves 31/12/2026 dictado por Vitali: todos en casa
+// descansando, sin obra. Se aplica una sola vez a los datos ya guardados
+// en el móvil, sin tocar el parte escrito a mano ni otros cambios suyos.
+if(!db.parte31Dic2026){db.hoy=structuredClone(SEED.hoy);
+ if(!Array.isArray(db.cuadrante))db.cuadrante=[];
+ [["30/12/2026","14 personas en 3 obras"],
+  ["31/12/2026","Todos en casa descansando, sin obra"]].forEach(([f,t])=>{
+  const e=db.cuadrante.find(c=>c[0]===f);if(e)e[1]=t;else db.cuadrante.push([f,t])});
+ db.parte31Dic2026=true}
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 db.trabajadores.forEach(t=>{const b=baseName(t),d=fotoDefectoDe(t);if(d&&!db.fotos[b])db.fotos[b]=d});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
