@@ -151,12 +151,20 @@ const FOTOS_DEFECTO={
  "Franklin Iglesias Moran":"./caras/franklin-iglesias-moran.jpg"};
 if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("Daniel Cozma");
 if(!db.fotos)db.fotos={};
+// Nombre normalizado (sin acentos ni mayúsculas) para que la foto por
+// defecto se ponga aunque el nombre guardado en el móvil difiera un poco.
+const normName=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const ALIAS_FOTO={"franklyn iglesias moran":"Franklin Iglesias Moran","franklin iglesias":"Franklin Iglesias Moran","franklyn iglesias":"Franklin Iglesias Moran","franklin":"Franklin Iglesias Moran","franklyn":"Franklin Iglesias Moran"};
+const fotoDefectoDe=t=>{const b=baseName(t);return FOTOS_DEFECTO[b]||FOTOS_DEFECTO[ALIAS_FOTO[normName(b)]||""]||Object.entries(FOTOS_DEFECTO).find(([n])=>normName(n)===normName(b))?.[1]||""};
+const fotoDe=t=>{const b=baseName(t);const f=db.fotos[b]||db.fotos[t]||Object.entries(db.fotos).find(([n,v])=>v&&normName(n)===normName(b))?.[1]||"";
+ return (f&&!/^\.?\/?caras\//.test(f))?f:(fotoDefectoDe(t)||f)};
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
+db.trabajadores.forEach(t=>{const b=baseName(t),d=fotoDefectoDe(t);if(d&&!db.fotos[b])db.fotos[b]=d});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
  // Cuadrilla preparada en la principal (nombres y fotos) para que la
  // aplicación de jefes de grupo solo la muestre, sin editarla.
  try{localStorage.setItem("ventix-cuadrilla",JSON.stringify({actualizado:Date.now(),
-  trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:(db.fotos||{})[baseName(t)]||""}))}))}catch(e){}};
+  trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:fotoDe(t)}))}))}catch(e){}};
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -198,9 +206,9 @@ window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el no
 function renderCuadrillas(){
  $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2>
  <p class="mut">Aquí se edita todo: toca la foto redonda para poner o cambiar la cara de cada trabajador; al elegirla podrás acercarla con dos dedos o con la barra hasta que se vea solo la cara en el redondo. Toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
- <table>${db.trabajadores.map((t,i)=>{const f=(db.fotos||{})[baseName(t)];
+ <table>${db.trabajadores.map((t,i)=>{const f=fotoDe(t);
   const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
-  return `<tr><td style="width:100px;text-align:center"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div>${f?`<button class="editar-cara" onclick="editarCaraGuardada(${i})">✂️ Acercar cara</button>`:""}</td>
+  return `<tr><td style="width:100px;text-align:center"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}" onerror="this.onerror=null;const d='${fotoDefectoDe(t)}';if(d&&!this.src.endsWith(d.replace('./','')))this.src=d;else this.remove()">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div>${f?`<button class="editar-cara" onclick="editarCaraGuardada(${i})">✂️ Acercar cara</button>`:""}</td>
  <td><input id="trab-${i}" value="${esc(t)}" aria-label="Nombre del trabajador" style="width:100%;box-sizing:border-box">
  <button class="btn" onclick="renameTrab(${i})">Guardar nombre</button></td></tr>`}).join("")}</table></div>
  <div class="card"><h2>Jefes de grupo</h2><table>
@@ -318,7 +326,7 @@ window.fotoTrab=async(i,input)=>{
 };
 window.editarCaraGuardada=async i=>{
  const quien=baseName(db.trabajadores[i]);
- const f=(db.fotos||{})[quien];if(!f)return;
+ const f=fotoDe(db.trabajadores[i]);if(!f)return;
  try{const bmp=await cargarImagen(f);bmp._src=f;abrirEditorCara(quien,bmp)}
  catch(e){alert("No se ha podido abrir esa foto. Tócala para elegir otra.")}
 };
