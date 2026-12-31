@@ -98,9 +98,24 @@ label{font-size:13px;color:var(--mut)}
 <script>
 "use strict";
 const eur=n=>n.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const HORAS_ALFONSO_DIC2026=[
+{fecha:"07/12/2026",concepto:"Zona 2 — Ventana, estructura CAB",personas:2,horasPersona:2},
+{fecha:"09/12/2026",concepto:"Zonas 3 a 8 — Estructura CAB",personas:2,horasPersona:3},
+{fecha:"10/12/2026",concepto:"Arreglar estructura CAB",personas:2,horasPersona:2},
+{fecha:"11/12/2026",concepto:"Estructura CAB",personas:2,horasPersona:1},
+{fecha:"12/12/2026",concepto:"Zona 8 — Ventana CAB",personas:2,horasPersona:0.5},
+{fecha:"12/12/2026",concepto:"Zona 1 — Picar ventanas",personas:2,horasPersona:3},
+{fecha:"14/12/2026",concepto:"Doble estructura",personas:2,horasPersona:3},
+{fecha:"15/12/2026",concepto:"Arreglar estructura",personas:2,horasPersona:2},
+{fecha:"28/12/2026",concepto:"Cortar piedra",personas:2,horasPersona:0.5},
+{fecha:"29/12/2026",concepto:"Composite",personas:2,horasPersona:9},
+{fecha:"29/12/2026",concepto:"Cortar piedra",personas:2,horasPersona:1},
+{fecha:"30/12/2026",concepto:"Composite",personas:2,horasPersona:9},
+{fecha:"30/12/2026",concepto:"Doble estructura — Cortar piedra",personas:2,horasPersona:3},
+{fecha:"Diciembre 2026",concepto:"Reparto de material",personas:2,horasPersona:15}];
 const SEED={
 obras:[
-{n:"Alfonso el Batallador",c:"Jacar",z:"Pamplona y alrededores",j:"Vasile Platon",ini:"2025-12-31",fotos:0,nota:"5 facturas emitidas, total 47.652,70 €. 2 planos DWG de Jacar."},
+{n:"Alfonso el Batallador",c:"Jacar",z:"Pamplona y alrededores",j:"Vasile Platon",ini:"2025-12-31",fotos:0,nota:"5 facturas emitidas, total 47.652,70 €. 2 planos DWG de Jacar.",horas:HORAS_ALFONSO_DIC2026},
 {n:"Caparroso / Rada",c:"Cubiertas",z:"Pamplona y alrededores",j:"",ini:"",fotos:25,nota:"Composite. Facturas 1325 (Rada) y 1326 (Caparroso), noviembre 2026."},
 {n:"Nagusia 21",c:"Kursal",z:"San Sebastián",j:"Mijail Jechiu",ini:"2026-11-30",fotos:2,nota:"Factura 1320 con retención del 5 %. Contrato C260400: 22.582,32 € sin IVA."},
 {n:"Alza 14",c:"Mavertane",z:"San Sebastián",j:"",ini:"",fotos:0,nota:"Sin facturas localizadas."},
@@ -201,6 +216,12 @@ const ALIAS_FOTO={"franklyn iglesias moran":"Franklin Iglesias Moran","franklin 
 const fotoDefectoDe=t=>{const b=baseName(t);return FOTOS_DEFECTO[b]||FOTOS_DEFECTO[ALIAS_FOTO[normName(b)]||""]||Object.entries(FOTOS_DEFECTO).find(([n])=>normName(n)===normName(b))?.[1]||""};
 const fotoDe=t=>{const b=baseName(t);const f=db.fotos[b]||db.fotos[t]||Object.entries(db.fotos).find(([n,v])=>v&&normName(n)===normName(b))?.[1]||"";
  return (f&&!/^\.?\/?caras\//.test(f))?f:(fotoDefectoDe(t)||f)};
+// Horas de diciembre de 2026 en Alfonso el Batallador (Jacar), del Excel
+// de Vitali: 108 H en total, incluido el reparto de material. Se cargan
+// una sola vez en los datos ya guardados en el móvil, sin pisar cambios.
+if(!db.horasAlfonsoDic2026){const oa=db.obras.find(o=>normName(o.n)==="alfonso el batallador");
+ if(oa&&!(oa.horas&&oa.horas.length))oa.horas=structuredClone(HORAS_ALFONSO_DIC2026);
+ db.horasAlfonsoDic2026=true}
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 db.trabajadores.forEach(t=>{const b=baseName(t),d=fotoDefectoDe(t);if(d&&!db.fotos[b])db.fotos[b]=d});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
@@ -233,19 +254,46 @@ function renderHoy(){
  <div class="card"><h2>Avisos</h2><p>· Reconocimiento de Dimitrie Rosca: lunes 04/01/2027, 09:00, Calle Monasterio de Alloz 2, Pamplona.</p>
  <p>· Oferta ACR Tudela: límite 18/01/2027, sin enviar.</p><p>· Avenida Zarautz 111 (Kursaal): inicio 11/01/2027, planos sin localizar.</p></div>`;
 }
+const fmtH=n=>Number(n||0).toLocaleString("es-ES",{maximumFractionDigits:2})+" H";
+const totalHorasObra=o=>(o.horas||[]).reduce((a,h)=>a+(Number(h.personas)||0)*(Number(h.horasPersona)||0),0);
 function renderObras(){
  $("s-obras").innerHTML=`<div class="grid">${db.obras.map((o,i)=>`<div class="card" onclick="verObra(${i})"><h3>${esc(o.n)}</h3>
- <span class="tag">${esc(o.c)}</span><span class="tag">${esc(o.z)}</span>${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:""}
+ <span class="tag">${esc(o.c)}</span><span class="tag">${esc(o.z)}</span>${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:""}${o.horas&&o.horas.length?`<span class="tag">⏱ Horas diciembre 2026: ${fmtH(totalHorasObra(o))}</span>`:""}
  <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p><p>${esc(o.nota)}</p></div>`).join("")}</div>
  <div class="card" style="margin-top:12px"><h2>Añadir obra</h2>
  <label>Obra</label><input id="no-n"><label>Cliente</label><input id="no-c"><label>Zona</label><input id="no-z">
  <button class="btn" onclick="addObra()">Añadir obra</button></div><div id="obra-detalle"></div>`;
 }
-window.verObra=i=>{const o=db.obras[i];$("obra-detalle").innerHTML=`<div class="card"><h2>${esc(o.n)}</h2>
+window.verObra=i=>{const o=db.obras[i];o.horas=o.horas||[];
+ $("obra-detalle").innerHTML=`<div class="card"><h2>${esc(o.n)}</h2>
  <p>Cliente: <b>${esc(o.c)}</b> · Zona: ${esc(o.z)}${o.j?" · Jefe de grupo: "+esc(o.j):""}</p><p>${esc(o.nota)}</p>
+ <h3>⏱ Horas trabajadas — diciembre de 2026</h3>
+ <div class="big">${fmtH(totalHorasObra(o))}</div>
+ ${o.horas.length?`<table><tr><th>Fecha</th><th>Trabajo / zona</th><th>Personas</th><th>Horas por persona</th><th>Total horas</th><th></th></tr>
+ ${o.horas.map((h,k)=>`<tr><td><b>${esc(h.fecha)}</b></td><td>${esc(h.concepto)}</td><td>${esc(h.personas)}</td><td>${fmtH(h.horasPersona)}</td><td><b>${fmtH((Number(h.personas)||0)*(Number(h.horasPersona)||0))}</b></td>
+ <td><button class="btn" onclick="delHoraObra(${i},${k})" aria-label="Quitar esta línea de horas">✕</button></td></tr>`).join("")}
+ <tr><td colspan="4"><b>Total horas — diciembre de 2026</b></td><td><b>${fmtH(totalHorasObra(o))}</b></td><td></td></tr></table>`
+ :`<p class="mut">Sin horas registradas todavía.</p>`}
+ <h3>Añadir horas</h3>
+ <label>Fecha</label><input id="hh-fecha-${i}" type="date">
+ <label>Trabajo / zona</label><input id="hh-concepto-${i}" placeholder="Ej.: Composite">
+ <label>Personas</label><input id="hh-personas-${i}" type="number" min="1" step="1" value="2">
+ <label>Horas por persona</label><input id="hh-horas-${i}" type="number" min="0" step="0.5">
+ <button class="btn" onclick="addHoraObra(${i})">Añadir horas</button>
  <label>Notas de la obra (se guardan en este dispositivo)</label><textarea id="on-${i}" rows="3">${esc(o.nota)}</textarea>
- <button class="btn" onclick="db.obras[${i}].nota=document.getElementById('on-${i}').value;save();renderObras();alert('Guardado')">Guardar notas</button></div>`;
+ <button class="btn" onclick="db.obras[${i}].nota=document.getElementById('on-${i}').value;save();renderObras();verObra(${i});alert('Guardado')">Guardar notas</button></div>`;
  $("obra-detalle").scrollIntoView({behavior:"smooth"})};
+window.addHoraObra=i=>{const o=db.obras[i];o.horas=o.horas||[];
+ const concepto=$("hh-concepto-"+i).value.trim();
+ const personas=Number($("hh-personas-"+i).value),horasPersona=Number($("hh-horas-"+i).value);
+ if(!concepto||!(personas>0)||!(horasPersona>0))return alert("Pon trabajo, personas y horas por persona");
+ const f=$("hh-fecha-"+i).value;
+ const fecha=f?f.split("-").reverse().join("/"):"Sin fecha";
+ o.horas.push({fecha,concepto,personas,horasPersona});save();renderObras();verObra(i);
+ alert("✅ Horas añadidas: "+concepto+" · "+fmtH(personas*horasPersona))};
+window.delHoraObra=(i,k)=>{const o=db.obras[i];if(!o.horas||!o.horas[k])return;
+ if(!confirm("¿Quitar esta línea de horas?"))return;
+ o.horas.splice(k,1);save();renderObras();verObra(i)};
 window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 function renderCuadrillas(){
