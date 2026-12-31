@@ -351,7 +351,7 @@ $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)}
 $("s-hoy").classList.add("on");
 
 function renderHoy(){setTimeout(actualizarContadorPartes,0);
- $("s-hoy").innerHTML=`<p class="mut">Versión 1.5 · 7 fotos de furgonetas dentro de la aplicación · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
+ $("s-hoy").innerHTML=`<p class="mut">Versión 1.6 · 7 fotos de furgonetas dentro de la aplicación · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
  <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
  <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
  <div class="card" onclick="goTab('furgonetas')" style="cursor:pointer"><div class="mut">Furgonetas</div><div class="big">${db.furgonetas.length}</div><div class="mut">Foto, conductor, mantenimiento, km y repostajes ›</div></div>
@@ -672,7 +672,7 @@ window.toggleFurgoneta=(i,el)=>{
 function renderFurgonetas(){
  const hoy=new Date().toISOString().slice(0,10);
  const conductores=db.trabajadores.map(baseName);
- $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2><p class="mut"><b>Versión 1.5</b> · las 7 fotos van dentro de la aplicación y cargan sin conexión.</p>
+ $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2><p class="mut"><b>Versión 1.6</b> · las 7 fotos van dentro de la aplicación y cargan sin conexión.</p>
  <p class="mut">Toca una furgoneta y debajo de la foto aparece toda su información: conductor, km, ITV, próximo mantenimiento, facturas de mantenimiento con su foto, repostajes, totales y consumo. Para poner o cambiar la foto, toca el botón 📷 de la esquina.</p></div>
  ${db.furgonetas.map((v,i)=>{
   const gastoMan=v.mantenimientos.reduce((s,m)=>s+(+m.importe||0),0);
