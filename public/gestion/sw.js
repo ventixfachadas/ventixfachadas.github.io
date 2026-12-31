@@ -1,4 +1,4 @@
-const CACHE = "ventix-gestion-v26";
+const CACHE = "ventix-gestion-v27";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./caras/mijail-jechiu.jpg", "./caras/gheorghe-ganciari.jpg", "./caras/ion-ceban.jpg", "./caras/ruslan-rubaniak.jpg", "./caras/victor-tofan.jpg", "./caras/eduard-golub.jpg", "./caras/iurie-ivahnenco.jpg", "./caras/vasile-platon.jpg", "./caras/ion-dranga.jpg", "./caras/ion-apostol.jpg", "./caras/nazar-schab.jpg", "./caras/alexandru-chiriac.jpg", "./caras/daniel-cozma.jpg", "./caras/dimitrie-rosca.jpg", "./caras/sergio-serbinov.jpg", "./caras/ion-melega.jpg", "./caras/vladic-mamaev.jpg", "./caras/pavel-gisca.jpg", "./caras/ivan-voitctiv.jpg", "./caras/marin-razovan.jpg", "./caras/franklin-iglesias-moran.jpg", "./furgonetas/iveco-1510-bkm.jpg", "./furgonetas/nissan-primastar-8689nfb.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

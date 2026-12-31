@@ -66,8 +66,15 @@ label{font-size:13px;color:var(--mut)}
 #m-loupe::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid var(--red);border-radius:50%}
 .van-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--panel2);border:2px solid var(--gold);min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:44px;cursor:pointer}
 .van-foto img{width:100%;height:190px;object-fit:cover;display:block}
-.van-foto .cam{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:6px 10px}
-.van-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
+.van-foto .cam{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:6px 10px;cursor:pointer;overflow:hidden}
+.van-foto .cam input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
+.van-toggle{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;margin:10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.van-toggle .flecha{color:var(--gold);font-size:20px}
+.van-detalle{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.van-detalle.on{display:block}
+.van-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}
+.van-datos .card{margin:0;padding:12px}
+.van-datos .valor{font-size:18px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
 .factura-thumb{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;display:block}
 .m-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #0d2240;pointer-events:none}
 </style>
@@ -500,13 +507,23 @@ window.addFurgoneta=()=>{
  if(!modelo||!matricula)return alert("Pon el modelo y la matrícula");
  if(db.furgonetas.some(v=>v.matricula===matricula))return alert("Esa matrícula ya está en la lista");
  db.furgonetas.push({id:matricula,modelo,matricula,conductor:"",foto:"",km:"",itv:"",prox:"",nota:"",mantenimientos:[],repostajes:[]});
+ vanAbierta=matricula;
  if(guardarSeguro()){renderFurgonetas();renderHoy();alert("✅ Furgoneta añadida: "+modelo+" "+matricula)}
+};
+// Ficha recogida: al clicar la furgoneta se despliega toda su información debajo de la foto
+let vanAbierta=null;
+window.toggleFurgoneta=(i,el)=>{
+ const matricula=db.furgonetas[i].matricula;
+ vanAbierta=vanAbierta===matricula?null:matricula;
+ renderFurgonetas();
+ if(vanAbierta&&el){const card=document.getElementById("van-card-"+i);
+  if(card)card.scrollIntoView({block:"start",behavior:"smooth"})}
 };
 function renderFurgonetas(){
  const hoy=new Date().toISOString().slice(0,10);
  const conductores=db.trabajadores.map(baseName);
  $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2>
- <p class="mut">Toca la foto de cada furgoneta para ponerla o cambiarla. Asigna el conductor de la cuadrilla y lleva el seguimiento: facturas de mantenimiento con su foto, km, ITV, próximo mantenimiento y repostajes.</p></div>
+ <p class="mut">Toca una furgoneta y debajo de la foto aparece toda su información: conductor, km, ITV, próximo mantenimiento, facturas de mantenimiento con su foto, repostajes, totales y consumo. Para poner o cambiar la foto, toca el botón 📷 de la esquina.</p></div>
  ${db.furgonetas.map((v,i)=>{
   const gastoMan=v.mantenimientos.reduce((s,m)=>s+(+m.importe||0),0);
   const gastoRep=v.repostajes.reduce((s,r)=>s+(+r.importe||0),0);
@@ -518,14 +535,24 @@ function renderFurgonetas(){
   if(conKm.length>=2){const dist=conKm[conKm.length-1].km-conKm[0].km;
    const lit=conKm.slice(1).reduce((s,r)=>s+(+r.litros||0),0);
    if(dist>0&&lit>0)consumo=(lit/dist*100).toLocaleString("es-ES",{maximumFractionDigits:1})+" l/100 km"}
-  return `<div class="card">
-  <div class="van-foto" aria-label="Foto de ${esc(v.modelo)} ${esc(v.matricula)}">${v.foto?`<img src="${v.foto}" alt="${esc(v.modelo)} ${esc(v.matricula)}">`:"🚐"}<span class="cam">📷 ${v.foto?"Cambiar foto":"Añadir foto"}</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(v.matricula)}" onchange="fotoFurgoneta(${i},this)"></div>
+  const abierta=vanAbierta===v.matricula;
+  return `<div class="card" id="van-card-${i}">
+  <div class="van-foto" onclick="toggleFurgoneta(${i},this)" title="Toca para ver toda la información" aria-label="Foto de ${esc(v.modelo)} ${esc(v.matricula)}: toca para ver toda la información">${v.foto?`<img src="${v.foto}" alt="${esc(v.modelo)} ${esc(v.matricula)}">`:"🚐"}<label class="cam" onclick="event.stopPropagation()">📷 ${v.foto?"Cambiar foto":"Añadir foto"}<input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(v.matricula)}" onchange="fotoFurgoneta(${i},this)"></label></div>
   <h2 style="margin-top:12px">${esc(v.modelo)} · <span class="gold">${esc(v.matricula)}</span></h2>
   <p>${v.conductor?`Conductor: <b>${esc(v.conductor)}</b>`:`<span class="mut">Sin conductor asignado</span>`} · ${kmMax?fmtKm(kmMax):"km sin constar"}${v.itv?` · ITV hasta el ${fmtFecha(v.itv)}`:""}${v.prox?` · Próximo mantenimiento: ${esc(v.prox)}`:""}</p>
+  <button class="van-toggle" aria-expanded="${abierta}" aria-controls="van-detalle-${i}" onclick="toggleFurgoneta(${i},this)"><span>${abierta?"Ocultar información":"Ver toda la información"}</span><span class="flecha">${abierta?"▴":"▾"}</span></button>
+  <div class="van-detalle${abierta?" on":""}" id="van-detalle-${i}">
   ${v.nota?`<p class="mut">${esc(v.nota)}</p>`:""}
+  <div class="van-datos">
+   <div class="card"><div class="mut">👤 Conductor</div><div class="valor">${v.conductor?esc(v.conductor):"Sin asignar"}</div></div>
+   <div class="card"><div class="mut">🛣️ Km</div><div class="valor">${kmMax?fmtKm(kmMax):"Sin constar"}</div></div>
+   <div class="card"><div class="mut">✅ ITV válida hasta</div><div class="valor">${v.itv?fmtFecha(v.itv):"Sin constar"}</div></div>
+   <div class="card"><div class="mut">🔧 Próximo mantenimiento</div><div class="valor">${v.prox?esc(v.prox):"Sin constar"}</div></div>
+  </div>
   <div class="row">
    <div class="card"><div class="mut">Mantenimiento registrado</div><div class="big">${eur(gastoMan)}</div><div class="mut">${v.mantenimientos.length} facturas/entradas</div></div>
-   <div class="card"><div class="mut">Repostajes</div><div class="big">${eur(gastoRep)}</div><div class="mut">${litros?litros.toLocaleString("es-ES",{maximumFractionDigits:2})+" litros":"sin litros"}${consumo?" · "+consumo:""}</div></div>
+   <div class="card"><div class="mut">Repostajes</div><div class="big">${eur(gastoRep)}</div><div class="mut">${litros?litros.toLocaleString("es-ES",{maximumFractionDigits:2})+" litros":"sin litros"}</div></div>
+   <div class="card"><div class="mut">Consumo</div><div class="big">${consumo||"—"}</div><div class="mut">${consumo?"según los repostajes registrados":"faltan repostajes con km y litros"}</div></div>
   </div>
   <label>Conductor asignado</label>
   <select id="van-cond-${i}"><option value="">Sin asignar</option>${conductores.map(c=>`<option ${c===v.conductor?"selected":""}>${esc(c)}</option>`).join("")}</select>
@@ -560,6 +587,7 @@ function renderFurgonetas(){
   <label>Km</label><input id="rep-km-${i}" type="number" step="1" inputmode="numeric">
   <label>Foto del recibo</label><input id="rep-foto-${i}" type="file" accept="image/*">
   <button class="btn" onclick="addRepostaje(${i})">Añadir repostaje</button>
+  </div>
   </div>`}).join("")}
  <div class="card"><h2>Añadir furgoneta</h2>
  <label>Modelo</label><input id="nv-modelo" placeholder="Ej.: Opel Vivaro">
