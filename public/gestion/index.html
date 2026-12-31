@@ -350,6 +350,12 @@ function renderHoy(){setTimeout(actualizarContadorPartes,0);
  <div class="card" onclick="goTab('partes')" style="cursor:pointer"><div class="mut">Partes de los jefes de grupo</div><div class="big" id="hoyPartes">…</div><div class="mut">Guardados por día y obra, con fotos, planos, incidencias y repostajes ›</div></div>
  <div class="card"><div class="mut">Metros reales sin duplicar</div><div class="big">20.910,87 m²</div><div class="mut">15.274,58 ml de recercados/remates</div></div></div>
  <div id="entradasJefes">${entradasJefesHTML()}</div>
+ <div class="card"><h2>✍️ Registrar entrada de un jefe</h2>
+ <p class="mut">Cuando un jefe te avise por WhatsApp de que ha entrado, regístralo aquí y quedará en la lista de arriba con su hora.</p>
+ <label>Jefe de grupo</label><select id="entrada-jefe">${[...new Set(db.obras.map(o=>o.j).filter(Boolean))].map(n=>`<option>${esc(n)}</option>`).join("")}</select>
+ <label>Fecha y hora de entrada</label><input type="datetime-local" id="entrada-hora">
+ <button class="btn" onclick="registrarEntradaManual()">Registrar entrada</button>
+ <p class="mut" id="entrada-msg"></p></div>
  ${proteccionActiva()?"":`<div class="card"><h2>🔒 Protección con huella</h2><p class="mut">Actívala para que la aplicación pida tu huella al entrar, con un código de respaldo por si la huella no funciona.</p><button class="btn" onclick="goTab('ajustes')">Activar huella</button></div>`}
  <div class="card"><h2>Organización — ${esc(db.hoy.fecha)}</h2><table>${db.hoy.lineas.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td></tr>`).join("")}</table>
  <p class="mut">Ion Ceban «Nelu» de vacaciones hasta el 04/01/2027.</p></div>
@@ -1239,6 +1245,14 @@ function fusionarEntradasJefes(nuevas){
  }
  try{localStorage.setItem(ENTRADAS_KEY,JSON.stringify(e))}catch(x){}
 }
+function registrarEntradaManual(){
+ const nombre=($("entrada-jefe")||{}).value;if(!nombre)return;
+ const v=($("entrada-hora")||{}).value;
+ const t=v?new Date(v).getTime():Date.now();
+ fusionarEntradasJefes({[nombre]:{primera:t,ultima:t,veces:1,ultimoVisto:t,historial:[{t,via:"aviso WhatsApp"}]}});
+ entradasVistas=null;refrescarEntradasJefes();
+ const m=$("entrada-msg");if(m)m.textContent="✅ Entrada registrada: "+nombre+", "+fmtHora(t)+".";
+}
 const fmtHora=ts=>ts?new Date(+ts).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
 function entradasJefesHTML(){
  const e=leerEntradasJefes();
@@ -1253,7 +1267,7 @@ function entradasJefesHTML(){
  const historial=jefes.flatMap(n=>((e[n]||{}).historial||[]).map(h=>({n,t:h.t,via:h.via})))
   .sort((a,b)=>b.t-a.t).slice(0,10);
  return `<div class="card"><h2>👷 Jefes de grupo que han entrado</h2>
- <p class="mut">Hora de registro de cada jefe en la aplicación de jefes de grupo. En este mismo móvil se ve al momento; desde el móvil de cada jefe, sus entradas llegan con el paquete del parte y quedan aquí al importarlo. Para verlas en directo desde sus móviles haría falta un servidor con cuentas, aún no montado.</p>
+ <p class="mut">Hora de registro de cada jefe en la aplicación de jefes de grupo. Cada teléfono guarda sus entradas en su propio móvil, así que sin servidor no llegan solas aquí: al entrar, cada jefe te avisa por WhatsApp con el botón «Avisar a Vitali de mi entrada» y registras su entrada abajo; también quedan aquí al importar el paquete de su parte. En este mismo móvil se ven al momento. Para verlas en directo desde sus móviles haría falta un servidor con cuentas, aún no montado.</p>
  <table><tr><th>Jefe de grupo</th><th>Última entrada</th><th>Estado</th></tr>${filas}</table>
  ${historial.length?`<h3>Últimas entradas registradas</h3><table>${historial.map(h=>`<tr><td>${fmtHora(h.t)}</td><td><b>${esc(h.n)}</b></td><td class="mut">${esc(h.via||"apertura")}</td></tr>`).join("")}</table>`:""}
  </div>`;
