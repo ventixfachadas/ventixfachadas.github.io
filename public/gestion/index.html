@@ -143,7 +143,8 @@ const FOTOS_DEFECTO={
  "Daniel Cozma":"./caras/daniel-cozma.jpg",
  "Dimitrie Rosca":"./caras/dimitrie-rosca.jpg",
  "Sergio Serbinov":"./caras/sergio-serbinov.jpg",
- "Ion Melega":"./caras/ion-melega.jpg"};
+ "Ion Melega":"./caras/ion-melega.jpg",
+ "Vladic Mamaev":"./caras/vladic-mamaev.jpg"};
 if(!db.trabajadores.some(t=>baseName(t)==="Daniel Cozma"))db.trabajadores.push("Daniel Cozma");
 if(!db.fotos)db.fotos={};
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});

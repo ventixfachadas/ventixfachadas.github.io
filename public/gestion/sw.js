@@ -1,5 +1,5 @@
-const CACHE = "ventix-gestion-v11";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./caras/gheorghe-ganciari.jpg", "./caras/ion-ceban.jpg", "./caras/ruslan-rubaniak.jpg", "./caras/victor-tofan.jpg", "./caras/eduard-golub.jpg", "./caras/iurie-ivahnenco.jpg", "./caras/vasile-platon.jpg", "./caras/ion-dranga.jpg", "./caras/ion-apostol.jpg", "./caras/nazar-schab.jpg", "./caras/alexandru-chiriac.jpg", "./caras/daniel-cozma.jpg", "./caras/dimitrie-rosca.jpg", "./caras/sergio-serbinov.jpg", "./caras/ion-melega.jpg"];
+const CACHE = "ventix-gestion-v12";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./caras/gheorghe-ganciari.jpg", "./caras/ion-ceban.jpg", "./caras/ruslan-rubaniak.jpg", "./caras/victor-tofan.jpg", "./caras/eduard-golub.jpg", "./caras/iurie-ivahnenco.jpg", "./caras/vasile-platon.jpg", "./caras/ion-dranga.jpg", "./caras/ion-apostol.jpg", "./caras/nazar-schab.jpg", "./caras/alexandru-chiriac.jpg", "./caras/daniel-cozma.jpg", "./caras/dimitrie-rosca.jpg", "./caras/sergio-serbinov.jpg", "./caras/ion-melega.jpg", "./caras/vladic-mamaev.jpg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
