@@ -42,14 +42,25 @@ label{font-size:13px;color:var(--mut)}
 #cara-zoom{width:min(82vw,340px);accent-color:var(--gold);height:36px}
 .cara-botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .trab-foto input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:0}
-.big{font-size:26px;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
+.big{font-size:26px;font-weight:800}
+.obra-grupo{border:2px solid var(--line)}.obra-grupo.con-gente{border-color:var(--gold)}
+.obra-grupo h3{font-size:20px}.grupo-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.personas-grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:12px}
+.persona-grupo{text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.persona-grupo.es-jefe{border:2px solid var(--gold)}
+.cara-grupo{width:76px;height:76px;margin:0 auto 8px;border-radius:50%;overflow:hidden;background:var(--panel);border:3px solid var(--gold);color:var(--gold);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cara-grupo img{width:100%;height:100%;object-fit:cover;display:block}
+.persona-grupo b{display:block;font-size:15px;line-height:1.25}.persona-grupo .dias{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.3}
+.jefe-badge{display:inline-block;background:var(--gold);color:#07152c;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:6px}
+.caras-mini{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.caras-mini img,.caras-mini span{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--panel2);color:var(--gold);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.card{flex:1 1 200px}
 #lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
 #lock.on{display:flex}
 #lock .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%}
 #lock h1{margin:0 0 6px;font-size:26px}#lock h1 b{color:var(--red)}
 #lockErr{color:#ff8a7a;font-weight:700;min-height:22px}
-#installBar{display:none;background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
-#installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;margin-left:10px;cursor:pointer}
+#installBar{background:var(--gold);color:#07152c;padding:12px 16px;font-weight:700}
+#installBar button{background:#07152c;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:800;margin-left:10px;cursor:pointer}
+#installSteps{display:none;margin:10px 0 0;font-weight:600;line-height:1.45}
 @media(max-width:640px){nav{top:74px}header h1{font-size:21px}}
 #m-wrap{touch-action:none;background:#000}
 #m-stage{position:absolute;transform-origin:50% 50%}
@@ -82,7 +93,7 @@ label{font-size:13px;color:var(--mut)}
 <body>
 <header><h1><b>VENTIX</b> Gestión</h1><p>VentiX S. Coop · Pamplona · 697 48 07 30 · ventixfachadas@gmail.com</p>
 <p id="status" style="font-size:14px"><span id="statusDot" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2ecc71;margin-right:6px"></span><b id="statusTxt">Online</b> · <span id="lastTxt"></span></p></header>
-<div id="installBar">Instala VentiX Gestión en este dispositivo <button id="installBtn">Instalar</button></div>
+<div id="installBar">📲 VentiX Gestión es una aplicación instalable en el teléfono <button id="installBtn">Instalar aplicación</button><p id="installSteps"></p></div>
 <nav id="nav"></nav>
 <div id="lock"><div class="box"><h1><b>VENTIX</b> Gestión</h1>
 <h2>🔒 Protección con huella</h2>
@@ -275,6 +286,37 @@ if(!db.parte31Dic2026){db.hoy=structuredClone(SEED.hoy);
   ["31/12/2026","Todos en casa descansando, sin obra"]].forEach(([f,t])=>{
   const e=db.cuadrante.find(c=>c[0]===f);if(e)e[1]=t;else db.cuadrante.push([f,t])});
  db.parte31Dic2026=true}
+
+// Cuadrillas agrupadas por obra en base a los registros hechos la semana
+// pasada: partes del 28, 29 y 30/12/2026. El 28 quedó parcial: en
+// Alfonso, Nagusia, Alza 14 y Alza Torre falta confirmar la asistencia,
+// y Felipe IV no trabajó por lluvia. El 29 se confirmó tal como estaba
+// previsto y el 30 lo dictó Vitali. No se inventa jefe donde no consta.
+const CUADRILLAS_POR_OBRA_28_30=[
+{obra:"Alfonso el Batallador",jefe:"Vasile Platon",nota:"28/12 por confirmar · 29 y 30/12 confirmados",personas:[
+ ["Vasile Platon","29 y 30/12"],["Ion Apostol","29 y 30/12"],["Ion Dranga","28, 29 y 30/12"],["Marín Razovan","28, 29 y 30/12"]]},
+{obra:"Caparroso / Rada",jefe:"",nota:"28/12 Caparroso hasta mediodía y Rada por la tarde · 29/12 confirmado",personas:[
+ ["Vasile Platon","28/12"],["Ion Apostol","28/12"],["Sergio Serbinov","29/12"],["Vladic Mamaev","29/12"]]},
+{obra:"Nagusia 21",jefe:"Mijail Jechiu",nota:"28/12 por confirmar · 29/12 confirmado",personas:[
+ ["Mijail Jechiu","28 y 29/12"],["Gheorghe Ganciari","28 y 29/12"],["Pavel Gîsca","29/12"],["Alexandru Chiriac","29/12"]]},
+{obra:"Alza 14",jefe:"",nota:"28/12 por confirmar",personas:[
+ ["Pavel Gîsca","28/12"],["Alexandru Chiriac","28/12"]]},
+{obra:"Alza Torre (Alza 20)",jefe:"Sergio Serbinov",nota:"28/12 por confirmar · 29/12 confirmado (corcho)",personas:[
+ ["Sergio Serbinov","28/12"],["Ruslan Rubaniak","28 y 29/12"],["Vladic Mamaev","28/12"],["Iurie Ivahnenco","29/12"]]},
+{obra:"Felipe IV",jefe:"Víctor Tofan",nota:"28/12 sin trabajar por lluvia · 29/12 confirmado",personas:[
+ ["Víctor Tofan","29/12"],["Eduard Golub","29/12"],["Ion Melega","29/12"],["Nazar Schab","29/12"],["Iván Voitctiv","29/12"]]},
+{obra:"Plaza San José (Burlada)",jefe:"Nazar Schab",nota:"30/12 · Nazar es el jefe de grupo de la obra; ese día la cuadrilla fue esta",personas:[
+ ["Víctor Tofan","30/12"],["Eduard Golub","30/12"],["Sergio Serbinov","30/12"],["Vladic Mamaev","30/12"]]},
+{obra:"Olaz",jefe:"",nota:"30/12",personas:[
+ ["Mijail Jechiu","30/12"],["Gheorghe Ganciari","30/12"],["Ruslan Rubaniak","30/12"],["Pavel Gîsca","30/12"],["Alexandru Chiriac","30/12"],["Ion Melega","30/12"]]}];
+const SIN_OBRA_28_30=[
+ ["Vitali","Sin obra en esos registros"],
+ ["Ion Ceban","Vacaciones hasta el 04/01/2027"],
+ ["Franklin Iglesias Moran","Sin obra en esos registros"],
+ ["Dimitrie Rosca","Sin obra en esos registros"],
+ ["Daniel Cozma","Sin obra en esos registros"]];
+if(!Array.isArray(db.cuadrillasPorObra)||!db.cuadrillasPorObra.length)
+ db.cuadrillasPorObra=structuredClone(CUADRILLAS_POR_OBRA_28_30);
 Object.entries(FOTOS_DEFECTO).forEach(([n,f])=>{if(!db.fotos[n])db.fotos[n]=f});
 db.trabajadores.forEach(t=>{const b=baseName(t),d=fotoDefectoDe(t);if(d&&!db.fotos[b])db.fotos[b]=d});
 const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
@@ -288,6 +330,8 @@ const save=()=>{localStorage.setItem("ventix-gestion",JSON.stringify(db));
   trabajadores:db.trabajadores.map(t=>({nombre:baseName(t),foto:fotoAbs(fotoDe(t))})),
   obras:db.obras.map(o=>({nombre:o.n,cliente:o.c||"",zona:o.z||"",jefe:o.j||""})),
   jefes:[...new Set(db.obras.map(o=>o.j).filter(Boolean))],
+  cuadrillasPorObra:(db.cuadrillasPorObra||[]).map(g=>({obra:g.obra,jefe:g.jefe||"",nota:g.nota||"",
+   personas:(g.personas||[]).map(([n,d])=>({nombre:n,dias:d,foto:fotoAbs(fotoDe(n))}))})),
   furgonetas:(db.furgonetas||[]).map(v=>({modelo:v.modelo||"",matricula:v.matricula||"",conductor:v.conductor||"",foto:fotoAbs(v.foto||"")}))}))}catch(e){}};
 try{save()}catch(e){}
 const $=id=>document.getElementById(id);
@@ -321,7 +365,7 @@ const totalHorasObra=o=>(o.horas||[]).reduce((a,h)=>a+(Number(h.personas)||0)*(N
 function renderObras(){
  $("s-obras").innerHTML=`<div class="grid">${db.obras.map((o,i)=>`<div class="card" onclick="verObra(${i})"><h3>${esc(o.n)}</h3>
  <span class="tag">${esc(o.c)}</span><span class="tag">${esc(o.z)}</span>${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:""}${o.horas&&o.horas.length?`<span class="tag">⏱ Horas diciembre 2026: ${fmtH(totalHorasObra(o))}</span>`:""}
- <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p><p>${esc(o.nota)}</p></div>`).join("")}</div>
+ <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p>${carasMiniObraHTML(o)}<p>${esc(o.nota)}</p></div>`).join("")}</div>
  <div class="card" style="margin-top:12px"><h2>Añadir obra</h2>
  <label>Obra</label><input id="no-n"><label>Cliente</label><input id="no-c"><label>Zona</label><input id="no-z">
  <button class="btn" onclick="addObra()">Añadir obra</button></div><div id="obra-detalle"></div>`;
@@ -358,16 +402,61 @@ window.delHoraObra=(i,k)=>{const o=db.obras[i];if(!o.horas||!o.horas[k])return;
  o.horas.splice(k,1);save();renderObras();verObra(i)};
 window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
  db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
+
+const grupoDeObra=nombre=>(db.cuadrillasPorObra||[]).find(g=>normName(g.obra)===normName(nombre));
+const inicialesDe=n=>baseName(n).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+function caraGrupoHTML(nombre,dias,esJefe){
+ const f=fotoDe(nombre);
+ return `<div class="persona-grupo${esJefe?" es-jefe":""}">
+  <div class="cara-grupo">${f?`<img src="${f}" alt="${esc(baseName(nombre))}" onerror="this.onerror=null;const d='${fotoDefectoDe(nombre)}';if(d&&!this.src.endsWith(d.replace('./','')))this.src=d;else this.remove()">`:esc(inicialesDe(nombre))}</div>
+  <b>${esc(baseName(nombre))}</b>${esJefe?`<span class="jefe-badge">Jefe de grupo</span>`:""}
+  ${dias?`<span class="dias">${esc(dias)}</span>`:""}</div>`;
+}
+function cuadrillasPorObraHTML(){
+ const grupos=db.cuadrillasPorObra||[];
+ const conGrupo=new Set(grupos.map(g=>normName(g.obra)));
+ const resto=db.obras.filter(o=>!conGrupo.has(normName(o.n)));
+ const tarjetaGrupo=g=>{
+  const obra=db.obras.find(o=>normName(o.n)===normName(g.obra))||{};
+  const jefe=g.jefe||obra.j||"";
+  const personas=g.personas||[];
+  const jefeEnCuadrilla=jefe&&personas.some(([n])=>normName(baseName(n))===normName(baseName(jefe)));
+  return `<div class="card obra-grupo con-gente"><h3>🏗️ ${esc(g.obra)}</h3>
+   <div class="grupo-meta">${obra.c?`<span class="tag">${esc(obra.c)}</span>`:""}${obra.z?`<span class="tag">${esc(obra.z)}</span>`:""}
+   <span class="tag">${personas.length} persona${personas.length===1?"":"s"} en los registros</span>
+   ${jefe?`<span class="tag">Jefe de grupo: ${esc(jefe)}</span>`:`<span class="tag">Sin jefe de grupo registrado</span>`}</div>
+   <p class="mut">${esc(g.nota||"")}</p>
+   <div class="personas-grupo">
+   ${jefe&&!jefeEnCuadrilla?caraGrupoHTML(jefe,"Jefe de grupo de la obra",true):""}
+   ${personas.map(([n,d])=>caraGrupoHTML(n,d,!!jefe&&normName(baseName(n))===normName(baseName(jefe)))).join("")}
+   </div></div>`};
+ const tarjetaSinGrupo=o=>`<div class="card obra-grupo"><h3>🏗️ ${esc(o.n)}</h3>
+   <div class="grupo-meta">${o.c?`<span class="tag">${esc(o.c)}</span>`:""}${o.z?`<span class="tag">${esc(o.z)}</span>`:""}
+   ${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:`<span class="tag">Sin jefe de grupo registrado</span>`}</div>
+   <p class="mut">Sin cuadrilla en los registros del 28, 29 y 30/12/2026.</p>
+   ${o.j?`<div class="personas-grupo">${caraGrupoHTML(o.j,"Jefe de grupo de la obra",true)}</div>`:""}</div>`;
+ return `<div class="card"><h2>👷 Cuadrillas por obra</h2>
+  <p class="mut">Agrupadas en base a los registros hechos la semana pasada: partes del <b>28, 29 y 30 de diciembre de 2026</b>. Cada obra con su jefe de grupo y sus trabajadores, con sus caras y los días que estuvieron. Una misma persona puede salir en más de una obra si estuvo en varias esos días.</p></div>
+  ${grupos.map(tarjetaGrupo).join("")}
+  ${resto.map(tarjetaSinGrupo).join("")}
+  <div class="card obra-grupo"><h3>Sin obra en los registros 28–30/12</h3>
+   <div class="personas-grupo">${SIN_OBRA_28_30.map(([n,d])=>caraGrupoHTML(n,d,false)).join("")}</div></div>`;
+}
+function carasMiniObraHTML(o){
+ const g=grupoDeObra(o.n);if(!g||!(g.personas||[]).length)return"";
+ return `<p class="mut" style="margin:8px 0 0">Cuadrilla registros 28–30/12 (${g.personas.length}):</p>
+ <div class="caras-mini">${g.personas.map(([n])=>{const f=fotoDe(n);
+  return f?`<img src="${f}" alt="${esc(baseName(n))}" title="${esc(baseName(n))}">`:`<span title="${esc(baseName(n))}">${esc(inicialesDe(n))}</span>`}).join("")}</div>`;
+}
 function renderCuadrillas(){
- $("s-cuadrillas").innerHTML=`<div class="card"><h2>Cuadrilla (${db.trabajadores.length})</h2><p class="mut">Versión 31/12 · 22 caras puestas</p>
+ $("s-cuadrillas").innerHTML=cuadrillasPorObraHTML()+`<div class="card"><h2>Editar nombres y caras (${db.trabajadores.length})</h2><p class="mut">Versión 31/12 · 22 caras puestas</p>
  <p class="mut">Aquí se edita todo: toca la foto redonda para poner o cambiar la cara de cada trabajador; al elegirla podrás acercarla con dos dedos o con la barra hasta que se vea solo la cara en el redondo. Toca un nombre para modificarlo y pulsa «Guardar». En la aplicación de los jefes de grupo solo aparece esta información, sin editarla.</p>
  <table>${db.trabajadores.map((t,i)=>{const f=fotoDe(t);
   const ini=baseName(t).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
   return `<tr><td style="width:100px;text-align:center"><div class="trab-foto" aria-label="Foto de ${esc(baseName(t))}">${f?`<img src="${f}" alt="${esc(baseName(t))}" onerror="this.onerror=null;const d='${fotoDefectoDe(t)}';if(d&&!this.src.endsWith(d.replace('./','')))this.src=d;else this.remove()">`:esc(ini)}<span class="cam">📷</span><input type="file" accept="image/*" aria-label="Añadir o cambiar foto de ${esc(baseName(t))}" onchange="fotoTrab(${i},this)"></div>${f?`<button class="editar-cara" onclick="editarCaraGuardada(${i})">✂️ Acercar cara</button>`:""}</td>
  <td><input id="trab-${i}" value="${esc(t)}" aria-label="Nombre del trabajador" style="width:100%;box-sizing:border-box">
  <button class="btn" onclick="renameTrab(${i})">Guardar nombre</button></td></tr>`}).join("")}</table></div>
- <div class="card"><h2>Jefes de grupo</h2><table>
- ${db.obras.filter(o=>o.j).map(o=>`<tr><td>${esc(o.n)}</td><td>${esc(o.j)}</td></tr>`).join("")}</table></div>`;
+ <div class="card"><p class="mut">Lo que edites aquí se sincroniza con la aplicación de jefes de grupo en el mismo móvil: trabajadores, caras, obras, jefes de grupo y cuadrillas por obra.</p></div>`;
 }
 window.renameTrab=i=>{
  const nuevo=$("trab-"+i).value.trim();
@@ -381,6 +470,8 @@ window.renameTrab=i=>{
  db.trabajadores[i]=nuevo;
  if(db.fotos&&ob!==nb&&db.fotos[ob]){db.fotos[nb]=db.fotos[ob];delete db.fotos[ob]}
  db.obras.forEach(o=>{o.j=rep(o.j)});
+ (db.cuadrillasPorObra||[]).forEach(g=>{g.jefe=rep(g.jefe||"");
+  g.personas=(g.personas||[]).map(([n,d])=>[rep(n),d])});
  if(db.hoy&&Array.isArray(db.hoy.lineas))db.hoy.lineas=db.hoy.lineas.map(l=>[l[0],rep(l[1])]);
  save();renderCuadrillas();renderHoy();renderObras();
  alert("Nombre guardado: "+nuevo);
@@ -958,7 +1049,11 @@ function renderFacturas(){
 window.addFactura=()=>{const n=$("f-n").value.trim();if(!n)return alert("Pon el concepto");
  db.facturas.unshift({n,t:+$("f-t").value||0,e:"Emitida, cobro sin constar"});save();renderFacturas()};
 function renderAjustes(){
- $("s-ajustes").innerHTML=`<div class="card"><h2>Instalar en otro dispositivo</h2>
+ $("s-ajustes").innerHTML=`<div class="card"><h2>📲 Instalar en este teléfono</h2>
+ <p>VentiX Gestión es una aplicación instalable: queda con su icono «VentiX Gestión», pantalla completa y funciona sin conexión, igual que la de jefes de grupo.</p>
+ <button class="btn" onclick="instalarGestion('installStepsAjustes')">Instalar aplicación</button>
+ <p class="mut" id="installStepsAjustes" style="display:none"></p></div>
+ <div class="card"><h2>Instalar en otro dispositivo</h2>
  <p><b>Android / tablet:</b> abre esta página en Chrome, toca ⋮ y «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
  <p><b>Ordenador (Chrome/Edge):</b> abre esta página y toca el icono de instalar en la barra de direcciones, o ⋮ → «Instalar VentiX Gestión».</p>
  <p><b>iPhone/iPad:</b> abre en Safari, Compartir → «Añadir a pantalla de inicio».</p>
@@ -1243,9 +1338,27 @@ function renderAll(){renderHoy();renderObras();renderPartes();renderCuadrillas()
 if(proteccionActiva())$("lock").classList.add("on");
 else{appRenderizada=true;renderAll()}
 let deferred=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBar").style.display="block"});
-$("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("installBar").style.display="none"};
+const yaInstaladaGestion=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const pintarInstalarGestion=()=>{const b=$("installBar");if(b)b.style.display=yaInstaladaGestion()?"none":"block"};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;pintarInstalarGestion()});
+window.instalarGestion=async(idPasos)=>{
+ if(yaInstaladaGestion()){pintarInstalarGestion();return}
+ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;
+  if(r&&r.outcome==="accepted")$("installBar").style.display="none";return}
+ const p=$(idPasos||"installSteps");if(!p)return;
+ const ua=navigator.userAgent||"";
+ const enWhats=/WhatsApp/i.test(ua);
+ const esIos=/iPhone|iPad|iPod/i.test(ua);
+ p.textContent=enWhats
+  ?"Estás dentro de WhatsApp y desde aquí no se puede instalar. Toca ⋮ y «Abrir en Chrome» (iPhone: Compartir y «Abrir en Safari»), y allí toca «Instalar aplicación»."
+  :esIos
+  ?"1. Toca Compartir (el cuadrado con la flecha) en Safari. 2. Baja y toca «Añadir a pantalla de inicio». 3. Toca «Añadir». Quedará el icono «VentiX Gestión» en tu pantalla."
+  :"1. Toca ⋮ arriba a la derecha de Chrome. 2. Toca «Instalar aplicación» o «Añadir a pantalla de inicio». 3. Toca «Instalar». Quedará el icono «VentiX Gestión» en tu pantalla.";
+ p.style.display="block";
+};
+$("installBtn").onclick=()=>instalarGestion("installSteps");
 addEventListener("appinstalled",()=>{$("installBar").style.display="none"});
+pintarInstalarGestion();
 
 // Estado online/offline y última entrada (este dispositivo)
 const prevEntryG=localStorage.getItem("ventix-gestion-ultima-entrada");
