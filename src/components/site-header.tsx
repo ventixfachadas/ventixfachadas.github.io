@@ -80,7 +80,7 @@ export function SiteHeader() {
           <Link href="/" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center min-w-0" aria-label="VentiX, inicio">
             <VentixLogo
               src="/logo/logo-ventix-rojo.png"
-              className="w-[160px] max-w-[46vw] h-[26px] lg:w-[200px] lg:h-[30px]"
+              className="w-[224px] max-w-[64vw] h-[36px] lg:w-[280px] lg:h-[42px]"
               priority
             />
           </Link>
