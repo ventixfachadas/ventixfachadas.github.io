@@ -6,7 +6,7 @@ export type ProjectPhoto = {
 
 export const PROJECT_PHOTOS: ProjectPhoto[] = [
   {
-    src: "/photo/obra-dekton-blanco-negro.webp",
+    src: "/photo/obra-dekton-blanco-negro-2027.webp",
     title: "Bloque de viviendas — fachada ventilada de Dekton",
     desc: "Obra de VentiX en Dekton: bloque de viviendas en blanco y negro, con placas de gran formato y balcones integrados en el despiece.",
   },

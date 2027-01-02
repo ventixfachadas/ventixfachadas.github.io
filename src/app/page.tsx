@@ -66,7 +66,7 @@ const POINTS = [
   { id: "capas", label: "Cómo se monta", desc: "Las capas de la fachada ventilada, paso a paso.", image: "/photo/IMG_20251115_124826.webp", alt: "Detalle de una fachada ventilada realizada por VentiX" },
   { id: "video", label: "Vídeos", desc: "Vídeos explicativos de montaje por material.", image: "/photo/IMG_20260529_114250.webp", alt: "Obra realizada por VentiX en chapa grecada verde" },
   { id: "antes-despues", label: "Antes y después", desc: "El mismo edificio antes y después de la fachada ventilada.", image: "/photo/IMG_20260714_094251.webp", alt: "Obra realizada por VentiX: bloque rehabilitado en tono terracota" },
-  { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX.", image: "/photo/obra-dekton-blanco-negro.webp", alt: "Obra realizada por VentiX en Dekton blanco y negro" },
+  { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX.", image: "/photo/obra-dekton-blanco-negro-2027.webp", alt: "Obra realizada por VentiX en Dekton blanco y negro" },
   { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores.", image: "/photo/IMG_20260717_194146.webp", alt: "Obra realizada por VentiX: nave con panel claro y vidrio" },
   { id: "zona", label: "Zona de trabajo", desc: "Pamplona, Navarra y alrededores.", image: "/photo/IMG_20260714_094930.webp", alt: "Obra realizada por VentiX: conjunto residencial rehabilitado" },
   { id: "faq", label: "Preguntas frecuentes", desc: "Presupuesto, mano de obra o suministro y zona.", image: "/photo/IMG_20260722_103934.webp", alt: "Obra realizada por VentiX: bloque azul y blanco con balcones" },
@@ -568,7 +568,7 @@ function FinishesSelector() {
     {
       id: "dekton",
       name: "Dekton",
-      image: "/photo/obra-dekton-blanco-negro.webp",
+      image: "/photo/obra-dekton-blanco-negro-2027.webp",
       alt: "Obra de VentiX: bloque de viviendas blanco y negro con fachada ventilada de Dekton",
       desc: "Superficie ultracompacta de gran formato, muy resistente y con acabados tipo piedra, hormigón o color liso.",
       puntos: ["Gran formato", "Muy resistente", "Acabado tipo piedra"],
