@@ -147,41 +147,49 @@ function PointsAccordion() {
 
 function Hero() {
   return (
-    <section>
-      <div className="relative h-[62svh] min-h-[440px] lg:min-h-[560px] w-full">
-        <Image
-          src={HERO_IMAGE}
-          alt="Obra de VentiX: bloque de viviendas con fachada ventilada blanca y marrón"
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_42%]"
-          priority
-        />
-      </div>
-      <div className="bg-[#050d1f] text-white">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12">
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[#050d1f] text-white">
+      <Image
+        src={HERO_IMAGE}
+        alt="Obra de VentiX: bloque de viviendas con fachada ventilada blanca y marrón"
+        fill
+        sizes="100vw"
+        className="object-cover object-[center_38%]"
+        priority
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,13,31,0)_42%,rgba(5,13,31,0.38)_62%,rgba(5,13,31,0.94)_86%,#050d1f_100%)]"
+      />
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="mx-auto w-full max-w-[1200px] px-5 pb-10 pt-40 sm:px-8 sm:pb-12 lg:px-10 lg:pb-14">
           <a
             href="https://www.google.com/maps/search/?api=1&query=Calle+R%C3%ADo+Salado+4+bajo%2C+31005+Pamplona"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Abrir en Google Maps la ubicación de VentiX: calle Río Salado 4 bajo, 31005 Pamplona"
-            className="mb-3 inline-flex w-fit items-center gap-3 py-2 text-sm font-semibold uppercase tracking-[0.22em] text-white underline decoration-[#c9a227] underline-offset-4 transition-colors hover:text-[#e3bc45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45]"
+            className="mb-4 inline-block border-b border-[#c9a227]/80 pb-2 text-[0.72rem] font-medium uppercase tracking-[0.34em] text-white transition-colors hover:text-[#e3bc45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45] sm:text-sm"
           >
-            <MapPin weight="fill" className="h-4 w-4 shrink-0 text-[#e3bc45]" />
             Pamplona, Navarra
           </a>
-          <h1 className="font-headline text-white text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl">
-            Fachadas ventiladas montadas por especialistas
+          <h1
+            className="max-w-3xl text-[clamp(3.4rem,13vw,7.5rem)] font-medium leading-[0.98] tracking-[-0.015em] text-white"
+            style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+          >
+            Fachadas
+            <span className="block">ventiladas</span>
           </h1>
-          <p className="text-base sm:text-lg lg:text-xl text-white/85 max-w-xl leading-relaxed">
-            Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
-            chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
-            y garantía en la mano de obra.
+          <p className="mt-5 text-lg font-light leading-snug text-white/90 sm:text-2xl">
+            Más confort. Menos gasto energético.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
-          </div>
-          <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia · Navarra y alrededores</p>
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-[54px] items-center gap-8 rounded-full border border-[#e3bc45]/80 px-6 text-base font-medium text-white transition-colors hover:bg-[#c9a227] hover:text-[#050d1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45] sm:px-7 sm:text-lg"
+          >
+            Solicitar presupuesto
+            <span aria-hidden="true" className="text-2xl font-light leading-none">→</span>
+          </a>
         </div>
       </div>
     </section>
