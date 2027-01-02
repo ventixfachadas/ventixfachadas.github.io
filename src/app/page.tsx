@@ -155,7 +155,7 @@ function Hero() {
           priority
         />
         <div className="absolute inset-0">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-start pt-28 sm:pt-28 lg:pt-32">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-end pb-8 sm:pb-10 lg:pb-12">
             <a
               href="https://www.google.com/maps/search/?api=1&query=Calle+R%C3%ADo+Salado+4+bajo%2C+31005+Pamplona"
               target="_blank"
