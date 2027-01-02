@@ -136,8 +136,8 @@ function PointsAccordion() {
 
 function Hero() {
   return (
-    <section className="relative">
-      <div className="relative h-[78svh] min-h-[560px] lg:min-h-[640px] w-full">
+    <section>
+      <div className="relative h-[62svh] min-h-[440px] lg:min-h-[560px] w-full">
         <Image
           src="/photo/IMG_20260714_094930.webp"
           alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
@@ -154,31 +154,31 @@ function Hero() {
           className="hidden object-cover object-center sm:block"
           priority
         />
-        <div className="absolute inset-0">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-end pb-8 sm:pb-10 lg:pb-12">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Calle+R%C3%ADo+Salado+4+bajo%2C+31005+Pamplona"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir en Google Maps la ubicación de VentiX: calle Río Salado 4 bajo, 31005 Pamplona"
-              className="mb-3 inline-flex w-fit items-center gap-3 py-2 text-sm font-semibold uppercase tracking-[0.22em] text-white underline decoration-white/70 underline-offset-4 transition-colors hover:text-[#e3bc45] hover:decoration-[#e3bc45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_12px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.8)]"
-            >
-              <MapPin weight="fill" className="h-4 w-4 shrink-0 text-white drop-shadow-[0_1px_4px_rgba(5,13,31,1)]" />
-              Pamplona, Navarra
-            </a>
-            <h1 className="font-headline text-white text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl [text-shadow:0_2px_4px_rgba(5,13,31,1),0_4px_18px_rgba(5,13,31,0.95),0_0_32px_rgba(5,13,31,0.85)]">
-              Fachadas ventiladas montadas por especialistas
-            </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-white max-w-xl leading-relaxed [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_14px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.85)]">
-              Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
-              chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
-              y garantía en la mano de obra.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
-            </div>
-            <p className="mt-6 text-sm text-white tracking-wide [text-shadow:0_1px_3px_rgba(5,13,31,1),0_2px_12px_rgba(5,13,31,0.95),0_0_24px_rgba(5,13,31,0.8)]">Cuadrilla propia · Navarra y alrededores</p>
+      </div>
+      <div className="bg-[#050d1f] text-white">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Calle+R%C3%ADo+Salado+4+bajo%2C+31005+Pamplona"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir en Google Maps la ubicación de VentiX: calle Río Salado 4 bajo, 31005 Pamplona"
+            className="mb-3 inline-flex w-fit items-center gap-3 py-2 text-sm font-semibold uppercase tracking-[0.22em] text-white underline decoration-[#c9a227] underline-offset-4 transition-colors hover:text-[#e3bc45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bc45]"
+          >
+            <MapPin weight="fill" className="h-4 w-4 shrink-0 text-[#e3bc45]" />
+            Pamplona, Navarra
+          </a>
+          <h1 className="font-headline text-white text-[clamp(2.375rem,5.5vw,4.5rem)] uppercase leading-[1.03] mb-5 max-w-4xl">
+            Fachadas ventiladas montadas por especialistas
+          </h1>
+          <p className="text-base sm:text-lg lg:text-xl text-white/85 max-w-xl leading-relaxed">
+            Montamos y rehabilitamos fachadas ventiladas de composite, cerámica, fenólico,
+            chapa, fibrocemento y Dekton con cuadrilla propia. Un único interlocutor, trabajo ordenado por fases
+            y garantía en la mano de obra.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/galeria" className="btn-secondary">Ver obras realizadas</Link>
           </div>
+          <p className="mt-6 text-sm text-white/75 tracking-wide">Cuadrilla propia · Navarra y alrededores</p>
         </div>
       </div>
     </section>
