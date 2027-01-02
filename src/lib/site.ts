@@ -14,7 +14,7 @@ export const LOGO = {
 
 export const GALLERY_PREVIEW_COUNT = 6;
 
-export const HERO_IMAGE = "/photo/IMG_20260714_094930.webp";
+export const HERO_IMAGE = "/photo/portada-obra-blanco-marron.webp";
 
 export const TRUST_CENTER_IMAGE = "/photo/IMG_20260717_200355.webp";
 

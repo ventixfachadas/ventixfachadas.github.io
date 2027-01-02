@@ -139,19 +139,11 @@ function Hero() {
     <section>
       <div className="relative h-[62svh] min-h-[440px] lg:min-h-[560px] w-full">
         <Image
-          src="/photo/IMG_20260714_094930.webp"
-          alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
-          fill
-          sizes="100vw"
-          className="object-cover object-[68%_center] sm:hidden"
-          priority
-        />
-        <Image
           src={HERO_IMAGE}
-          alt="Obra de VentiX: bloque de viviendas con fachada ventilada en tono terracota"
+          alt="Obra de VentiX: bloque de viviendas con fachada ventilada blanca y marrón"
           fill
           sizes="100vw"
-          className="hidden object-cover object-center sm:block"
+          className="object-cover object-[center_42%]"
           priority
         />
       </div>
