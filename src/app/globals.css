@@ -386,3 +386,14 @@ img[alt="VentiX"] {
   padding: 0;
 }
 .legal-content h2, .legal-content strong { color: var(--foreground); }
+
+/* Punto abierto: su foto de obra queda de fondo */
+.punto-abierto { position: relative; isolation: isolate; }
+.punto-fondo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.punto-fondo-fijo { position: sticky; top: 0; height: 100svh; }
+.punto-fondo-velo {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,13,31,0.62), rgba(5,13,31,0.82));
+}
+.punto-abierto section { background-color: rgba(5,13,31,0.55) !important; }
+.punto-abierto .bg-accent { background: linear-gradient(135deg, rgba(10,28,61,0.72) 0%, rgba(6,18,42,0.72) 55%, rgba(13,33,71,0.72) 100%) !important; }

@@ -109,7 +109,15 @@ function PointsAccordion() {
           {POINTS.map((point, i) => {
             const isOpen = open === point.id;
             return (
-              <li key={point.id}>
+              <li key={point.id} className={isOpen ? "punto-abierto" : undefined}>
+                {isOpen ? (
+                  <div className="punto-fondo" aria-hidden="true">
+                    <div className="punto-fondo-fijo">
+                      <Image src={point.image} alt="" fill sizes="100vw" className="object-cover object-center" />
+                      <div className="punto-fondo-velo" />
+                    </div>
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : point.id)}
