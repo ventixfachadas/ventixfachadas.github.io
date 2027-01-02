@@ -31,6 +31,11 @@ export const PROJECT_PHOTOS: ProjectPhoto[] = [
     desc: "Obra de VentiX en composite de aluminio: panel blanco con franjas marrones en huecos y balcones, con remates y esquinas integrados en el despiece.",
   },
   {
+    src: "/photo/obra-soportales-amarillo.webp",
+    title: "Bloque de viviendas sobre soportales",
+    desc: "Fachada ventilada en tonos claros con acentos amarillos y marrones, sobre planta baja porticada con arcos.",
+  },
+  {
     src: "/photo/IMG-20241115-WA0024.webp",
     title: "Bloque de viviendas en tono terracota",
     desc: "Revestimiento de panel en tono terracota con franjas oscuras en los huecos y remates de ventana integrados en el despiece.",
