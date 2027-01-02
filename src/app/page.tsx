@@ -58,19 +58,19 @@ export default function Home() {
 }
 
 const POINTS = [
-  { id: "conozca-ventix", label: "Conozca VentiX", desc: "Vídeo de presentación: nuestras obras y nuestra cuadrilla propia." },
-  { id: "empresa", label: "Quiénes somos", desc: "Cooperativa de Pamplona especializada solo en fachadas ventiladas, con cuadrilla propia." },
-  { id: "servicios", label: "Qué hacemos", desc: "Del estudio y el replanteo al revestimiento, los remates y la entrega." },
-  { id: "acabados", label: "Materiales", desc: "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton, con fotos de nuestras obras." },
-  { id: "beneficios", label: "Beneficios", desc: "Ahorro, confort, protección frente a la lluvia y mejora del edificio." },
-  { id: "capas", label: "Cómo se monta", desc: "Las capas de la fachada ventilada, paso a paso." },
-  { id: "video", label: "Vídeos", desc: "Vídeos explicativos de montaje por material." },
-  { id: "antes-despues", label: "Antes y después", desc: "El mismo edificio antes y después de la fachada ventilada." },
-  { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX." },
-  { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores." },
-  { id: "zona", label: "Zona de trabajo", desc: "Pamplona, Navarra y alrededores." },
-  { id: "faq", label: "Preguntas frecuentes", desc: "Presupuesto, mano de obra o suministro y zona." },
-  { id: "contacto", label: "Contacto", desc: "Envíenos dirección y fotos de su fachada por WhatsApp." },
+  { id: "conozca-ventix", label: "Conozca VentiX", desc: "Vídeo de presentación: nuestras obras y nuestra cuadrilla propia.", image: "/photo/IMG_20260717_200355.webp", alt: "Obra realizada por VentiX: nave terminada con panel claro" },
+  { id: "empresa", label: "Quiénes somos", desc: "Cooperativa de Pamplona especializada solo en fachadas ventiladas, con cuadrilla propia.", image: "/photo/IMG_20260704_130324.webp", alt: "Obra realizada por VentiX: bloque blanco con balcones" },
+  { id: "servicios", label: "Qué hacemos", desc: "Del estudio y el replanteo al revestimiento, los remates y la entrega.", image: "/photo/IMG-20250610-WA0004.webp", alt: "Obra de VentiX en ejecución: rehabilitación de fachada con andamio" },
+  { id: "acabados", label: "Materiales", desc: "Composite, cerámica, fenólico, chapa, fibrocemento y Dekton, con fotos de nuestras obras.", image: "/photo/obra-composite-blanco-marron.webp", alt: "Obra realizada por VentiX en composite blanco y marrón" },
+  { id: "beneficios", label: "Beneficios", desc: "Ahorro, confort, protección frente a la lluvia y mejora del edificio.", image: "/photo/IMG-20241115-WA0024.webp", alt: "Obra realizada por VentiX: bloque de viviendas en tono terracota" },
+  { id: "capas", label: "Cómo se monta", desc: "Las capas de la fachada ventilada, paso a paso.", image: "/photo/IMG_20251115_124826.webp", alt: "Detalle de una fachada ventilada realizada por VentiX" },
+  { id: "video", label: "Vídeos", desc: "Vídeos explicativos de montaje por material.", image: "/photo/IMG_20260529_114250.webp", alt: "Obra realizada por VentiX en chapa grecada verde" },
+  { id: "antes-despues", label: "Antes y después", desc: "El mismo edificio antes y después de la fachada ventilada.", image: "/photo/IMG_20260714_094251.webp", alt: "Obra realizada por VentiX: bloque rehabilitado en tono terracota" },
+  { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX.", image: "/photo/obra-dekton-blanco-negro.webp", alt: "Obra realizada por VentiX en Dekton blanco y negro" },
+  { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores.", image: "/photo/IMG_20260717_194146.webp", alt: "Obra realizada por VentiX: nave con panel claro y vidrio" },
+  { id: "zona", label: "Zona de trabajo", desc: "Pamplona, Navarra y alrededores.", image: "/photo/IMG_20260714_094930.webp", alt: "Obra realizada por VentiX: conjunto residencial rehabilitado" },
+  { id: "faq", label: "Preguntas frecuentes", desc: "Presupuesto, mano de obra o suministro y zona.", image: "/photo/IMG_20260722_103934.webp", alt: "Obra realizada por VentiX: bloque azul y blanco con balcones" },
+  { id: "contacto", label: "Contacto", desc: "Envíenos dirección y fotos de su fachada por WhatsApp.", image: "/photo/IMG-20241225-WA0032.webp", alt: "Obra realizada por VentiX: edificio en esquina con locales" },
 ] as const;
 
 function PointsAccordion() {
@@ -115,11 +115,14 @@ function PointsAccordion() {
                   onClick={() => setOpen(isOpen ? null : point.id)}
                   aria-expanded={isOpen}
                   aria-controls={`punto-${point.id}`}
-                  className="flex w-full items-center gap-4 px-5 py-4 sm:px-7 sm:py-5 text-left text-white hover:bg-white/5 transition-colors"
+                  className="flex w-full items-center gap-3 px-4 py-4 sm:gap-4 sm:px-7 sm:py-5 text-left text-white hover:bg-white/5 transition-colors"
                 >
-                  <span className="font-headline text-[#e3bc45] text-lg w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-headline text-[#e3bc45] text-base sm:text-lg w-7 sm:w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#c9a227]/50 sm:h-20 sm:w-28">
+                    <Image src={point.image} alt={point.alt} fill sizes="(max-width: 640px) 64px, 112px" className="object-cover object-center" />
+                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-headline text-xl sm:text-2xl uppercase leading-tight">{point.label}</span>
+                    <span className="block font-headline text-lg sm:text-2xl uppercase leading-tight">{point.label}</span>
                     {!isOpen ? <span className="block text-sm text-white/65 leading-snug mt-0.5">{point.desc}</span> : null}
                   </span>
                   <CaretDown className={`h-6 w-6 shrink-0 text-[#e3bc45] transition-transform ${isOpen ? "rotate-180" : ""}`} weight="bold" />
