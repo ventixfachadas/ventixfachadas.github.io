@@ -67,7 +67,7 @@ const POINTS = [
   { id: "video", label: "Vídeos", desc: "Vídeos explicativos de montaje por material.", image: "/photo/IMG_20260529_114250.webp", alt: "Obra realizada por VentiX en chapa grecada verde" },
   { id: "antes-despues", label: "Antes y después", desc: "El mismo edificio antes y después de la fachada ventilada.", image: "/photo/IMG_20260714_094251.webp", alt: "Obra realizada por VentiX: bloque rehabilitado en tono terracota" },
   { id: "proyectos", label: "Obras realizadas", desc: "Galería de obras hechas por VentiX.", image: "/photo/obra-dekton-blanco-negro-2027.webp", alt: "Obra realizada por VentiX en Dekton blanco y negro" },
-  { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores.", image: "/photo/IMG_20260717_194146.webp", alt: "Obra realizada por VentiX: nave con panel claro y vidrio" },
+  { id: "constructoras", label: "Para constructoras", desc: "Mano de obra especializada para constructoras y promotores.", image: "/photo/obra-soportales-amarillo.webp", alt: "Obra realizada por VentiX: bloque de viviendas sobre soportales con acentos amarillos" },
   { id: "zona", label: "Zona de trabajo", desc: "Pamplona, Navarra y alrededores.", image: "/photo/IMG_20260714_094930.webp", alt: "Obra realizada por VentiX: conjunto residencial rehabilitado" },
   { id: "faq", label: "Preguntas frecuentes", desc: "Presupuesto, mano de obra o suministro y zona.", image: "/photo/IMG_20260722_103934.webp", alt: "Obra realizada por VentiX: bloque azul y blanco con balcones" },
   { id: "contacto", label: "Contacto", desc: "Envíenos dirección y fotos de su fachada por WhatsApp.", image: "/photo/IMG-20241225-WA0032.webp", alt: "Obra realizada por VentiX: edificio en esquina con locales" },
