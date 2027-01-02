@@ -143,7 +143,7 @@ function Hero() {
       <div className="relative h-[62svh] min-h-[440px] lg:min-h-[560px] w-full">
         <Image
           src={HERO_IMAGE}
-          alt="Obra de VentiX: bloque de viviendas con fachada ventilada clara y detalles amarillos"
+          alt="Obra de VentiX: bloque de viviendas con fachada ventilada blanca y marrón"
           fill
           sizes="100vw"
           className="object-cover object-[center_42%]"
