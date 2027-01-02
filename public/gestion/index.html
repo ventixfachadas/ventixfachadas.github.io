@@ -351,7 +351,7 @@ $("nav").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.t)}
 $("s-hoy").classList.add("on");
 
 function renderHoy(){setTimeout(actualizarContadorPartes,0);
- $("s-hoy").innerHTML=`<p class="mut">Versión 1.6 · 7 fotos de furgonetas dentro de la aplicación · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
+ $("s-hoy").innerHTML=`<p class="mut">Versión 1.7 · Street View en Medir y Waze en cada obra · 7 fotos de furgonetas dentro de la aplicación · las cantidades en euros están escondidas en la pestaña «Euros / Facturas»</p><div class="row">
  <div class="card"><div class="mut">Obras abiertas</div><div class="big">${db.obras.length}</div></div>
  <div class="card"><div class="mut">Trabajadores</div><div class="big">${db.trabajadores.length}</div></div>
  <div class="card" onclick="goTab('furgonetas')" style="cursor:pointer"><div class="mut">Furgonetas</div><div class="big">${db.furgonetas.length}</div><div class="mut">Foto, conductor, mantenimiento, km y repostajes ›</div></div>
@@ -376,17 +376,45 @@ function renderHoy(){setTimeout(actualizarContadorPartes,0);
 }
 const fmtH=n=>Number(n||0).toLocaleString("es-ES",{maximumFractionDigits:2})+" H";
 const totalHorasObra=o=>(o.horas||[]).reduce((a,h)=>a+(Number(h.personas)||0)*(Number(h.horasPersona)||0),0);
+const UBICACIONES_DEFECTO={
+ "alfonso el batallador":"Calle Alfonso el Batallador, Pamplona",
+ "caparroso / rada":"Caparroso, Navarra",
+ "nagusia 21":"Kale Nagusia 21, San Sebastián",
+ "alza 14":"Paseo de Altza 14, San Sebastián",
+ "alza torre (alza 20)":"Altza 20, San Sebastián",
+ "felipe iv":"Calle Felipe IV, San Sebastián",
+ "ayostegui":"Aiotxategui 9, San Sebastián",
+ "plaza san jose (burlada)":"Plaza San José, Burlada",
+ "sancho el fuerte":"Avenida Sancho el Fuerte, Pamplona",
+ "rio ega":"Calle Río Ega, Pamplona",
+ "cisur c7":"Cizur, Navarra",
+ "plaza estella":"Plaza de Estella, Pamplona",
+ "olaz":"Calle Olatz 9, Olaz, Navarra"};
+db.obras.forEach(o=>{if(!o.ubicacion)o.ubicacion=UBICACIONES_DEFECTO[normName(o.n)]||[o.n,o.z].filter(Boolean).join(", ")});
+const wazeURL=o=>"https://waze.com/ul?q="+encodeURIComponent(o.ubicacion||o.n)+"&navigate=yes";
+function ubicacionHTML(o){
+ if(!o||!o.n)return "";
+ return `<p style="margin:8px 0">📍 <b>${esc(o.ubicacion||o.n)}</b></p>
+ <a class="btn" href="${wazeURL(o)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block;text-decoration:none">🚗 Ir con Waze</a>
+ <a class="btn sec" href="https://www.google.com/maps/@?api=1&map_action=pano&query=${encodeURIComponent(o.ubicacion||o.n)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block;text-decoration:none">👁️ Street View</a>`;
+}
 function renderObras(){
  $("s-obras").innerHTML=`<div class="grid">${db.obras.map((o,i)=>`<div class="card" onclick="verObra(${i})"><h3>${esc(o.n)}</h3>
  <span class="tag">${esc(o.c)}</span><span class="tag">${esc(o.z)}</span>${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:""}${o.horas&&o.horas.length?`<span class="tag">⏱ Horas diciembre 2026: ${fmtH(totalHorasObra(o))}</span>`:""}
- <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p>${carasMiniObraHTML(o)}<p>${esc(o.nota)}</p></div>`).join("")}</div>
+ <p class="mut">${o.ini?"Desde el "+esc(o.ini)+" · ":""}${o.fotos?o.fotos+" fotos registradas":""}</p>${ubicacionHTML(o)}${carasMiniObraHTML(o)}<p>${esc(o.nota)}</p></div>`).join("")}</div>
  <div class="card" style="margin-top:12px"><h2>Añadir obra</h2>
  <label>Obra</label><input id="no-n"><label>Cliente</label><input id="no-c"><label>Zona</label><input id="no-z">
+ <label>Ubicación (calle y ciudad, para Waze)</label><input id="no-u" placeholder="Ej.: Avenida Zarautz 111, San Sebastián">
  <button class="btn" onclick="addObra()">Añadir obra</button></div><div id="obra-detalle"></div>`;
 }
 window.verObra=i=>{const o=db.obras[i];o.horas=o.horas||[];
  $("obra-detalle").innerHTML=`<div class="card"><h2>${esc(o.n)}</h2>
- <p>Cliente: <b>${esc(o.c)}</b> · Zona: ${esc(o.z)}${o.j?" · Jefe de grupo: "+esc(o.j):""}</p><p>${esc(o.nota)}</p>
+ <p>Cliente: <b>${esc(o.c)}</b> · Zona: ${esc(o.z)}${o.j?" · Jefe de grupo: "+esc(o.j):""}</p>
+ ${ubicacionHTML(o)}
+ <label>Ubicación de la obra (calle y ciudad, para Waze)</label>
+ <input id="ou-${i}" value="${esc(o.ubicacion||"")}" placeholder="Ej.: Avenida Zarautz 111, San Sebastián">
+ <button class="btn sec" onclick="db.obras[${i}].ubicacion=document.getElementById('ou-${i}').value.trim();save();renderObras();verObra(${i});alert('Ubicación guardada')">Guardar ubicación</button>
+ <p>${esc(o.nota)}</p>
  <h3>⏱ Horas trabajadas — diciembre de 2026</h3>
  <div class="big">${fmtH(totalHorasObra(o))}</div>
  ${o.horas.length?`<table><tr><th>Fecha</th><th>Trabajo / zona</th><th>Personas</th><th>Horas por persona</th><th>Total horas</th><th></th></tr>
@@ -415,7 +443,7 @@ window.delHoraObra=(i,k)=>{const o=db.obras[i];if(!o.horas||!o.horas[k])return;
  if(!confirm("¿Quitar esta línea de horas?"))return;
  o.horas.splice(k,1);save();renderObras();verObra(i)};
 window.addObra=()=>{const n=$("no-n").value.trim();if(!n)return alert("Pon el nombre de la obra");
- db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
+ db.obras.push({n,c:$("no-c").value.trim(),z:$("no-z").value.trim(),ubicacion:$("no-u").value.trim()||n,j:"",ini:"",fotos:0,nota:""});save();renderObras();renderHoy()};
 
 const grupoDeObra=nombre=>(db.cuadrillasPorObra||[]).find(g=>normName(g.obra)===normName(nombre));
 const inicialesDe=n=>baseName(n).split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
@@ -439,6 +467,7 @@ function cuadrillasPorObraHTML(){
    <div class="grupo-meta">${obra.c?`<span class="tag">${esc(obra.c)}</span>`:""}${obra.z?`<span class="tag">${esc(obra.z)}</span>`:""}
    <span class="tag">${personas.length} persona${personas.length===1?"":"s"} en los registros</span>
    ${jefe?`<span class="tag">Jefe de grupo: ${esc(jefe)}</span>`:`<span class="tag">Sin jefe de grupo registrado</span>`}</div>
+   ${ubicacionHTML(obra)}
    <p class="mut">${esc(g.nota||"")}</p>
    <div class="personas-grupo">
    ${jefe&&!jefeEnCuadrilla?caraGrupoHTML(jefe,"Jefe de grupo de la obra",true):""}
@@ -447,6 +476,7 @@ function cuadrillasPorObraHTML(){
  const tarjetaSinGrupo=o=>`<div class="card obra-grupo"><h3>🏗️ ${esc(o.n)}</h3>
    <div class="grupo-meta">${o.c?`<span class="tag">${esc(o.c)}</span>`:""}${o.z?`<span class="tag">${esc(o.z)}</span>`:""}
    ${o.j?`<span class="tag">Jefe de grupo: ${esc(o.j)}</span>`:`<span class="tag">Sin jefe de grupo registrado</span>`}</div>
+   ${ubicacionHTML(o)}
    <p class="mut">Sin cuadrilla en los registros del 28, 29 y 30/12/2026.</p>
    ${o.j?`<div class="personas-grupo">${caraGrupoHTML(o.j,"Jefe de grupo de la obra",true)}</div>`:""}</div>`;
  return `<div class="card"><h2>👷 Cuadrillas por obra</h2>
@@ -672,7 +702,7 @@ window.toggleFurgoneta=(i,el)=>{
 function renderFurgonetas(){
  const hoy=new Date().toISOString().slice(0,10);
  const conductores=db.trabajadores.map(baseName);
- $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2><p class="mut"><b>Versión 1.6</b> · las 7 fotos van dentro de la aplicación y cargan sin conexión.</p>
+ $("s-furgonetas").innerHTML=`<div class="card"><h2>🚐 Furgonetas (${db.furgonetas.length})</h2><p class="mut"><b>Versión 1.7</b> · las 7 fotos van dentro de la aplicación y cargan sin conexión.</p>
  <p class="mut">Toca una furgoneta y debajo de la foto aparece toda su información: conductor, km, ITV, próximo mantenimiento, facturas de mantenimiento con su foto, repostajes, totales y consumo. Para poner o cambiar la foto, toca el botón 📷 de la esquina.</p></div>
  ${db.furgonetas.map((v,i)=>{
   const gastoMan=v.mantenimientos.reduce((s,m)=>s+(+m.importe||0),0);
@@ -760,12 +790,24 @@ function renderMedir(){
  <div class="row" style="gap:8px">
   <button class="btn" id="mm-foto" onclick="setModo('foto')" style="flex:1">Con foto</button>
   <button class="btn sec" id="mm-plano" onclick="setModo('plano')" style="flex:1">Sobre plano</button>
-  <button class="btn sec" id="mm-manual" onclick="setModo('manual')" style="flex:1">Por cotas</button></div>
+  <button class="btn sec" id="mm-manual" onclick="setModo('manual')" style="flex:1">Por cotas</button>
+  <button class="btn sec" id="mm-street" onclick="setModo('street')" style="flex:1">Street View</button></div>
  <div class="card"><label>Obra</label><select id="m-obra"><option value="">Sin obra</option>
  ${db.obras.map(o=>`<option>${esc(o.n)}</option>`).join("")}</select>
  <label>Nombre de la medición</label><input id="m-title" placeholder="Medición de fachada"></div>
+ <div id="m-street" style="display:none"><div class="card"><h2>👁️ Medir desde Street View</h2>
+  <p style="margin-top:0"><b>1.</b> Pon la calle de la obra y toca «Ver en Street View». <b>2.</b> Muévete hasta ver la fachada de frente y haz una <b>captura de pantalla</b>. <b>3.</b> Toca «Elegir captura» y mide sobre ella igual que con una foto: escala con una medida real, contorno, huecos y líneas.</p>
+  <label>Calle de la obra</label>
+  <input id="m-calle" placeholder="Ej.: Avenida Zarautz 111, San Sebastián">
+  <button class="btn" onclick="buscarStreetView()">Ver en Street View</button>
+  <button class="btn sec" id="m-sv-open" style="display:none" onclick="abrirStreetView()">Abrir en Google Maps</button>
+  <p class="mut" id="m-sv-msg"></p>
+  <iframe id="m-sv-frame" title="Street View de la obra" style="display:none;width:100%;height:430px;border:0;border-radius:16px" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p class="gold">Medición estimada hasta tener medidas reales: en Street View la fachada se ve en perspectiva, así que la escala manda.</p>
+  <button class="btn" onclick="document.getElementById('m-file').click()">Elegir captura para medir</button>
+  </div></div>
  <div id="m-imagen">
-  <div class="card"><p id="m-instr" style="margin-top:0"><b>1.</b> Saca una foto de la fachada de frente. <b>2.</b> Con <b>doble toque</b> marca una medida real que conozcas para la escala (un toque y arrastrar mueve la imagen). <b>3.</b> Dibuja el contorno, resta los huecos y traza recercados y alero.</p>
+  <div class="card" id="m-foto-card"><p id="m-instr" style="margin-top:0"><b>1.</b> Saca una foto de la fachada de frente. <b>2.</b> Con <b>doble toque</b> marca una medida real que conozcas para la escala (un toque y arrastrar mueve la imagen). <b>3.</b> Dibuja el contorno, resta los huecos y traza recercados y alero.</p>
   <p class="gold">Medición estimada hasta tener medidas reales: los m² y ml se redondean a enteros.</p>
   <button class="btn" id="m-cam-btn" onclick="document.getElementById('m-cam').click()">Sacar foto</button>
   <button class="btn sec" id="m-file-btn" onclick="document.getElementById('m-file').click()">Elegir foto</button>
@@ -815,19 +857,42 @@ function renderMedir(){
  renderGuardadas();toolPanel();
 }
 window.setModo=mode=>{M.mode=mode;
- ["foto","plano","manual"].forEach(k=>$("mm-"+k).className="btn"+(k===mode?"":" sec"));
+ ["foto","plano","manual","street"].forEach(k=>$("mm-"+k).className="btn"+(k===mode?"":" sec"));
  $("m-imagen").style.display=mode==="manual"?"none":"block";
  $("m-manual").style.display=mode==="manual"?"block":"none";
+ $("m-street").style.display=mode==="street"?"block":"none";
+ $("m-foto-card").style.display=mode==="street"?"none":"block";
+ if(mode==="street"&&!$("m-calle").value){const o=db.obras.find(x=>x.n===$("m-obra").value);
+  if(o&&o.ubicacion)$("m-calle").value=o.ubicacion}
  $("m-cam-btn").style.display=mode==="foto"?"":"none";
  $("m-file-btn").textContent=mode==="foto"?"Elegir foto":"Elegir imagen del plano";
  $("m-instr").innerHTML=mode==="foto"
   ?"<b>1.</b> Saca una foto de la fachada de frente. <b>2.</b> Con <b>doble toque</b> marca una medida real que conozcas para la escala (un toque y arrastrar mueve la imagen). <b>3.</b> Dibuja el contorno, resta los huecos y traza recercados y alero."
   :"Sube una imagen del plano (foto o captura), marca una cota conocida para la escala y dibuja contornos, huecos y líneas igual que con la foto."};
+window.buscarStreetView=async()=>{
+ const calle=$("m-calle").value.trim();
+ if(!calle){$("m-sv-msg").textContent="Pon la calle de la obra, con la ciudad.";return}
+ M.calle=calle;$("m-sv-msg").textContent="Buscando "+calle+"…";
+ let lat=null,lon=null;
+ try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(calle));
+  const j=await r.json();if(j&&j[0]){lat=j[0].lat;lon=j[0].lon}}catch(e){}
+ const fr=$("m-sv-frame");fr.style.display="block";
+ if(lat){fr.src="https://maps.google.com/maps?q="+lat+","+lon+"&layer=c&cbll="+lat+","+lon+"&cbp=11,0,0,0,0&output=embed";
+  M.svURL="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint="+lat+","+lon;
+  $("m-sv-msg").textContent="Street View de "+calle+". Muévete hasta ver la fachada de frente, haz captura y toca «Elegir captura para medir»."}
+ else{fr.src="https://maps.google.com/maps?q="+encodeURIComponent(calle)+"&output=embed";
+  M.svURL="https://www.google.com/maps/@?api=1&map_action=pano&query="+encodeURIComponent(calle);
+  $("m-sv-msg").textContent="No he localizado la calle exacta: te muestro el mapa. Ábrelo en Google Maps y entra en Street View desde ahí."}
+ $("m-sv-open").style.display="";fr.scrollIntoView({behavior:"smooth",block:"center"})};
+window.abrirStreetView=()=>{const calle=$("m-calle").value.trim();
+ const url=M.svURL||("https://www.google.com/maps/@?api=1&map_action=pano&query="+encodeURIComponent(calle));
+ window.open(url,"_blank","noopener")};
 window.pickFoto=input=>{const f=input.files[0];input.value="";if(!f)return;
  if(!f.type.startsWith("image/")){mError("Hace falta una foto o imagen (JPG o PNG). Los PDF y DWG se miden por cotas.");return}
- mError("");M.img=URL.createObjectURL(f);M.name=f.name;
+ mError("");M.img=URL.createObjectURL(f);
+ M.name=M.mode==="street"?("Street View · "+(M.calle||$("m-calle").value.trim()||f.name)):f.name;
  M.shapes=[];M.current=[];M.calib=[];M.escala=null;M.tool="calibrar";
- $("m-name").textContent=f.name;$("m-work").style.display="block";M.showTools=true;syncTools();
+ $("m-name").textContent=M.name;$("m-work").style.display="block";M.showTools=true;syncTools();
  M.view={s:1,tx:0,ty:0};M.lastTap=null;$("m-img").src=M.img;
  setTool("calibrar");enterFs();dibujar()};
 window.setTool=t=>{M.tool=t;M.current=[];
@@ -995,13 +1060,13 @@ function dibujar(){
   <button class="btn sec" onclick="pasarPresupuesto(${Math.round(r.tNeto)},${Math.round(r.lineas.reduce((s,f)=>s+f.ml,0))})">Pasar al presupuesto</button></div>`;
 }
 window.guardarMedicion=()=>{
- if(!M.img){mError(M.mode==="foto"?"Primero saca o elige la foto de la fachada.":"Primero elige la imagen del plano.");return}
+ if(!M.img){mError(M.mode==="street"?"Primero busca la calle en Street View, haz captura y elígela para medir.":M.mode==="foto"?"Primero saca o elige la foto de la fachada.":"Primero elige la imagen del plano.");return}
  if(!M.escala){mError("Falta la escala: marca dos puntos y escribe su medida real.");return}
  const r=resultados();
  if(!r||(!r.mats.length&&!r.lineas.length)){mError("Dibuja el contorno de la fachada o alguna línea antes de guardar.");return}
  const obra=$("m-obra").value;
  const title=$("m-title").value.trim()||("Medición "+(obra||"de fachada"));
- db.mediciones.unshift({title,obra,fuente:M.mode==="foto"?"Con foto":"Sobre plano",
+ db.mediciones.unshift({title,obra,fuente:M.mode==="street"?"Street View · "+(M.calle||""):M.mode==="foto"?"Con foto":"Sobre plano",
   fecha:new Date().toLocaleDateString("es-ES"),m2:Math.round(r.tNeto),
   ml:Math.round(r.lineas.reduce((s,f)=>s+f.ml,0)),
   detalle:[...r.mats.map(f=>`${f.material}: ${Math.round(f.neto)} m² netos`),
@@ -1049,19 +1114,40 @@ window.guardarPresupuesto=()=>{const base=calcPresupuesto();const n=$("p-obra").
 window.copiarPresupuesto=()=>{const base=calcPresupuesto(),iva=+$("p-iva").value||0;
  const txt=`VENTIX S. Coop — Presupuesto ${$("p-obra").value}\nFachada: ${$("p-m2").value||0} m² × ${$("p-pm2").value||0} €\nRecercados: ${$("p-ml").value||0} ml × ${$("p-pml").value||0} €\nBase sin IVA: ${eur(base)}\nTotal con IVA: ${eur(base*(1+iva/100))}`;
  navigator.clipboard.writeText(txt).then(()=>alert("Texto copiado"))};
+
+const estadoFactura=f=>{
+ const e=String(f.e||"").toLowerCase();
+ if(e==="cobrada"||e.startsWith("cobrada"))return "Cobrada";
+ if(e==="pendiente"||/pendiente|retenci/.test(e))return "Pendiente";
+ return "Sin cobrar"};
+function facturasPorEstadoHTML(){
+ const grupos=[["Cobrada","✅ Facturas cobradas"],["Pendiente","🕐 Facturas pendientes"],["Sin cobrar","⚠️ Facturas sin cobrar"]];
+ return `<div class="card"><h2>🧾 Facturas por estado</h2>
+ <p class="mut">Apartado aparte: cobradas, pendientes y sin cobrar, cada una con su total. Cambia el estado de una factura y pasa sola a su apartado.</p></div>`
+ +grupos.map(([estado,titulo])=>{
+  const lista=db.facturas.map((f,i)=>({f,i})).filter(x=>estadoFactura(x.f)===estado);
+  const total=lista.reduce((a,x)=>a+(Number(x.f.t)||0),0);
+  return `<div class="card"><h2>${titulo} (${lista.length})</h2>
+  <div class="big">${eur(total)}</div>
+  ${lista.length?`<table>${lista.map(({f,i})=>`<tr><td><b>${esc(f.n)}</b><br><span class="mut">${esc(f.e)}</span></td>
+  <td>${f.t?eur(f.t):"—"}</td>
+  <td><select onchange="db.facturas[${i}].e=this.value;save();renderFacturas()" aria-label="Estado de la factura">
+  ${["Cobrada","Pendiente","Sin cobrar"].map(e=>`<option${e===estado?" selected":""}>${e}</option>`).join("")}</select></td></tr>`).join("")}</table>`
+  :`<p class="mut">Ninguna factura ${estado.toLowerCase()}.</p>`}</div>`}).join("");
+}
 function renderFacturas(){
  $("s-facturas").innerHTML=`<div class="card"><h2>💶 Cantidades en euros</h2><p class="mut">Aquí quedan escondidas: no se ven en la pantalla Hoy al abrir la aplicación.</p></div><div class="row">
  <div class="card"><div class="mut">Facturación 2026</div><div class="big">840.958,84 €</div><div class="mut">89 facturas · base 726.728,42 € · IVA 114.625,73 €</div></div>
  <div class="card"><div class="mut">Clientes principales</div><p>Cubiertas y Montajes Iruña<br>JACAR Montajes<br>Abilita · Kursaal · Baro</p></div></div>
- <div class="card"><h2>Facturas de obras actuales</h2><table>${db.facturas.map((f,i)=>`<tr><td><b>${esc(f.n)}</b><br><span class="mut">${esc(f.e)}</span></td>
- <td>${f.t?eur(f.t):"—"}</td><td><button class="btn sec" onclick="db.facturas[${i}].e='Cobrada';save();renderFacturas()">Marcar cobrada</button></td></tr>`).join("")}</table></div>
+ ${facturasPorEstadoHTML()}
  <div class="card"><h2>Añadir factura</h2><label>Concepto</label><input id="f-n"><label>Importe (€)</label><input id="f-t" type="number" step="0.01" inputmode="decimal">
+ <label>Estado</label><select id="f-e"><option>Sin cobrar</option><option>Pendiente</option><option>Cobrada</option></select>
  <button class="btn" onclick="addFactura()">Añadir factura</button></div>
  <div class="card"><h2>Proveedores pendientes</h2><table>${db.proveedores.map(p=>`<tr><td><b>${esc(p.n)}</b><br><span class="mut">${esc(p.e)}</span></td><td>${eur(p.t)}</td></tr>`).join("")}</table>
  <p class="mut">Total por comprobar: 634,71 €</p></div>`;
 }
 window.addFactura=()=>{const n=$("f-n").value.trim();if(!n)return alert("Pon el concepto");
- db.facturas.unshift({n,t:+$("f-t").value||0,e:"Emitida, cobro sin constar"});save();renderFacturas()};
+ db.facturas.unshift({n,t:+$("f-t").value||0,e:$("f-e").value});save();renderFacturas()};
 function renderAjustes(){
  $("s-ajustes").innerHTML=`<div class="card"><h2>📲 Instalar en este teléfono</h2>
  <p>VentiX Gestión es una aplicación instalable: queda con su icono «VentiX Gestión», pantalla completa y funciona sin conexión, igual que la de jefes de grupo.</p>
